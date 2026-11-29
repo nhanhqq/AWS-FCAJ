@@ -7,47 +7,49 @@ pre: " <b> 7. </b> "
 
 ### Overall Evaluation
 
-**1. Working Environment**  
-The company provided a friendly and cooperative workplace where interns could build knowledge and strengthen their professional abilities. Its supportive, professional culture helped me stay comfortable, motivated, and confident during the internship.
+**1. Working Environment**
+The workplace was welcoming and collaborative, giving interns room to learn and build professional skills. The combination of a professional atmosphere and approachable colleagues helped me feel supported and stay engaged throughout the placement.
 
-**2. Support from Mentors / Team Admin**  
-My mentors were ready to answer questions and guide me through challenges, sometimes beyond regular working hours. Their commitment and professional approach gave me useful hands-on experience and helped me better understand expectations in a corporate setting.
+**2. Support from Mentors / Team Admin**
+My mentors made time to explain unfamiliar topics and help me work through challenges, including on some occasions outside normal working hours. Their guidance and professional example gave me practical experience and a clearer picture of expectations in a company.
 
-**3. Alignment Between Work and Academic Major**  
-My experience may not have covered software development as deeply as it does for Software Engineering students, whose studies provide a stronger foundation and wider opportunities to apply those skills. Even so, the knowledge I gained has supported my current studies and personal projects. I also see how these skills can benefit my future learning, career development, and professional opportunities.
+**3. Alignment Between Work and Academic Major**
+My internship did not involve software development as extensively as it might for Software Engineering students, whose coursework often offers a broader base for applying those skills. Still, the experience has been useful for my current studies and personal projects. I expect what I learned to remain relevant to my future coursework and career plans.
 
-**4. Learning Opportunities & Skill Development**  
-The program helped me develop professional skills, especially in cloud computing and AWS services. What I learned and practiced gives me a sound starting point for future study and career growth, and has made me more confident about my goals. Ongoing guidance from the mentors also made a meaningful difference to my learning and development.
+**4. Learning Opportunities & Skill Development**
+The program let me build practical knowledge, particularly in cloud computing and AWS services. These experiences provide a useful base for continued learning and career development. Regular guidance from mentors also helped me make steady progress and feel more confident about my direction.
 
-**5. Company Culture & Team Spirit**  
-Teamwork, respect, and mutual support are central to the company's culture. Colleagues worked together and helped one another with shared tasks, creating an inclusive workplace where interns could feel welcome and see that their contributions mattered.
+**5. Company Culture & Team Spirit**
+Cooperation, mutual respect, and helping colleagues are visible parts of the company culture. People worked together on shared responsibilities, which made the environment inclusive and helped interns feel that their efforts were valued.
 
-**6. Policies / Benefits for Interns**  
-Internship policies and benefits were communicated clearly and followed in line with the program guidelines. Interns could also join internal training and knowledge-sharing activities to build professional knowledge, improve technical skills, and support their development.
+**6. Policies / Benefits for Interns**
+The internship guidelines and benefits were explained clearly and administered according to the program. Internal training and knowledge-sharing sessions also gave interns additional ways to expand their professional understanding and technical abilities.
 
 ---
 
 ### Additional Questions
-- What are you **most satisfied with** during the internship?  
-I most appreciated the positive learning environment, steady guidance from the mentors, and the chance to work with AWS services and cloud technologies in practice.
 
-- What do you think the company **can improve** for future interns?  
-At times, communication and information sharing between the relevant parties were not fully aligned, so interns could find it harder to react or adjust promptly. The company and mentors responded to these situations and offered support. More consistent coordination could make the program smoother for future interns.
+- What are you **most satisfied with** during the internship?
+I valued the encouraging learning environment, the mentors' ongoing support, and the chance to apply AWS and cloud concepts in practical work.
 
-- If you were to recommend this internship to friends, would you **encourage them to join**? Why?  
-Yes. I would recommend the program because it combines organized learning with opportunities to build technical knowledge, gain practical experience, and develop workplace skills. Supportive mentors and a cooperative team also make it beneficial for personal and professional growth.
+- What do you think the company **can improve** for future interns?
+There were times when updates among the people involved did not fully match, making it difficult for interns to respond quickly. The company and mentors helped address these situations. More regular information sharing could make coordination easier for future participants.
+
+- If you were to recommend this internship to friends, would you **encourage them to join**? Why?
+Yes. The program offers structured learning, practical exposure to technical work, and a chance to strengthen workplace skills. The helpful mentors and cooperative team also support personal and professional growth.
 
 ---
 
 ### Suggestions & Expectations
+
 - Do you have any suggestions to improve the internship experience?
 
-Clearer communication and closer coordination between everyone involved could help interns take initiative and work more effectively.
+More frequent, consistent updates among everyone involved could help interns take initiative and complete their work with fewer delays.
 
 - Would you like to continue this program in the future?
 
-Yes. I would be glad to keep learning, developing my abilities, and building more hands-on experience through the program.
+Yes. I would welcome the chance to continue learning, improve my skills, and gain further hands-on experience through the program.
 
 - Additional comments
 
-I am grateful to the company and my mentors for their guidance, encouragement, and support throughout the internship.
+I appreciate the company and my mentors for the guidance, encouragement, and time they gave me during the internship.

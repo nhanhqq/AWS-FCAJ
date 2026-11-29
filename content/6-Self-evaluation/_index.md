@@ -5,29 +5,29 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-My internship as an FCJ Cloud Intern at Amazon Web Services Vietnam ran from September 8 to December 31, 2026. I measure my progress by what I could put into practice, not only by the topics covered. In Week 5, I worked on the Proposal architecture, practiced moving a VM through Amazon S3 to an AMI, and explored EC2 automation with IAM Role, Lambda, and EventBridge. In Week 8, I applied tag-based least-privilege rules, deployed a CloudFormation template, and helped implement and test the Workshop.
+During my FCJ Cloud Intern placement at Amazon Web Services Vietnam, from September 8 to December 31, 2026, I focused on how well I could apply what I learned. In Week 5, I contributed to the Proposal architecture, practiced transferring a VM through Amazon S3 to create an AMI, and explored EC2 automation using an IAM Role, Lambda, and EventBridge. In Week 8, I tried tag-based least-privilege permissions, deployed a CloudFormation template, and took part in building and testing the Workshop.
 
-Those tasks made me more comfortable following a cloud workflow and collaborating on deliverables. They also showed where I still need repetition: I can complete guided exercises, but I need more independent practice to diagnose unfamiliar issues and explain why a design or permission is appropriate. I therefore kept the professional-knowledge rating at Average while recognizing stronger results in discipline, teamwork, conduct, and contribution.
+These assignments helped me follow cloud workflows with greater confidence and work more effectively on shared deliverables. They also made my development needs clearer. I can complete guided labs, but I need more independent practice to troubleshoot unfamiliar problems and explain the reasoning behind design and access decisions. For that reason, I rated my professional knowledge as Average, while recognizing better performance in discipline, teamwork, professional conduct, and project contribution.
 
-The table records my ratings for the September 8–December 31, 2026 internship period:
+The table below summarizes my self-assessment for the internship period, September 8?December 31, 2026:
 
-| No. | Criteria                            | Description                                                                                      | Good | Fair | Average |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | ---- | ---- | ------- |
-| 1   | **Professional knowledge & skills** | Current command of AWS concepts, hands-on execution, and consistency of results | ☐    | ☐    | ✅       |
-| 2   | **Ability to learn**                | How quickly I can turn new material into a working lab or task | ☐    | ✅    | ☐       |
-| 3   | **Proactiveness**                   | Whether I identify a next step and begin without waiting for detailed direction | ☐    | ✅    | ☐       |
-| 4   | **Sense of responsibility**         | Whether I complete assigned work carefully and keep the team informed | ☐    | ✅    | ☐       |
-| 5   | **Discipline**                      | Reliability in following schedules, rules, and agreed procedures | ✅    | ☐    |  ☐      |
-| 6   | **Progressive mindset**             | How I respond to feedback and use it to revise my work | ✅    | ☐    | ☐       |
-| 7   | **Communication**                   | Clarity when I explain technical work, decisions, and blockers | ☐    | ✅    | ☐       |
-| 8   | **Teamwork**                        | Contribution to shared tasks and coordination with teammates | ✅    | ☐    | ☐       |
-| 9   | **Professional conduct**            | Respectful, dependable conduct with colleagues and in the workplace | ✅    | ☐    | ☐       |
-| 10  | **Problem-solving skills**          | Ability to isolate a technical issue, compare options, and verify a fix | ☐    | ✅    | ☐       |
-| 11  | **Contribution to project/team**    | Practical work and follow-through that helped the group deliver its tasks | ✅    | ☐    | ☐       |
-| 12  | **Overall**                         | My overall performance across the internship, including areas still developing | ✅    | ☐    | ☐       |
+| No. | Criteria | Description | Good | Fair | Average |
+| --- | --- | --- |:---:|:---:|:---:|
+| 1 | **Professional knowledge & skills** | Understanding of AWS, practical execution, and consistency of results | [ ] | [ ] | [x] |
+| 2 | **Ability to learn** | Turning new information into a completed lab or task | [ ] | [x] | [ ] |
+| 3 | **Proactiveness** | Identifying and starting the next task with limited direction | [ ] | [x] | [ ] |
+| 4 | **Sense of responsibility** | Completing work carefully and keeping the team updated | [ ] | [x] | [ ] |
+| 5 | **Discipline** | Following schedules, rules, and agreed procedures reliably | [x] | [ ] | [ ] |
+| 6 | **Progressive mindset** | Using feedback to improve later work | [x] | [ ] | [ ] |
+| 7 | **Communication** | Explaining technical work, decisions, and blockers clearly | [ ] | [x] | [ ] |
+| 8 | **Teamwork** | Supporting shared tasks and coordinating with teammates | [x] | [ ] | [ ] |
+| 9 | **Professional conduct** | Acting respectfully and reliably at work | [x] | [ ] | [ ] |
+| 10 | **Problem-solving skills** | Finding the cause of a technical issue, weighing options, and checking the fix | [ ] | [x] | [ ] |
+| 11 | **Contribution to project/team** | Completing practical work that helps the team meet its goals | [x] | [ ] | [ ] |
+| 12 | **Overall** | General performance, including skills that are still developing | [x] | [ ] | [ ] |
 
-### Needs Improvement
+### Areas to Develop
 
-* Rebuild key labs without step-by-step guidance, especially IAM permissions, CloudFormation, and EC2 automation, and keep notes on errors and fixes.
-* Practice breaking unfamiliar issues into checks, testing one change at a time, and recording evidence that a fix worked.
-* Give clearer technical updates by stating the task, current result, blocker, and next action in team discussions.
+* Repeat IAM, CloudFormation, and EC2 automation labs independently, then document the errors encountered and how they were resolved.
+* Use a stepwise troubleshooting process for unfamiliar issues: check one factor at a time and record evidence that the change fixed the problem.
+* Make technical updates easier to follow by covering the task, current outcome, any blocker, and the next step during team discussions.
