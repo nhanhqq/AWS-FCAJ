@@ -7,8 +7,6 @@ pre: " <b> 5. </b> "
 
 In this workshop, take LabelVoice from a locally running Python site to a short-lived HTTPS deployment on AWS, then review its production setup. The mobile-first PWA gives older adults large text and Vietnamese speech for reading food labels.
 
-The steps are based on commit `ac13457658214a346d6437fe648685a0287fbfbb`. On Windows, run PowerShell examples in PowerShell and Bash examples in Git Bash, from the LabelVoice repository root. After changing terminals, use `pwd` to confirm your location.
-
 ## Learning outcomes
 
 - Run the website and Python API at `http://127.0.0.1:8080/`.

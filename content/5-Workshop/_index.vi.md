@@ -7,8 +7,6 @@ pre: " <b> 5. </b> "
 
 Workshop này trình bày cách khởi chạy và triển khai LabelVoice, website hỗ trợ người lớn tuổi xem nhãn thực phẩm bằng chữ cỡ lớn và giọng đọc tiếng Việt. Lộ trình đi từ local đến lượt thử HTTPS trên AWS, rồi xem tiếp cấu hình production của repo.
 
-Hướng dẫn ứng với commit `ac13457658214a346d6437fe648685a0287fbfbb`. Trên Windows, chạy ví dụ PowerShell trong PowerShell và lệnh Bash bằng Git Bash, bắt đầu từ thư mục gốc LabelVoice. Sau khi đổi terminal, xác nhận vị trí hiện tại bằng `pwd`.
-
 ## Kết quả sau workshop
 
 - Chạy website và API Python trên `http://127.0.0.1:8080/`.
