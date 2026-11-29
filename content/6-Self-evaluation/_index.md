@@ -14,9 +14,9 @@ The table below summarizes my self-assessment for the internship period, Septemb
 | No. | Criteria | Description | Good | Fair | Average |
 | --- | --- | --- |:---:|:---:|:---:|
 | 1 | **Professional knowledge & skills** | Understanding of AWS, practical execution, and consistency of results | [ ] | [ ] | [x] |
-| 2 | **Ability to learn** | Turning new information into a completed lab or task | [ ] | [x] | [ ] |
+| 2 | **Ability to learn** | Turning new information into a completed lab or task | [x] | [ ] | [ ] |
 | 3 | **Proactiveness** | Identifying and starting the next task with limited direction | [ ] | [x] | [ ] |
-| 4 | **Sense of responsibility** | Completing work carefully and keeping the team updated | [ ] | [x] | [ ] |
+| 4 | **Sense of responsibility** | Completing work carefully and keeping the team updated | [x] | [ ] | [ ] |
 | 5 | **Discipline** | Following schedules, rules, and agreed procedures reliably | [x] | [ ] | [ ] |
 | 6 | **Progressive mindset** | Using feedback to improve later work | [x] | [ ] | [ ] |
 | 7 | **Communication** | Explaining technical work, decisions, and blockers clearly | [ ] | [x] | [ ] |

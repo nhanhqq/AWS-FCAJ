@@ -14,9 +14,9 @@ Bảng sau tổng hợp phần tự đánh giá của em trong kỳ thực tập
 | STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
 | --- | --- | --- |:---:|:---:|:---:|
 | 1 | **Kiến thức và kỹ năng chuyên môn** | Mức độ hiểu AWS, khả năng thao tác thực tế và độ ổn định của kết quả | [ ] | [ ] | [x] |
-| 2 | **Khả năng học hỏi** | Khả năng vận dụng kiến thức mới vào lab hoặc nhiệm vụ cụ thể | [ ] | [x] | [ ] |
+| 2 | **Khả năng học hỏi** | Khả năng vận dụng kiến thức mới vào lab hoặc nhiệm vụ cụ thể | [x] | [ ] | [ ] |
 | 3 | **Chủ động** | Tự nhận ra việc cần làm tiếp theo và bắt đầu khi chưa có chỉ dẫn chi tiết | [ ] | [x] | [ ] |
-| 4 | **Tinh thần trách nhiệm** | Hoàn tất công việc cẩn thận và chủ động cập nhật cho nhóm | [ ] | [x] | [ ] |
+| 4 | **Tinh thần trách nhiệm** | Hoàn tất công việc cẩn thận và chủ động cập nhật cho nhóm | [x] | [ ] | [ ] |
 | 5 | **Kỷ luật** | Duy trì việc tuân thủ thời gian, quy định và quy trình chung | [x] | [ ] | [ ] |
 | 6 | **Tinh thần cầu tiến** | Tiếp nhận góp ý và dùng chúng để cải thiện công việc | [x] | [ ] | [ ] |
 | 7 | **Giao tiếp** | Trình bày mạch lạc công việc kỹ thuật, quyết định và trở ngại | [ ] | [x] | [ ] |
