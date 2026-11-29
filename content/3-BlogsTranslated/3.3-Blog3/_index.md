@@ -1,38 +1,38 @@
 ---
 title: "From enterprise documents to an AI chatbot: Building RAG with Amazon Bedrock Knowledge Bases"
 menuTitle: "RAG with Amazon Bedrock"
-description: "Understand RAG with Amazon Bedrock Knowledge Bases, from document ingestion and vector search to answer generation, citations, and evaluation."
+description: "Explore RAG with Amazon Bedrock Knowledge Bases, including document ingestion, vector search, answer generation, citations, and evaluation."
 weight: 3
-author: "Dang Nguyen Huu Duc"
+author: "Hoang Quang Nhan"
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
 
-**Author:** Dang Nguyen Huu Duc
+**Author:** Hoang Quang Nhan
 
-A large language model can answer many questions. But what happens when we ask about an organization's internal procedures, a recently updated document, or a specialized dataset?
+Large language models can respond to many questions, but how do they handle an organization's internal process, a document that has just changed, or a specialized dataset?
 
-The model may not know the answer, rely on outdated knowledge, or produce information that sounds plausible but is incorrect.
+It may lack the needed information, draw on outdated knowledge, or return a convincing but inaccurate response.
 
-This is one reason Retrieval-Augmented Generation (RAG) is worth exploring for generative AI applications.
+This makes Retrieval-Augmented Generation (RAG) an approach worth considering for generative AI applications.
 
-In this article, I explore how Amazon Bedrock Knowledge Bases supports RAG and what to consider when building an AI chatbot that uses private data.
+Here, I look at how Amazon Bedrock Knowledge Bases enables RAG and the issues to keep in mind when creating an AI chatbot grounded in private data.
 
 ## 1. How does RAG differ from a conventional chatbot?
 
-In a conventional LLM chatbot, the user's question is sent directly to the model to generate an answer.
+With a standard LLM chatbot, the model receives the user's question directly and produces a response.
 
-RAG adds an information retrieval step before generation.
+RAG places a retrieval step ahead of answer generation.
 
-For example, when an employee asks about leave policies, the system finds relevant passages in HR documents and supplies them to the LLM as context for its answer.
+For instance, if an employee asks about leave, the system can locate relevant passages in HR documents and provide those passages to the LLM as answer context.
 
-Instead of retraining the model whenever documents change, we can update the data source and synchronize the knowledge base.
+When documents are revised, the data source can be updated and the knowledge base synchronized, avoiding the need to retrain the model each time.
 
-Amazon Bedrock Knowledge Bases helps manage document processing, embedding generation, indexing, and retrieval. This article illustrates an S3 data source with a vector store such as Amazon OpenSearch Serverless; it is one implementation, rather than a requirement for every RAG system.
+Amazon Bedrock Knowledge Bases supports document processing, embedding creation, indexing, and retrieval. The example here uses an S3 source and a vector store such as Amazon OpenSearch Serverless, though other RAG designs may differ.
 
 ## 2. What is inside a RAG architecture on AWS?
 
-The architecture can be divided into two separate workflows.
+This architecture has two distinct workflows.
 
 ### Workflow one: Data ingestion
 
@@ -50,61 +50,61 @@ The architecture can be divided into two separate workflows.
 4. The question and retrieved context are supplied to a foundation model.
 5. The model generates an answer using the retrieved information, with source citations returned by an API that supports them.
 
-These workflows do not have to run at the same time. Documents can be processed in advance, while retrieval happens when a user asks a question.
+The two workflows can happen at different times: documents may be prepared ahead of time, and retrieval runs when a user submits a question.
 
 {{< blog-figure src="images/3-Blog/3.3-Blog3/bedrock-rag-architecture.png" alt="S3 documents are parsed, chunked, embedded, and indexed in a vector store. At query time, a knowledge base retrieves context and a foundation model produces an answer with source citations." caption="Figure 3. The two RAG workflows: document ingestion and indexing; context retrieval and answer generation." >}}
 
 ## 3. How do Retrieve and RetrieveAndGenerate differ?
 
-Two useful APIs for this knowledge base workflow are `Retrieve` and `RetrieveAndGenerate`.
+The knowledge base workflow offers two APIs to consider: `Retrieve` and `RetrieveAndGenerate`.
 
 ### Retrieve
 
-This API returns relevant content found in the knowledge base. Developers can manage the next steps themselves, such as reranking, context processing, prompt design, or choosing a model for generation.
+This API returns matching material from the knowledge base. Developers can then decide how to handle reranking, context preparation, prompt design, and model selection.
 
 ### RetrieveAndGenerate
 
-This API combines retrieval and answer generation in one operation. It is useful when building a RAG application with fewer components to manage directly.
+This API performs retrieval and answer generation together, which can simplify a RAG application by reducing the number of components developers manage themselves.
 
-I would consider `Retrieve` for research projects or systems that need more control over the RAG pipeline. `RetrieveAndGenerate` is worth considering when the goal is to build a document question-answering application quickly.
+For research or systems that need detailed control over the RAG pipeline, I would look at `Retrieve`. `RetrieveAndGenerate` may be a better fit when quickly assembling a document question-answering application.
 
 ## 4. What affects answer quality?
 
-Adding documents to a knowledge base does not guarantee that a chatbot will answer correctly.
+Simply loading documents into a knowledge base does not ensure that the chatbot's answers will be correct.
 
 ### Chunking strategy
 
-Very small chunks can lose context. Very large chunks may introduce irrelevant information into the prompt.
+If chunks are too short, useful context may be lost; if they are too long, unrelated details can enter the prompt.
 
 ### Embedding model
 
-The embedding model's ability to represent meaning affects retrieval, particularly for Vietnamese documents or specialized terminology.
+Retrieval quality depends in part on how well the embedding model captures meaning, especially with Vietnamese text and specialized terms.
 
 ### Metadata filtering
 
-Attributes such as document type, department, or update time can narrow the search scope. The backend must apply trusted authorization rules so that users cannot retrieve documents they are not permitted to access.
+Metadata such as document category, department, or update date can limit the search. The backend must enforce trusted access rules to keep users from retrieving documents outside their permissions.
 
 ### Data synchronization
 
-When documents in S3 change, synchronize the data source so that the knowledge base reflects the updated content.
+After changing files in S3, synchronize the source to bring the knowledge base up to date.
 
-Source citations do not guarantee that an answer is correct. The system still needs evaluation for retrieval relevance, answer accuracy, and faithfulness to its sources.
+The presence of source citations alone does not prove an answer is right. Evaluation should still measure retrieval relevance, response accuracy, and how faithfully the system uses its sources.
 
 ## 5. Cost and potential applications
 
-RAG costs can come from several components: data storage, embedding generation, the vector store, and foundation model token usage.
+RAG expenses may include data storage, embedding generation, the vector store, and tokens consumed by the foundation model.
 
-For a small project, I would choose a suitable model, limit the amount of context, and monitor vector store costs instead of automatically selecting the most powerful configuration.
+For a smaller project, I would select a model that fits the need, keep context concise, and track vector store charges instead of defaulting to the most powerful setup.
 
-Potential applications include chatbots that help students find study materials, enterprise knowledge assistants, customer support systems, and research assistants.
+Possible uses include student study assistants, enterprise knowledge chatbots, customer support, and research assistance.
 
 ## 6. Conclusion
 
-Amazon Bedrock Knowledge Bases reduces the infrastructure work involved in building a RAG application on AWS.
+Amazon Bedrock Knowledge Bases can reduce the infrastructure effort required to create RAG applications on AWS.
 
-However, the quality of an AI system depends on more than the strength of its LLM. Data organization, retrieval strategy, access control, and answer evaluation matter just as much.
+Still, an AI system's quality is shaped by more than its LLM. Data preparation, retrieval design, permission controls, and answer evaluation are equally important.
 
-A useful chatbot does not have to know everything. It needs to find the right information and answer based on what it finds.
+An effective chatbot need not know everything; it must locate relevant information and base its response on that evidence.
 
 ## References
 

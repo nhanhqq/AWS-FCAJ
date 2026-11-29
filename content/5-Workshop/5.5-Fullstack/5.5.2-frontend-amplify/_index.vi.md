@@ -7,9 +7,9 @@ pre: " <b> 5.5.2 </b> "
 
 ## 1. Đối chiếu cấu hình production
 
-Production triển khai website qua Site Lambda và API Gateway trên cùng origin với API. Thư mục `backend/src/labelvoice/web/` được đóng gói trong asset Lambda. CDK tạo ba hàm độc lập và bảng cache được bảo vệ.
+Ở production, Site Lambda phục vụ giao diện qua API Gateway cùng origin với API. CDK đưa `backend/src/labelvoice/web/` vào gói Lambda, đồng thời khai báo ba hàm riêng và bảng cache có bảo vệ.
 
-Chuẩn bị profile có quyền triển khai vào tài khoản dự án, region đích, email liên hệ OFF thực tế và kết quả rà soát sử dụng nguồn. Có thể để cloud speech tắt trong lượt đầu.
+Hãy chuẩn bị profile được cấp quyền trên account dự án, region đích, email OFF đang dùng và kết quả kiểm tra điều khoản nguồn. Trong lần deploy đầu, cloud speech có thể vẫn tắt.
 
 ## 2. Đặt account và cấu hình nguồn
 
@@ -31,9 +31,9 @@ export LABELVOICE_OFF_CONTACT_EMAIL
 export LABELVOICE_OFF_BASE_URL=https://world.openfoodfacts.org
 ```
 
-Đối chiếu account vừa in với tài khoản dự định triển khai. Repo kiểm tra chéo profile, account CDK và `LABELVOICE_EXPECTED_AWS_ACCOUNT`.
+So sánh account được in ra với đích triển khai. Repo sẽ đối chiếu account từ profile, account CDK và giá trị `LABELVOICE_EXPECTED_AWS_ACCOUNT`.
 
-Sau khi người vận hành đã rà soát điều kiện sử dụng OFF và cách ghi nguồn, đặt biến xác nhận mà repo yêu cầu. Nếu cần cloud speech, đặt ARN theo bài 5.4.3 trước khi synth.
+Khi đã xem điều khoản OFF và yêu cầu attribution, đặt biến xác nhận của repo. Nếu bật cloud speech, khai báo ARN theo bài 5.4.3 trước thao tác synth.
 
 ```bash
 export LABELVOICE_OFF_PRODUCTION_APPROVED=true
@@ -53,7 +53,7 @@ export LABELVOICE_OFF_PRODUCTION_APPROVED=true
 )
 ```
 
-Đọc diff trước khi xác nhận deploy, đặc biệt các thay đổi IAM và thay thế bảng. Bootstrap tạo tài nguyên hỗ trợ CDK trong account/region, dùng cho việc xuất bản asset. Production duy trì tài nguyên sau khi lệnh kết thúc.
+Trước khi triển khai, xem diff kỹ, nhất là quyền IAM và thay đổi thay thế bảng. Bootstrap chuẩn bị các tài nguyên CDK cần trong account/region để xuất bản asset. Các tài nguyên production vẫn hoạt động sau khi lệnh trả về.
 
 > **Ảnh cần bổ sung LV-18**  
 > Chụp CDK diff và CloudFormation `CREATE_COMPLETE` hoặc `UPDATE_COMPLETE`, kèm Outputs production. Gợi ý tệp `5-5-production-stack.png`.
@@ -71,22 +71,22 @@ curl -i "$LV_PRODUCTION_URL/v1/health"
 curl --silent --show-error --dump-header - --output /dev/null "$LV_PRODUCTION_URL/"
 ```
 
-Health dự kiến có `mode=aws-production` và cờ speech theo cấu hình. Mở trang, chọn một mã vạch trên sản phẩm thật, xem nguồn và đối chiếu nội dung trả về. Quan sát Network để xác nhận asset và API cùng endpoint.
+Endpoint health cần trả `mode=aws-production` và cờ speech đúng với cấu hình. Vào website, quét mã trên bao bì thật, kiểm tra nguồn và so sánh dữ liệu trả về. Xem Network để xác nhận API cùng các asset dùng chung endpoint.
 
-Thử nghe một mục. Nếu cloud speech tắt, dùng giọng thiết bị. Nếu bật, kiểm tra phản hồi speech và log Speech Lambda. Với 202/429/503, dùng hướng dẫn xử lý ở phần 5.4.
+Phát thử một mục. Khi cloud speech chưa bật, nghe bằng voice của thiết bị; nếu đã bật, xem response speech và log của Speech Lambda. Tham khảo phần 5.4 khi gặp 202, 429 hoặc 503.
 
 ## 5. Cài PWA
 
-Trên Android với trình duyệt hỗ trợ, dùng **Cài ứng dụng** hoặc **Thêm vào màn hình chính**. Trên iPhone, mở bằng Safari, chọn **Chia sẻ → Thêm vào màn hình chính**.
+Trên browser Android tương thích, chọn **Cài ứng dụng** hoặc **Thêm vào màn hình chính**. Với iPhone, mở bằng Safari rồi nhấn **Chia sẻ → Thêm vào màn hình chính**.
 
-Sau lần tải đầu, mở lại ứng dụng và kiểm tra cache giao diện, mô hình OCR và thông báo khi tra cứu mất mạng. Các response sản phẩm, health và speech sử dụng mạng. Thực hiện ma trận chi tiết ở bài 5.5.3.
+Sau khi tải tài nguyên lần đầu, mở lại PWA để kiểm tra giao diện và OCR từ cache cùng thông báo khi offline. Request product, health và speech vẫn cần kết nối mạng. Bài 5.5.3 có ma trận xác thực đầy đủ.
 
 > **Ảnh cần bổ sung LV-19**  
 > Chụp thao tác cài PWA, biểu tượng trên màn hình chính và ứng dụng mở độc lập. Gợi ý tệp `5-5-pwa-install.png`.
 
 ## 6. Cập nhật phiên bản
 
-Khi sửa giao diện hoặc backend, commit thay đổi, chạy lại test, synth, diff và deploy cùng stack. Đối chiếu asset mới trên Network và reload ứng dụng sau khi service worker nhận phiên bản mới. Ghi commit và thời điểm cập nhật để theo dõi kết quả.
+Mỗi lần cập nhật UI hoặc backend, commit mã rồi chạy lại test, synth, diff và deploy vào stack đó. Xác minh asset mới trong Network, sau đó reload app khi service worker đã cập nhật. Lưu commit và thời điểm triển khai để truy lại phiên bản.
 
 **Checkpoint** là production URL, ba Lambda đúng role/route, lookup có nguồn, speech theo cấu hình và kết quả kiểm tra PWA.
 

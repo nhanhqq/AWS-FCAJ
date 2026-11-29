@@ -7,7 +7,7 @@ pre: " <b> 5.5 </b> "
 
 ## Chọn lượt triển khai
 
-Bắt đầu bằng trial để kiểm tra HTTPS, API và đóng gói tài nguyên. Tiếp theo, dùng chế độ `phone` nếu cần trực tiếp thao tác và chụp Console. Production có cấu hình nguồn dữ liệu và kiểm tra tài khoản riêng.
+Trước hết chạy trial để xem HTTPS, API và các asset đã đóng gói hoạt động ra sao. Dùng chế độ `phone` để thao tác trên điện thoại và chụp AWS Console. Production có bước xác nhận account và nguồn dữ liệu riêng.
 
 | Luồng | Lệnh chính | Vòng đời |
 | --- | --- | --- |
@@ -15,17 +15,17 @@ Bắt đầu bằng trial để kiểm tra HTTPS, API và đóng gói tài nguy�
 | Thử điện thoại | `bash scripts/aws_trial.sh phone` | Giữ URL đến Enter, Ctrl+C hoặc hết 30 phút |
 | Production | `npx cdk deploy LabelVoiceProduction` | Duy trì trong tài khoản đích |
 
-[5.5.1 Trial AWS và điện thoại](5.5.1-backend-deploy/) mô tả toàn bộ lượt thử. [5.5.2 Production và PWA](5.5.2-frontend-amplify/) hướng dẫn cấu hình nguồn và triển khai ba Lambda. [5.5.3 Kiểm thử PWA và người dùng](5.5.3-validation/) có các tác vụ xác thực và bảng ghi kết quả.
+[5.5.1 Trial AWS và điện thoại](5.5.1-backend-deploy/) trình bày cách chạy một phiên trial. [5.5.2 Production và PWA](5.5.2-frontend-amplify/) bao gồm cấu hình nguồn và triển khai ba Lambda. [5.5.3 Kiểm thử PWA và người dùng](5.5.3-validation/) đưa ra tác vụ xác thực cùng mẫu ghi kết quả.
 
 ## Chuẩn bị kiểm thử giao diện
 
-Repo có các bài kiểm tra tại `backend/tests/browser/`. Runner PowerShell cần local server ở cổng 8080 với OFF đã bật vì có ca đọc dữ liệu thật. Theo bài 5.4.1, cấu hình endpoint phù hợp rồi chạy từ thư mục gốc.
+Các ca browser test nằm ở `backend/tests/browser/`. Runner PowerShell cần server local trên cổng 8080 và OFF được bật, vì một số bước truy xuất sản phẩm thật. Thiết lập endpoint theo bài 5.4.1 rồi chạy lệnh từ gốc repo.
 
 ```powershell
 & ./backend/tests/browser/run_reviews.ps1
 ```
 
-Runner ghim `@playwright/cli@0.1.24`, mở trình duyệt cho mỗi file review và lưu báo cáo tại `.playwright-cli/review-report.json` cùng log từng bài. Đọc prerequisite trong `FEATURE_TEST_AUDIT.md` trước khi chạy. Lưu kết quả của lượt chạy hiện tại.
+Runner cố định phiên bản `@playwright/cli@0.1.24`, mở browser riêng cho mỗi review, rồi tạo `.playwright-cli/review-report.json` và log từng ca. Xem prerequisite trong `FEATURE_TEST_AUDIT.md` trước khi chạy và giữ lại báo cáo mới nhất.
 
 ## Ma trận kiểm tra thủ công
 
@@ -45,6 +45,6 @@ Runner ghim `@playwright/cli@0.1.24`, mở trình duyệt cho mỗi file review 
 
 ## Hồ sơ bàn giao
 
-Ghi commit, tên profile/region, môi trường, thiết bị và phiên bản trình duyệt. Với mỗi tác vụ, ghi kết quả đạt/chưa đạt, thời gian và lỗi quan sát được. Repo có kế hoạch kiểm tra điện thoại và người dùng mục tiêu để bạn bổ sung kết quả thực địa.
+Ghi lại commit, profile, region, môi trường, mẫu máy và phiên bản trình duyệt để bàn giao. Mỗi tác vụ cần có kết quả, thời lượng cùng lỗi quan sát được; dùng kế hoạch phone và user validation trong repo để thêm dữ liệu thực tế.
 
 [Kế hoạch xác thực điện thoại và sản phẩm](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/PHONE_AND_PRODUCT_VALIDATION_PLAN.md)

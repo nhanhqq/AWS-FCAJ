@@ -7,7 +7,7 @@ pre: " <b> 5.4 </b> "
 
 ## Mục tiêu
 
-Phần này nối hành vi người dùng với các file xử lý trong repo. Website dùng Python ở phía server và JavaScript trên trình duyệt. API Gateway chuyển request theo route, còn ba Lambda production tách các trách nhiệm thực thi.
+Ở phần này, lần theo từng thao tác trên giao diện đến file xử lý tương ứng. Server chạy handler Python, trình duyệt chạy JavaScript, còn API Gateway đưa request đến ba Lambda riêng trong production.
 
 | Hàm production | Python handler | Công việc |
 | --- | --- | --- |
@@ -35,13 +35,13 @@ Phần này nối hành vi người dùng với các file xử lý trong repo. W
 
 ## Dữ liệu thực hành
 
-Dùng fixture `000000000000` cho luồng mặc định và trial. Để đọc dữ liệu thật ở local, bật OFF theo bài 5.4.1 với email liên hệ thực tế. Ghi lại môi trường và nguồn trong từng ảnh kết quả.
+Luồng mặc định và trial sử dụng fixture `000000000000`. Muốn lấy dữ liệu OFF thật ở local, làm theo bài 5.4.1 và khai báo email liên hệ của dự án. Mỗi kết quả chụp lại cần ghi môi trường cùng nguồn dữ liệu.
 
 > **Ảnh cần bổ sung LV-07**  
 > Chụp ba hàm production trong Lambda Console khi đã triển khai production. Nếu chỉ làm trial, chụp `LabelVoiceTrialHandler` và ghi rõ môi trường trial. Gợi ý tệp `5-4-lambda-functions.png`.
 
 ## Tiêu chí hoàn thành
 
-Thực hiện được một lượt nhập mã, một lượt đọc ảnh và một lượt nghe, sau đó chỉ ra nguồn dữ liệu và trạng thái của từng kết quả. Kiểm tra thêm mã không hợp lệ, quyền camera bị từ chối và thiếu giọng tiếng Việt để thấy phương án phục hồi trên giao diện.
+Hoàn thành thao tác tra mã, đọc ảnh và phát giọng; giải thích nguồn cũng như trạng thái dữ liệu của kết quả. Sau đó thử mã sai, từ chối camera và dùng thiết bị không có giọng Việt để xem giao diện hỗ trợ tiếp tục ra sao.
 
 [Danh mục handler trong repo](https://github.com/nhanhqq/LabelVoice/tree/ac13457658214a346d6437fe648685a0287fbfbb/backend/src/labelvoice)

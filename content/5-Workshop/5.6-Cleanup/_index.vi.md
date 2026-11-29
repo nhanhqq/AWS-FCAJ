@@ -7,13 +7,13 @@ pre: " <b> 5.6 </b> "
 
 ## 1. Kết thúc lượt trial bình thường
 
-Với `trial`, script tự chạy cleanup sau smoke. Với `phone`, nhấn Enter ở terminal đang chờ. Đối chiếu hai thông báo xác nhận xóa `LabelVoiceTrial` và bucket S3 tạm.
+Lệnh `trial` tự dọn tài nguyên sau smoke test. Để kết thúc `phone`, nhấn Enter tại terminal đang chờ rồi kiểm tra output báo đã xóa `LabelVoiceTrial` và bucket S3 tạm.
 
-Ghi lại tên bảng và bucket trước khi kết thúc nếu cần bằng chứng Console. Trial stack dùng chính sách `DESTROY` cho bảng và log. Bucket staging do script quản lý ngoài stack.
+Nếu cần chụp bằng chứng Console, lưu tên bảng và bucket trước khi đóng phiên. Bảng và log của trial dùng `DESTROY`; script xử lý bucket staging riêng, bên ngoài stack.
 
 ## 2. Kiểm tra sau khi script kết thúc
 
-Trong Git Bash từ gốc LabelVoice, dùng đúng profile/region của lượt thử.
+Tại gốc LabelVoice trong Git Bash, chọn lại profile và region đã dùng cho lần chạy đó.
 
 ```bash
 export AWS_PROFILE=labelvoice-pilot
@@ -23,16 +23,16 @@ aws cloudformation describe-stacks --stack-name LabelVoiceTrial \
   --profile "$AWS_PROFILE" --region "$LV_AWS_REGION"
 ```
 
-Khi stack đã xóa, lệnh describe-stacks có thể báo stack không tồn tại. Lệnh `status` tự ẩn lỗi đọc, nên kiểm tra thêm danh tính STS và lệnh CLI trực tiếp khi output trống.
+Sau khi stack bị xóa, `describe-stacks` có thể trả về trạng thái không tồn tại. Vì `status` bỏ qua lỗi đọc, hãy xác minh danh tính STS và gọi trực tiếp lệnh CLI nếu không thấy output.
 
-Kiểm tra S3 Console để xác nhận bucket đúng tên đã biến mất. Nếu có tên bảng trial đã ghi lại, dùng DynamoDB Console để xác nhận bảng đã được dọn.
+Vào S3 Console tìm đúng tên bucket để xác nhận đã xóa. Dùng tên bảng đã lưu để kiểm tra trạng thái trong DynamoDB Console.
 
 > **Ảnh cần bổ sung LV-23**  
 > Chụp kết quả cleanup trong terminal và Console sau khi lọc theo tên tài nguyên của lượt thử. Gợi ý tệp `5-6-trial-cleanup.png`.
 
 ## 3. Khôi phục khi phiên bị gián đoạn
 
-Trước khi dọn, xem stack để xác định đúng tài nguyên của lượt trial.
+Trước khi chạy cleanup, kiểm tra stack và các tài nguyên trial còn lại.
 
 ```bash
 aws sts get-caller-identity --profile "$AWS_PROFILE"
@@ -41,9 +41,9 @@ aws cloudformation describe-stack-resources --stack-name LabelVoiceTrial \
 bash scripts/aws_trial.sh destroy
 ```
 
-Lệnh `destroy` đợi stack xóa xong. Nếu `DELETE_FAILED`, đọc Events, kiểm tra resource lỗi và xử lý quyền/phụ thuộc rồi thực hiện lại.
+Lệnh `destroy` chờ CloudFormation hoàn tất xóa stack. Nếu gặp `DELETE_FAILED`, xem Events để tìm resource gây lỗi, xử lý quyền hoặc phụ thuộc rồi thử lại.
 
-Bucket tạm của lượt trước cần được kiểm tra riêng. Điền chính xác tên bucket đã ghi trong lượt trial, xem object trước khi xóa gói mã tạm và bucket.
+Bucket staging còn sót từ phiên trước cần một lượt kiểm tra riêng. Dùng đúng tên đã ghi lại, xem danh sách object rồi mới xóa ZIP trial và bucket.
 
 ```bash
 read -r -p "Exact temporary trial bucket to remove: " LV_TRIAL_BUCKET
@@ -55,13 +55,13 @@ aws s3api delete-bucket --bucket "$LV_TRIAL_BUCKET" \
   --profile "$AWS_PROFILE" --region "$LV_AWS_REGION"
 ```
 
-Xác nhận bucket thuộc đúng lượt trial qua tên, nội dung và ghi chú triển khai trước khi chạy delete. Nếu còn object khác, kiểm tra nguồn gốc để quyết định dọn tiếp. Kết quả xóa stack và bucket phải được xác nhận riêng.
+Trước khi xóa, dùng tên bucket, nội dung và ghi chú deploy để chắc chắn nó thuộc trial. Tìm hiểu các object lạ trước khi dọn tiếp. Xác nhận riêng kết quả xóa stack và bucket.
 
 ## 4. Ngừng production khi kết thúc sử dụng
 
-Production có termination protection, bảng có deletion protection, bảng/log dùng `RETAIN`. Trước khi ngừng, lưu tên bảng, log group, endpoint và kết quả cần giữ. Thực hiện phần này khi chủ dự án quyết định ngừng môi trường.
+Stack production bật termination protection, bảng bật deletion protection và bảng/log có chính sách `RETAIN`. Khi chủ dự án quyết định ngừng môi trường, hãy lưu tên tài nguyên, log group, endpoint cùng dữ liệu cần giữ trước.
 
-Dùng production profile và region đã đặt ở bài 5.5.2.
+Chọn lại production profile và region đã khai báo trong bài 5.5.2.
 
 ```bash
 aws cloudformation list-stack-resources --stack-name LabelVoiceProduction \
@@ -74,20 +74,20 @@ aws cloudformation update-termination-protection --no-enable-termination-protect
 )
 ```
 
-Giữ cấu hình synth production từ bài 5.5.2 khi dùng CDK destroy, vì ứng dụng CDK kiểm tra account và provider lúc khởi tạo. Đọc danh sách stack trước khi xác nhận.
+Khi chạy CDK destroy, giữ các biến synth production từ bài 5.5.2 vì CDK kiểm tra account/provider ngay lúc khởi động. Xem thông tin stack mục tiêu rồi mới xác nhận.
 
-Sau khi stack xóa, bảng cache và log được giữ lại theo chính sách. Nếu tiếp tục dọn hoàn toàn, chọn đúng bảng trong DynamoDB Console, tắt deletion protection, rồi xóa sau khi xác nhận dữ liệu cần giữ. Chọn các log group LabelVoice đã ghi lại và xóa khi hết nhu cầu lưu.
+Stack bị xóa nhưng bảng cache và log vẫn còn do chính sách retention. Để dọn tiếp, tìm đúng bảng trong DynamoDB Console, tắt deletion protection và chỉ xóa sau khi lưu dữ liệu cần thiết. Các log group LabelVoice đã ghi tên có thể xóa khi không còn yêu cầu lưu.
 
-Secrets Manager chứa secret tham chiếu có vòng đời riêng. Kiểm tra nơi khác đang dùng trước khi lên lịch xóa secret. CDK bootstrap có thể phục vụ các stack khác trong account/region. Rà soát asset và tài nguyên bootstrap theo phạm vi dự án trước khi quyết định gỡ.
+Secret trong Secrets Manager có vòng đời độc lập. Hãy kiểm tra có ứng dụng nào khác dùng nó trước khi lên lịch xóa. CDK bootstrap cũng có thể phục vụ stack khác cùng account/region, nên cần xác nhận phạm vi sở hữu các asset và tài nguyên bootstrap trước khi gỡ.
 
-CloudFormation có thể hoàn tất xóa stack trong khi tài nguyên `Retain` vẫn tồn tại và tiếp tục phát sinh phí tương ứng. [Tài liệu DeletionPolicy của AWS](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
+CloudFormation có thể báo stack đã xóa dù tài nguyên `Retain` vẫn còn và vẫn có thể tính phí. [Tài liệu DeletionPolicy của AWS](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
 
 > **Ảnh cần bổ sung LV-24**  
 > Nếu có ngừng production, chụp trạng thái stack cùng danh sách tài nguyên được giữ/xóa và xác nhận cuối cùng. Gợi ý tệp `5-6-production-retained.png`.
 
 ## 5. Kết thúc local và kiểm tra cuối
 
-Dừng server local bằng Ctrl+C. Xóa dữ liệu lịch sử/từ cần chú ý bằng các nút trong app nếu đã bật lưu trên trình duyệt. Khi cần thử PWA từ đầu, gỡ ứng dụng và xóa site data qua cài đặt trình duyệt.
+Dùng Ctrl+C để tắt server local. Nếu đã bật lưu trên trình duyệt, xóa history và các cụm từ theo dõi trong app. Muốn làm mới bài thử PWA, gỡ ứng dụng rồi xóa site data trong phần cài đặt browser.
 
 | Hạng mục | Bằng chứng hoàn thành |
 | --- | --- |
@@ -98,4 +98,4 @@ Dừng server local bằng Ctrl+C. Xóa dữ liệu lịch sử/từ cần chú 
 | Tài nguyên retained | Có danh sách và quyết định lưu/xóa |
 | Local/PWA | Server dừng và dữ liệu thử cục bộ được quản lý |
 
-Hoàn tất workshop khi các kết quả thực hành đã được ghi lại và tài nguyên có chủ sở hữu cùng trạng thái vòng đời rõ ràng.
+Kết thúc workshop sau khi đã lưu kết quả thực hành và xác định chủ sở hữu, trạng thái vòng đời cho từng tài nguyên còn lại.

@@ -13,10 +13,10 @@ pre: " <b> 4.4. </b> "
 
 ## **Event Objectives**
 
-* Provide comprehensive knowledge and hands-on experience with **AWS DevOps services**.  
-* Introduce and practice core DevOps components including **CI/CD, Infrastructure as Code (IaC), container services, and monitoring & observability**.  
-* Help participants understand **DevOps culture, principles, and best practices**.  
-* Guide attendees on how to **practically implement DevOps processes on AWS**.
+* Build broad knowledge and practical familiarity with **AWS DevOps services**.  
+* Learn and practice essential DevOps areas such as **CI/CD, Infrastructure as Code (IaC), container services, and monitoring & observability**.  
+* Develop an understanding of **DevOps culture, principles, and best practices**.  
+* Show participants how to **apply DevOps workflows on AWS**.
 
 
 ## **Program Structure & Main Content**
@@ -25,41 +25,41 @@ pre: " <b> 4.4. </b> "
 
 #### **AWS Certification Roadmap**
 
-* Introduction to relevant certifications:
+* Overview of certifications related to this field:
   * **AWS Certified DevOps Engineer – Professional**  
   * **AWS Certified Solutions Architect**  
   * **AWS Certified SysOps Administrator**  
 
 #### **Next Steps**
 
-* Learning resources  
-* Guidance for continued hands-on practice and skill development in AWS DevOps
+* Study materials  
+* Suggestions for ongoing AWS DevOps practice and technical growth
 
 
 ## **Key Highlights**
 
 * **CI/CD Pipeline**  
-  * AWS CodePipeline provides an end-to-end solution to automate software delivery from source to production.
+  * AWS CodePipeline can automate the delivery path from source code through production.
 
 * **Infrastructure as Code (IaC)**  
-  * Both CloudFormation and AWS CDK offer powerful infrastructure management capabilities.  
-  * **AWS CDK provides a better developer experience** by using familiar programming languages.
+  * CloudFormation and AWS CDK both support comprehensive infrastructure management.  
+  * **AWS CDK can feel more natural to developers** because it uses familiar programming languages.
 
 * **Container Services**  
   * AWS offers multiple container options:
     * **Amazon ECS**
     * **Amazon EKS**
     * **AWS App Runner**  
-  * Suitable for different use cases, complexity levels, and operational needs.
+  * Each option fits different scenarios, levels of complexity, and operating requirements.
 
 * **Observability**  
-  * **Amazon CloudWatch** and **AWS X-Ray** together deliver comprehensive:
+  * **Amazon CloudWatch** together with **AWS X-Ray** supports:
     * Monitoring  
     * Logging  
     * Distributed tracing  
 
 * **DevOps Culture**  
-  * DevOps success requires **cultural transformation**, not just tools and technology.
+  * Successful DevOps depends on **changing the way teams work**, in addition to adopting tools.
 
 * **Best Practices**  
   * Feature flags  
@@ -70,64 +70,64 @@ pre: " <b> 4.4. </b> "
 ## **What I Learned**
 
 * **DevOps is Culture First**  
-  * Tools matter, but **mindset and collaboration** are the real foundation of DevOps success.
+  * Tools are useful, yet **team mindset and collaboration** form the basis for DevOps success.
 
 * **CI/CD Automation**  
-  * Automating the entire delivery pipeline significantly improves release speed and system reliability.
+  * Full-pipeline automation can accelerate releases and improve system dependability.
 
 * **Benefits of IaC**  
-  * Version-controlled infrastructure  
-  * Repeatability and consistency  
-  * Faster and safer infrastructure changes
+  * Keep infrastructure changes under version control  
+  * Recreate environments consistently  
+  * Make infrastructure updates more quickly and safely
 
 * **Container Strategy**  
-  * Selecting the right container service depends on:
+  * The choice of container service should reflect:
     * System complexity  
     * Team expertise  
     * Operational requirements
 
 * **Observability Matters**  
-  * Robust monitoring and tracing are essential for maintaining reliable systems.
+  * Strong monitoring and tracing help keep systems reliable.
 
 
 ## **Applications to Work**
 
 * **Implement CI/CD**  
-  * Use AWS CodePipeline for automated deployments in current projects.
+  * Add AWS CodePipeline to automate deployments in ongoing projects.
 
 * **Adopt IaC**  
-  * Begin managing infrastructure with CloudFormation or AWS CDK.
+  * Start defining infrastructure through CloudFormation or AWS CDK.
 
 * **Container Migration**  
-  * Identify opportunities to containerize existing applications.
+  * Find existing applications that could benefit from containers.
 
 * **Improve Monitoring**  
-  * Enhance CloudWatch dashboards and alarms for better system visibility.
+  * Refine CloudWatch dashboards and alarms to improve visibility into systems.
 
 * **DevOps Practices**  
-  * Apply DevOps principles and best practices in day-to-day work.
+  * Bring DevOps principles and practices into everyday tasks.
 
 
 ## **Event Experience**
 
-Before attending the workshop, I thought DevOps was mainly about tools like Docker or Jenkins.  
-This session helped me gain a deeper understanding of **“DevOps Culture.”**
+Before this workshop, I mostly associated DevOps with tools such as Docker and Jenkins.  
+The session broadened my understanding of **“DevOps Culture.”**
 
-* Successfully building a **fully automated CI/CD pipeline from code commit to production deployment** was extremely satisfying and highlighted how much repetitive work can be eliminated.  
-* The **Observability session with AWS X-Ray** was especially impressive—like having “X-ray vision” into the application, clearly identifying where requests slow down.  
-* Hands-on labs helped remove my fear of “deploying,” as everything is now controlled, repeatable, and automated.
+* Creating a **fully automated CI/CD pipeline from code commit through production deployment** was rewarding and showed how much manual repetition automation can remove.  
+* The **Observability session with AWS X-Ray** stood out because it made it easier to see where requests were slowing down, almost like looking inside the application.  
+* The practical labs made deployment feel less intimidating by showing how the process can be controlled, repeated, and automated.
 
 
 ## **Key Takeaways**
 
 * **Automation is Key**  
-  * Any task performed manually more than twice should be automated.  
-  * CI/CD not only accelerates delivery but also minimizes human error.
+  * Consider automating tasks that have to be done manually more than twice.  
+  * CI/CD speeds up delivery and can reduce mistakes made by hand.
 
 * **DevOps is a Shared Responsibility**  
-  * CI/CD and monitoring are not just for DevOps engineers.  
-  * As a developer, understanding these processes helps in writing code that is easier to deploy and debug.
+  * CI/CD and monitoring are relevant beyond the DevOps role.  
+  * Developers who understand these workflows can write code that is easier to deploy and troubleshoot.
 
 * **Measure Everything**  
-  * You cannot improve what you cannot measure.  
-  * Proper monitoring and logging must be set up from the very beginning.
+  * Improvement depends on having something measurable.  
+  * Monitoring and logging should be part of the initial setup.

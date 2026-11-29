@@ -12,9 +12,9 @@ pre: " <b> 4.6. </b> "
 
 ## **Mục Đích Của Sự Kiện**
 
-* Giới thiệu tầm nhìn Agentic AI của AWS và dịch vụ Amazon Bedrock AgentCore.  
-* Trình bày giải pháp agentic từ đối tác Diaflow và CloudThinker cùng các case study thực tế.  
-* Thảo luận kiến trúc và best practices khi xây dựng hệ thống Agentic AI.
+* Tìm hiểu định hướng Agentic AI của AWS và Amazon Bedrock AgentCore.  
+* Khám phá giải pháp agentic của Diaflow, CloudThinker và các case study ứng dụng.  
+* Trao đổi về thiết kế kiến trúc và best practices cho hệ thống Agentic AI.
 
 ## **Danh Sách Diễn Giả**
 
@@ -29,134 +29,134 @@ pre: " <b> 4.6. </b> "
 
 ### **Opening – Nguyen Gia Hung**
 
-* Giới thiệu mục tiêu workshop: hiểu đúng về Agentic AI trên AWS, cách vận hành, và xây dựng workflow thực tế.
+* Trình bày mục tiêu workshop: nắm Agentic AI trên AWS, cách hệ thống hoạt động và cách xây dựng workflow thực tiễn.
 
 ### **Amazon Bedrock AgentCore – Kien Nguyen**
 
 #### **1\. Tiến hóa của Agentic AI**
 
-* Từ chatbot → agent → multi-agent.  
-* Tầm nhìn AWS: xây dựng nền tảng tốt nhất để phát triển và mở rộng AI agents.  
-* Hệ sinh thái frameworks: CrewAI, Google ADK, LangGraph, LangChain, LlamaIndex, OpenAI Agents SDK, Strands Agents.
+* Quá trình phát triển từ chatbot → agent → multi-agent.  
+* Định hướng AWS là tạo nền tảng để xây dựng, mở rộng các AI agents.  
+* Một số framework trong hệ sinh thái: CrewAI, Google ADK, LangGraph, LangChain, LlamaIndex, OpenAI Agents SDK, Strands Agents.
 
 #### **2\. Kiến trúc AgentCore:**
 
 **I. Enhance with tools & memory**
 
-* **Memory:** contextual \+ long-term; hỗ trợ self-managed storage.  
-* **Gateway:** chuyển API/Lambda thành tool; hỗ trợ MCP \+ IAM.  
-* **Browser Tool:** cho phép agent truy xuất web/nguồn được phép.  
-* **Interpreter:** môi trường tính toán sandbox để phân tích data, sinh mã, chạy script an toàn.
+* **Memory:** lưu contextual \+ long-term và hỗ trợ self-managed storage.  
+* **Gateway:** cung cấp API/Lambda dưới dạng tool, tích hợp MCP \+ IAM.  
+* **Browser Tool:** cho agent truy cập web và các nguồn đã được cho phép.  
+* **Interpreter:** tạo sandbox để phân tích data, viết mã và chạy script an toàn hơn.
 
 **II. Deploy securely at scale**
 
-* **Runtime:** serverless, hỗ trợ long-running workloads, tối ưu chi phí, session isolation.  
-* **Identity:** quản lý danh tính agent, phân quyền, audit, kiểm soát tool/API được phép gọi.
+* **Runtime:** môi trường serverless, chạy được long-running workloads, tối ưu chi phí và tách biệt session.  
+* **Identity:** kiểm soát danh tính agent, quyền truy cập, audit và danh sách tool/API được gọi.
 
 **III. Agentic operations**
 
-* **Observability:** tracing plan → tool calls; metrics (token, latency); logs chi tiết.
+* **Observability:** theo dõi plan → tool calls, các metrics như token và latency, cùng log chi tiết.
 
 #### **3\. Key Benefits**
 
-* Không cần quản lý hạ tầng.  
-* Tối ưu performance – scalability – security – governance  
-* Chuẩn hóa multi-agent enterprise.  
-* Có giải pháp partner sẵn trên AWS Marketplace.  
+* Không phải trực tiếp vận hành hạ tầng.  
+* Hỗ trợ performance, scalability, security và governance.  
+* Chuẩn hóa cách xây hệ multi-agent cho enterprise.  
+* Tìm thấy các giải pháp của đối tác trên AWS Marketplace.  
 * Demo/POC: [agentcore.builderstudio.marketing.aws.dev](http://agentcore.builderstudio.marketing.aws.dev)
 
 ### **Diaflow – Use Case - Viet Pham**
 
 #### **1\. Vấn đề doanh nghiệp**
 
-* Tốn thời gian cho tác vụ lặp lại.  
-* Lo ngại data privacy khi dùng AI bên ngoài.  
-   ➡ Diaflow chạy trực tiếp trong hạ tầng doanh nghiệp → dữ liệu không rời môi trường nội bộ.
+* Những tác vụ lặp đi lặp lại tiêu tốn nhiều thời gian.  
+* Sử dụng AI bên ngoài có thể tạo lo ngại về data privacy.  
+   ➡ Diaflow hoạt động trong hạ tầng doanh nghiệp, nên dữ liệu không rời khỏi môi trường nội bộ.
 
 #### **2\. Kiến trúc**
 
-* Multi-agent architecture.  
-* User-defined workflows theo quy trình doanh nghiệp.  
-* Dễ đóng gói thành widget hoặc tích hợp trực tiếp.
+* Kiến trúc dựa trên nhiều agent.  
+* Cho phép tạo workflow theo quy trình do doanh nghiệp định nghĩa.  
+* Có thể đóng gói thành widget hoặc kết nối trực tiếp vào hệ thống.
 
 #### **3\. Điểm nổi bật**
 
-* Tự động hóa tác vụ lặp lại → tăng hiệu suất.  
-* Cost saving: giảm thời gian xử lý, giảm lỗi thủ công.  
-* Triển khai nhanh.  
-* Dễ sử dụng, phù hợp non-technical users.
+* Tự động xử lý công việc lặp lại để tăng hiệu suất.  
+* Tiết kiệm chi phí nhờ rút ngắn thời gian và hạn chế sai sót thủ công.  
+* Hỗ trợ đưa vào sử dụng nhanh.  
+* Giao diện dễ tiếp cận với non-technical users.
 
 #### **4\. Case Studies**
 
-* Trích xuất dữ liệu \+ phân tích tự động.  
-* Procurement automation.  
-* Clinical workflow automation.  
-* Vital metrics digitization from legacy systems.  
-* Automation online payments.
+* Tự động trích xuất và phân tích dữ liệu.  
+* Tự động hóa mua sắm.  
+* Tự động hóa quy trình lâm sàng.  
+* Số hóa chỉ số quan trọng từ hệ thống cũ.  
+* Tự động xử lý thanh toán trực tuyến.
 
 ### **CloudThinker**
 
 #### **CloudThinker Intro – Thang Ton**
 
-**Focus:** Agentic AI for Cloud Operations  
- **Capabilities:** collaboration, automation, optimization, continuous learning, multi-cloud support  
- **Features:** code review, incident response, operation automation, infra observability (Coming soon: Kubernetes management, Cloud Keeper)
+**Focus:** Agentic AI dành cho Cloud Operations  
+ **Capabilities:** phối hợp, tự động hóa, tối ưu, học liên tục và hỗ trợ multi-cloud  
+ **Features:** review code, xử lý sự cố, tự động hóa vận hành, quan sát hạ tầng (Coming soon: Kubernetes management, Cloud Keeper)
 
 #### **CloudThinker Agentic Orchestration & Context Optimization – Henry Bui**
 
 **1\. So sánh Chatbot – Agent – Multi-Agent**
-* Chatbot: reactive, rule-based.  
-* Agent: planning \+ tool use.  
-* Multi-agent: phối hợp vai trò xử lý nhiệm vụ phức tạp.
+* Chatbot: phản hồi theo quy tắc khi được hỏi.  
+* Agent: có khả năng lập kế hoạch \+ sử dụng tool.  
+* Multi-agent: các vai trò phối hợp để giải quyết việc phức tạp.
 
 **2\. Getting started with agents**
-* Bắt đầu với kiến trúc đơn giản như ReAct.  
-* Thiết lập evals & observability ngay từ đầu.  
-* Tool design ảnh hưởng mạnh đến chất lượng output.  
-* Áp dụng “quick win techniques”.
+* Khởi đầu từ cách thiết kế gọn như ReAct.  
+* Tích hợp evals & observability ngay từ bước đầu.  
+* Thiết kế tool có ảnh hưởng đáng kể đến output.  
+* Tận dụng “quick win techniques”.
 
 **3\. Khi single-agent chạm giới hạn**
-* Khi yêu cầu tăng độ phức tạp → cần multi-agent hoặc multi-session single-agent.  
+* Khi độ phức tạp tăng → cân nhắc multi-agent hoặc multi-session single-agent.  
    **Multi-agent components:** supervisor, transfer architecture, specialized agents.
 
 **4\. Context Optimization Techniques**
-* Prompt caching.  
-* Context compaction.  
-* Tool consolidation (reports, dashboards, slideshows).  
-* Parallel tool calling.
+* Caching prompt.  
+* Nén context.  
+* Gộp kết quả tool (reports, dashboards, slideshows).  
+* Gọi nhiều tool song song.
 
 #### **CloudThinker Hack: Hands-on Workshop – Kha Van**
-Thực hành sử dụng CloudThinker với các use case.
+Thực hành các use case khác nhau bằng CloudThinker.
 
 ## **Những Gì Học Được**
 ##### **Về AgentCore**
 
-Nền tảng mạnh mẽ giúp doanh nghiệp xây AI agent an toàn, linh hoạt, không phải lo hạ tầng.
+AgentCore cung cấp nền tảng để doanh nghiệp tạo AI agent an toàn và linh hoạt mà không phải tự quản lý hạ tầng.
 
 ##### **Về Diaflow**
 
-Hiệu quả rõ rệt trong tự động hóa quy trình lặp lại, bảo mật dữ liệu và tiết kiệm chi phí.
+Diaflow cho thấy lợi ích trong việc tự động hóa quy trình thường xuyên, bảo vệ dữ liệu và giảm chi phí.
 
 ##### **Về CloudThinker**
 
-Tối ưu hoá cloud ops thông qua agentic orchestration & multi-agent optimization.
+CloudThinker cải thiện cloud ops nhờ agentic orchestration và multi-agent optimization.
 
 ##### **Về Technical Practices**
 
-* Bắt đầu kiến trúc đơn giản.  
-* Chú trọng evals và observability.  
-* Tối ưu context (caching, compaction, parallel calling).
+* Khởi đầu với kiến trúc gọn.  
+* Ưu tiên evals và observability.  
+* Giảm context qua caching, compaction và parallel calling.
 
 ## **Ứng Dụng Vào Công Việc**
 
-* Thử nghiệm Amazon Bedrock AgentCore cho agentic AI đa bước, yêu cầu scalability và security.  
-* Dùng Diaflow để automate quy trình doanh nghiệp cần privacy cao.  
-* Dùng CloudThinker cho cloud ops (cost, security, infra optimization).  
-* Khi build agentic hệ thống phức tạp: bắt đầu modular, memory \+ observability từ đầu để dễ mở rộng.
+* Khám phá Amazon Bedrock AgentCore cho agentic AI nhiều bước cần scalability và security.  
+* Ứng dụng Diaflow để tự động hóa quy trình doanh nghiệp có yêu cầu privacy cao.  
+* Dùng CloudThinker cho cloud ops như quản lý cost, security và tối ưu infra.  
+* Với hệ agentic phức tạp, bắt đầu theo hướng modular và bổ sung memory \+ observability sớm để hỗ trợ mở rộng.
 
 ## **Trải nghiệm trong event**
 
-Buổi workshop mang đến góc nhìn toàn diện về xu hướng Agentic AI, gồm tầm nhìn AWS, kiến trúc AgentCore, giải pháp từ Diaflow và CloudThinker, cùng workshop thực hành.  
+Workshop tổng hợp nhiều góc nhìn về Agentic AI: định hướng của AWS, kiến trúc AgentCore, các giải pháp Diaflow và CloudThinker, cùng phần thực hành.
 
 ### **Một số hình ảnh khi tham gia sự kiện**
 * Thêm các hình ảnh của các bạn tại đây

@@ -13,10 +13,10 @@ pre: " <b> 4.4. </b> "
 
 ## **Mục tiêu sự kiện**
 
-* Cung cấp kiến thức toàn diện và trải nghiệm thực hành với các **dịch vụ DevOps trên AWS**.  
-* Giới thiệu và thực hành các thành phần cốt lõi của DevOps như **CI/CD, Infrastructure as Code (IaC), Container services, Monitoring & Observability**.  
-* Giúp người tham gia hiểu rõ **văn hóa, nguyên tắc và best practices của DevOps**.  
-* Hướng dẫn cách **triển khai DevOps một cách thực tế** trong môi trường AWS.
+* Củng cố kiến thức và kỹ năng thực hành với các **dịch vụ DevOps trên AWS**.  
+* Làm quen và thực hành các nội dung nền tảng như **CI/CD, Infrastructure as Code (IaC), Container services, Monitoring & Observability**.  
+* Giúp người tham dự nắm được **văn hóa, nguyên tắc và best practices của DevOps**.  
+* Hướng dẫn cách **áp dụng các quy trình DevOps trên AWS**.
 
 
 ## **Cấu trúc chương trình & Nội dung chính**
@@ -25,41 +25,41 @@ pre: " <b> 4.4. </b> "
 
 #### **AWS Certification Roadmap**
 
-* Giới thiệu các chứng chỉ liên quan:
+* Tổng quan một số chứng chỉ phù hợp:
   * **AWS Certified DevOps Engineer – Professional**  
   * **AWS Certified Solutions Architect**  
   * **AWS Certified SysOps Administrator**  
 
 #### **Next Steps**
 
-* Các tài nguyên học tập  
-* Định hướng tiếp tục thực hành và nâng cao kỹ năng DevOps trên AWS
+* Nguồn học tập  
+* Gợi ý tiếp tục rèn luyện và phát triển chuyên môn DevOps trên AWS
 
 
 ## **Key Highlights**
 
 * **CI/CD Pipeline**  
-  * AWS CodePipeline cung cấp giải pháp hoàn chỉnh để tự động hóa quy trình phát triển phần mềm từ source đến production.
+  * AWS CodePipeline hỗ trợ tự động hóa xuyên suốt quá trình đưa phần mềm từ source đến production.
 
 * **Infrastructure as Code (IaC)**  
-  * CloudFormation và AWS CDK đều mạnh mẽ trong quản lý hạ tầng.  
-  * **CDK mang lại trải nghiệm thân thiện hơn cho developer** nhờ sử dụng ngôn ngữ lập trình.
+  * CloudFormation và AWS CDK đều có khả năng quản trị hạ tầng mạnh mẽ.  
+  * **AWS CDK gần gũi hơn với developer** vì cho phép dùng các ngôn ngữ lập trình quen thuộc.
 
 * **Container Services**  
   * AWS cung cấp nhiều lựa chọn:
     * **Amazon ECS**
     * **Amazon EKS**
     * **AWS App Runner**  
-  * Phù hợp với các mức độ phức tạp và nhu cầu vận hành khác nhau.
+  * Mỗi dịch vụ đáp ứng những trường hợp, độ phức tạp và nhu cầu quản lý riêng.
 
 * **Observability**  
-  * **Amazon CloudWatch** + **AWS X-Ray** cung cấp khả năng:
+  * Phối hợp **Amazon CloudWatch** và **AWS X-Ray** giúp thực hiện:
     * Monitoring
     * Logging
     * Distributed tracing
 
 * **DevOps Culture**  
-  * DevOps không chỉ là công cụ – **thành công phụ thuộc vào thay đổi văn hóa**.
+  * DevOps không dừng ở công cụ; **yếu tố văn hóa cũng quyết định hiệu quả**.
 
 * **Best Practices**  
   * Feature flags  
@@ -70,63 +70,64 @@ pre: " <b> 4.4. </b> "
 ## **Những điều học được**
 
 * **DevOps bắt đầu từ văn hóa**  
-  * Công cụ rất quan trọng, nhưng **chuyển đổi tư duy và cách làm việc** mới là nền tảng.
+  * Công cụ hữu ích, song **tư duy và cách phối hợp của nhóm** mới là gốc rễ.
 
 * **Tự động hóa CI/CD**  
-  * Tự động hóa toàn bộ pipeline giúp tăng tốc độ release và độ ổn định hệ thống.
+  * Tự động hóa pipeline đầu-cuối giúp phát hành nhanh và hệ thống ổn định hơn.
 
 * **Lợi ích của IaC**  
-  * Version control cho hạ tầng  
-  * Tính lặp lại  
-  * Thay đổi hạ tầng nhanh và an toàn hơn
+  * Theo dõi phiên bản của hạ tầng  
+  * Tái tạo môi trường nhất quán  
+  * Cập nhật hạ tầng nhanh và ít rủi ro hơn
 
 * **Chiến lược container**  
-  * Việc chọn dịch vụ container phụ thuộc vào:
+  * Lựa chọn dịch vụ container nên dựa trên:
     * Độ phức tạp hệ thống  
     * Kỹ năng đội ngũ  
     * Yêu cầu vận hành
 
 * **Observability là bắt buộc**  
-  * Monitoring & tracing là yếu tố sống còn để duy trì hệ thống ổn định.
+  * Theo dõi và tracing là điều kiện quan trọng để giữ hệ thống hoạt động ổn định.
 
 
 ## **Ứng dụng vào công việc**
 
 * **Triển khai CI/CD**  
-  * Sử dụng AWS CodePipeline cho các dự án hiện tại.
+  * Tích hợp AWS CodePipeline để tự động triển khai trong các dự án đang làm.
 
 * **Áp dụng IaC**  
-  * Bắt đầu quản lý hạ tầng bằng CloudFormation hoặc AWS CDK.
+  * Bắt đầu mô tả và quản trị hạ tầng qua CloudFormation hoặc AWS CDK.
 
 * **Đánh giá container hóa**  
-  * Xác định các ứng dụng phù hợp để migrate sang container.
+  * Tìm ứng dụng hiện có có thể chuyển sang container.
 
 * **Cải thiện monitoring**  
-  * Nâng cấp dashboard và alarm trên CloudWatch.
+  * Cải thiện dashboard và alarm CloudWatch để quan sát hệ thống rõ hơn.
 
 * **Áp dụng DevOps vào thực tế**  
-  * Đưa nguyên tắc DevOps vào công việc hằng ngày của team.
+  * Áp dụng thực hành DevOps trong hoạt động thường nhật của nhóm.
 
 
 ## **Trải nghiệm cá nhân**
 
-Trước khi tham dự workshop, tôi thường nghĩ DevOps chỉ xoay quanh các công cụ như Docker hay Jenkins.  
-Workshop này giúp tôi hiểu sâu sắc hơn về **“DevOps Culture”**.
+Trước buổi workshop, tôi thường liên tưởng DevOps chủ yếu đến các công cụ như Docker và Jenkins.  
+Chương trình giúp tôi hiểu thêm về **“DevOps Culture”**.
 
-* Việc tự tay thiết lập **CI/CD pipeline chạy tự động từ lúc commit code đến deploy production** mang lại cảm giác rất “đã”, giúp tôi nhận ra lượng thời gian lặp lại có thể tiết kiệm được.  
-* Phần **Observability với AWS X-Ray** thật sự ấn tượng, giống như có “tia X” nhìn xuyên thấu ứng dụng, biết chính xác request đang chậm ở đâu.  
-* Các bài lab thực hành giúp tôi **không còn sợ việc deploy**, vì mọi thứ đều được kiểm soát và tự động hóa.
+* Tự xây dựng **CI/CD pipeline tự động từ commit code đến deploy production** là trải nghiệm rất thú vị và cho thấy có thể giảm nhiều việc lặp lại.  
+* Phần **Observability với AWS X-Ray** gây ấn tượng vì giúp quan sát bên trong ứng dụng và nhận ra request bị chậm ở bước nào.  
+* Nhờ các bài lab, tôi bớt e ngại việc deploy vì quy trình được kiểm soát, lặp lại được và tự động hóa.
 
 
 ## **Kết luận chính**
 
 * **Tự động hóa là chìa khóa**  
-  * Bất cứ công việc nào làm thủ công quá hai lần đều nên được tự động hóa.  
-  * CI/CD không chỉ tăng tốc mà còn giảm lỗi con người.
+  * Nên cân nhắc tự động hóa việc phải thao tác thủ công quá hai lần.  
+  * CI/CD vừa rút ngắn thời gian phát hành vừa hạn chế lỗi thao tác.
 
 * **DevOps là trách nhiệm chung**  
-  * Không chỉ DevOps Engineer, mà developer cũng cần hiểu CI/CD và Monitoring để viết code dễ deploy và debug hơn.
+  * CI/CD và Monitoring không chỉ dành cho DevOps Engineer.  
+  * Developer hiểu các quy trình này có thể viết code dễ triển khai và debug hơn.
 
 * **Đo lường mọi thứ**  
-  * Không thể cải tiến nếu không đo lường.  
-  * Monitoring và Logging cần được thiết lập ngay từ đầu.
+  * Muốn cải thiện cần có số liệu để theo dõi.  
+  * Nên cấu hình Monitoring và Logging ngay trong giai đoạn đầu.

@@ -7,21 +7,21 @@ pre: " <b> 1.7. </b> "
 
 ### Mục tiêu tuần 7:
 
-*   Tìm hiểu về kiến trúc và các khái niệm cơ bản của Kubernetes.
-*   Học cách triển khai và quản lý ứng dụng trên Amazon EKS.
-*   Xây dựng một pipeline CI/CD hoàn chỉnh để tự động hóa việc triển khai lên EKS.
+*   Nghiên cứu kiến trúc và những khái niệm nền tảng của Kubernetes.
+*   Thực hành đưa ứng dụng lên Amazon EKS và vận hành ứng dụng.
+*   Hoàn thiện pipeline CI/CD để tự động triển khai lên EKS.
 
 ### Công việc đã thực hiện trong tuần:
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| 2 | Rà soát và điều chỉnh các chi tiết kiến trúc.<br>Nghiên cứu tài liệu lab 126:<br>- Tìm hiểu cách khởi tạo cluster, worker node và kiến trúc quản lý.<br>- Nắm các khái niệm Pod, Deployment, DaemonSet cùng cách Kubernetes tổ chức container.<br>- Tìm hiểu quy trình deploy micro-services trên EKS. | 02/11/2026 | 03/11/2026 | <https://000126.awsfcaj.com/> |
-| 4 | Trao đổi cùng team dự án để:<br>- Chốt nguồn dữ liệu và định dạng sử dụng.<br>- Kiểm thử tính năng và khắc phục lỗi.<br>- Xác định luồng user. | 04/11/2026 | 04/11/2026 | |
-| 5 | Hoàn tất lab 62:<br>- Khởi tạo cluster Kubernetes trên Amazon EKS.<br>- Kết hợp AWS CodePipeline + AWS CodeBuild + GitHub để xây dựng pipeline CI/CD: khi xuất hiện commit mới, tự động build container, push image và deploy lên EKS.<br>- Thiết lập RBAC để cấp quyền deploy vào cluster cho CodeBuild/CodePipeline. | 05/11/2026 | 05/11/2026 | <https://000062.awsfcaj.com/> |
+| 2 | Cập nhật lại các chi tiết trong kiến trúc.<br>Đọc tài liệu lab 126:<br>- Tìm hiểu quá trình tạo cluster, worker node và mô hình quản lý.<br>- Ôn vai trò của Pod, Deployment, DaemonSet trong cách Kubernetes quản lý container.<br>- Nghiên cứu cách triển khai micro-services lên EKS. | 02/11/2026 | 03/11/2026 | <https://000126.awsfcaj.com/> |
+| 4 | Cùng nhóm dự án:<br>- Chốt nguồn và định dạng dữ liệu.<br>- Kiểm tra hoạt động của tính năng, sửa các lỗi gặp phải.<br>- Phác thảo hành trình người dùng. | 04/11/2026 | 04/11/2026 | |
+| 5 | Hoàn thành lab 62:<br>- Tạo Kubernetes cluster trên Amazon EKS.<br>- Dùng AWS CodePipeline + AWS CodeBuild + GitHub để thiết lập CI/CD: khi có commit mới, pipeline build container, push image và triển khai lên EKS.<br>- Cấu hình RBAC cho phép CodeBuild/CodePipeline deploy vào cluster. | 05/11/2026 | 05/11/2026 | <https://000062.awsfcaj.com/> |
 | 6 | Tham dự buổi họp team hằng tuần và cập nhật tiến độ thực hiện. | 06/11/2026 | 06/11/2026 | |
 
 ### Kết quả đạt được trong tuần 7:
 
-*   **Kiến thức chuyên sâu về Kubernetes:** Đã nắm vững các khái niệm cốt lõi của Kubernetes và kiến trúc của Amazon EKS thông qua việc nghiên cứu lý thuyết (Lab 126).
-*   **Kỹ năng triển khai CI/CD trên EKS:** Xây dựng thành công một pipeline CI/CD hoàn chỉnh, tự động hóa toàn bộ quy trình từ build, push image đến deploy ứng dụng lên EKS, tích hợp với GitHub, CodePipeline và CodeBuild (Lab 62).
-*   **Dự án:** Đã thống nhất được các chi tiết quan trọng về dữ liệu và luồng người dùng, đồng thời tiến hành kiểm thử và sửa lỗi cho các tính năng đã phát triển.
-*   **Chuẩn bị cho Ôn tập:** Bắt đầu hệ thống hóa kiến thức và chuẩn bị tài liệu cho kỳ ôn tập giữa kỳ.
+*   **Kiến thức chuyên sâu về Kubernetes:** Củng cố hiểu biết về nền tảng Kubernetes và kiến trúc Amazon EKS qua phần lý thuyết (Lab 126).
+*   **Kỹ năng triển khai CI/CD trên EKS:** Xây dựng pipeline CI/CD tự động build, push image và deploy ứng dụng lên EKS, kết nối GitHub, CodePipeline và CodeBuild (Lab 62).
+*   **Dự án:** Thống nhất các điểm chính về dữ liệu và luồng người dùng, đồng thời kiểm thử và khắc phục lỗi ở các tính năng đã xây dựng.
+*   **Chuẩn bị cho Ôn tập:** Bắt đầu tổng hợp lại kiến thức và chuẩn bị cho bài thi giữa kỳ.

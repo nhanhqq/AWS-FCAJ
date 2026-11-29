@@ -7,7 +7,7 @@ pre: " <b> 5.4.2 </b> "
 
 ## 1. Đọc ảnh trên thiết bị
 
-Mở local website và chọn chức năng đọc chữ trên bao bì.
+Trên website local, mở luồng đọc thông tin từ ảnh nhãn.
 
 1. Chọn ảnh nhãn có vùng chữ tiếng Việt rõ. App kiểm tra định dạng và kích thước file, với giới hạn ảnh 12 MiB trong phiên bản hiện tại.
 2. Nếu ảnh có mã vạch đọc được, đối chiếu mã trước khi tra cứu.
@@ -16,29 +16,29 @@ Mở local website và chọn chức năng đọc chữ trên bao bì.
 5. So sánh chữ nhận dạng với ảnh, sửa nội dung trong ô xem lại rồi mới sử dụng.
 6. Thử hủy khi đang nhận dạng và chọn ảnh khác để kiểm tra kết quả cũ đã được bỏ.
 
-Lần đầu cần tải thư viện và mô hình. Khi tài nguyên đã được cache, lượt sau có thể dùng lại. Thời gian nhận dạng phụ thuộc thiết bị, vùng ảnh và điều kiện chụp.
+Lần chạy đầu phải tải thư viện cùng model OCR; các lượt kế tiếp có thể tái sử dụng tài nguyên đã lưu cache. Thiết bị, vùng chọn và chất lượng ảnh đều ảnh hưởng thời gian xử lý.
 
 > **Ảnh cần bổ sung LV-10**  
 > Chụp ảnh gốc, vùng khoanh đọc và ô xem lại OCR có nhãn chưa xác minh. Gợi ý tệp `5-4-ocr-review.png`.
 
 ## 2. Kiểm tra kết quả chưa chắc chắn
 
-Trong bản mã nguồn hiện tại, confidence từ 70 trở lên đi vào ô chỉnh sửa. Mức 35–69 có thể được mở như bản chép tạm theo yêu cầu. Kết quả rất thấp cần chụp/chọn vùng khác. Điểm confidence là ước lượng của OCR, còn việc đối chiếu chữ vẫn do người dùng thực hiện.
+Theo cách xử lý hiện tại, kết quả confidence từ 70 được đưa vào ô biên tập. Điểm 35–69 chỉ hiện dưới dạng bản nháp không chắc chắn nếu người dùng yêu cầu; điểm thấp hơn nên thử ảnh hoặc vùng khác. Confidence chỉ là ước lượng từ OCR, vì vậy người dùng vẫn cần so chữ với bao bì.
 
-Thử một ảnh chữ rõ và một ảnh cong hoặc phản sáng. Ghi lại thời gian, nội dung sai và thao tác cần sửa. Khi dùng bản chép tạo dữ liệu xem trên thiết bị, giữ cảnh báo OCR chưa xác minh.
+Hãy thử ảnh rõ và ảnh bị cong hay phản quang, rồi ghi thời lượng, lỗi nhận dạng cùng phần đã chỉnh. Nếu tạo nội dung xem trên thiết bị từ bản chép, vẫn phải giữ nhãn OCR chưa xác minh.
 
 ## 3. Nghe bằng giọng thiết bị
 
-Giữ `LABELVOICE_GOOGLE_TTS_ENABLED=false` ở server local. Trên giao diện, chọn nghe tóm tắt hoặc từng mục có nội dung. Thử lần lượt đọc, tạm dừng, tiếp tục, nghe lại, đổi tốc độ và dừng.
+Để `LABELVOICE_GOOGLE_TTS_ENABLED=false` khi chạy server local. Chọn đọc bản tóm tắt hoặc một mục có dữ liệu, sau đó thử phát, tạm dừng, tiếp tục, đọc lại, chỉnh tốc độ và dừng.
 
-Trong Network, lượt nghe bằng thiết bị dùng Web Speech API. Bản chép ảnh có nút nghe riêng đi qua đường đọc trên thiết bị. Nếu thiếu giọng tiếng Việt, kiểm tra cài đặt voice của hệ điều hành và thử trên thiết bị khác.
+Khi nghe bằng thiết bị, trình duyệt gọi Web Speech API; nút phát bản chép ảnh cũng dùng cách này. Nếu không tìm thấy giọng tiếng Việt, xem cài đặt voice của hệ điều hành hoặc chuyển sang thiết bị khác.
 
 > **Ảnh cần bổ sung LV-11**  
 > Chụp nút điều khiển âm thanh, tốc độ đọc và một mục đang nghe. Gợi ý tệp `5-4-speech-controls.png`.
 
 ## 4. Google TTS local tùy chọn
 
-Cấu hình này dùng Google Application Default Credentials. Cần có dự án Google Cloud đã bật API Text-to-Speech và billing.
+Tùy chọn Google TTS ở local xác thực bằng Application Default Credentials. Trước tiên, chuẩn bị Google Cloud project có API Text-to-Speech và billing được bật.
 
 Từ thư mục gốc LabelVoice trong PowerShell.
 
@@ -51,16 +51,16 @@ $env:LABELVOICE_GOOGLE_TTS_ENABLED = "true"
 py -3 -m labelvoice.server
 ```
 
-Dừng server cũ trước khi chạy. Khi người dùng yêu cầu nghe, Network có thể có `POST /v1/speech` và phản hồi `audio/mpeg`. Nếu dịch vụ lỗi hoặc chưa sẵn sàng, giao diện có cơ chế quay về giọng thiết bị.
+Hãy dừng server hiện tại rồi mới khởi chạy lại. Thao tác phát có thể tạo request `POST /v1/speech` với phản hồi `audio/mpeg`; nếu cloud speech gặp sự cố, giao diện có thể chuyển sang giọng đọc của thiết bị.
 
-Trên AWS production, speech Lambda dùng khóa API từ Secrets Manager theo bài 5.4.3. Giới hạn là 4.500 byte UTF-8 mỗi đoạn, 5 lượt/phút và 100 lượt/ngày. Các lời gọi Google có thể phát sinh phí.
+Trong AWS production, Lambda speech lấy API key ở Secrets Manager như mô tả trong bài 5.4.3. Hạn mức là 4.500 byte UTF-8 mỗi đoạn, 5 lượt/phút và 100 lượt/ngày; request tới Google có thể bị tính phí.
 
 ## 5. Xác minh ảnh ở trên thiết bị
 
-Mở Network, xóa danh sách request, chọn một ảnh và chạy OCR. Kiểm tra không có request upload file ảnh. Khi thực hiện lookup, request chứa GTIN. Khi dùng cloud speech, request chứa văn bản được đọc.
+Xóa log trong tab Network, chọn ảnh rồi chạy OCR để xác nhận không có request tải ảnh lên. Request tra cứu chỉ gửi GTIN; khi dùng cloud speech, phần văn bản cần đọc sẽ được gửi đi.
 
 ## Checkpoint
 
-Ghi kết quả hai ảnh OCR, một lượt nghe bằng thiết bị và tình trạng Google TTS nếu đã thử. Với ảnh lỗi, ghi lại thông báo và cách phục hồi thay vì chỉ chụp kết quả thành công.
+Lưu kết quả nhận dạng của hai ảnh và lượt phát bằng giọng thiết bị; thêm kết quả Google TTS nếu có thử. Với ảnh khó, ghi cả thông báo lỗi và cách tiếp tục để phản ánh đầy đủ quá trình.
 
 [Luồng OCR và giọng đọc trong repo](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/backend/README.md)

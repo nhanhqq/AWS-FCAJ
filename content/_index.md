@@ -7,11 +7,13 @@ chapter: false
 # Internship Report
 
 ### Student Information:
-&emsp; **Full Name:** Dang Nguyen Huu Duc
+&emsp; **Full Name:** Hoang Quang Nhan
 
-&emsp; **Phone Number:** 0364292889
+&emsp; **Phone Number:** 096 556 1013
 
-&emsp; **Email:** huuduc01042006@gmail.com
+&emsp; **Email:** nhanhqse204283@fpt.edu.vn
+
+&emsp; **Student ID:** SE204283
 
 &emsp; **University:** FPT University HCMC
 
@@ -23,7 +25,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 08/09/2026 to 31/12/2026
 
-<img src="/images/avatar.jpg" alt="Your profile picture" width="300">
+<img src="/images/citations.jpg" alt="Hoang Quang Nhan profile picture" width="300">
 
 ### Report Content
 

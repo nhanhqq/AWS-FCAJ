@@ -7,9 +7,9 @@ pre: " <b> 5.5.2 </b> "
 
 ## 1. Review the production design
 
-The production PWA is served by Site Lambda through API Gateway on the API's origin. CDK packages `backend/src/labelvoice/web/` with the Lambda source and defines three separate functions plus the protected cache table.
+Site Lambda serves the production PWA through API Gateway from the same origin as the API. CDK bundles `backend/src/labelvoice/web/` with the Lambda code and declares three functions and a protected cache table.
 
-Prepare the target deployment profile, region, real OFF contact email and provider-use review. Cloud speech can remain disabled for the first run.
+Before deploying, confirm the target profile and region, set a real OFF contact email and review the provider's usage terms. Cloud speech may stay off during the initial deployment.
 
 ## 2. Configure the target and provider
 
@@ -31,9 +31,9 @@ export LABELVOICE_OFF_CONTACT_EMAIL
 export LABELVOICE_OFF_BASE_URL=https://world.openfoodfacts.org
 ```
 
-Compare the reported account with the intended destination. The repository checks the credential account, CDK account and expected account.
+Verify that the displayed account is the intended target. Repository checks compare the credential account, CDK account and expected account value.
 
-After reviewing OFF usage and attribution, set the repository's operator confirmation. Add the optional speech secret ARN from section 5.4.3 before synthesis if needed.
+Once OFF usage and attribution have been reviewed, set the required operator confirmation variable. If cloud speech is needed, provide the optional secret ARN from section 5.4.3 before synthesizing.
 
 ```bash
 export LABELVOICE_OFF_PRODUCTION_APPROVED=true
@@ -53,14 +53,14 @@ export LABELVOICE_OFF_PRODUCTION_APPROVED=true
 )
 ```
 
-Read the diff before approving deployment, especially IAM changes and table replacement. Bootstrap prepares CDK asset publication resources in the account and region. Production resources persist after the command exits.
+Review the diff before proceeding, paying close attention to IAM updates and any table replacement. Bootstrap sets up CDK asset publishing in the selected account and region. Production resources remain after the command completes.
 
 > **Image to add LV-18**  
 > Capture CDK diff, CloudFormation completion and production Outputs. Suggested file `5-5-production-stack.png`.
 
 ## 4. Verify the endpoint
 
-In the same Git Bash terminal.
+Run the following commands in that Git Bash session.
 
 ```bash
 LV_PRODUCTION_URL=$(aws cloudformation describe-stacks \
@@ -71,22 +71,22 @@ curl -i "$LV_PRODUCTION_URL/v1/health"
 curl --silent --show-error --dump-header - --output /dev/null "$LV_PRODUCTION_URL/"
 ```
 
-Expect health mode `aws-production` and a speech flag matching configuration. Open the site and look up a barcode from a real package. Check the source and returned information, then inspect same-origin asset/API requests.
+The health endpoint should report `aws-production` and a speech flag consistent with configuration. Visit the site, search a barcode from an actual package and compare the returned data with its source. Inspect the asset and API requests on the shared origin.
 
-Read one field. Check device speech when cloud speech is disabled, or the speech request and Lambda logs when enabled. Apply section 5.4 recovery steps for 202, 429 and 503.
+Play a field aloud. When cloud speech is off, check device playback; when it is on, inspect the speech request and Lambda logs. For 202, 429 or 503, use the recovery guidance in section 5.4.
 
 ## 5. Install the PWA
 
-On supported Android browsers use **Install app** or **Add to Home screen**. On iPhone, open Safari and choose **Share → Add to Home Screen**.
+For a supported Android browser, choose **Install app** or **Add to Home screen**. On iPhone, open the site in Safari and select **Share → Add to Home Screen**.
 
-After loading assets, reopen the app and test cached UI/OCR plus the offline-lookup feedback. Product, health and speech requests use the network. Follow section 5.5.3 for the validation tasks.
+After the assets have loaded, reopen the PWA to test cached interface/OCR resources and the message shown when lookup is offline. Product, health and speech calls still need a network connection. Use section 5.5.3 for the full validation set.
 
 > **Image to add LV-19**  
 > Capture installation, the home-screen icon and standalone app window. Suggested file `5-5-pwa-install.png`.
 
 ## 6. Update a version
 
-Commit changes, rerun tests, synthesize, inspect diff and deploy the same stack. Check new assets in Network and reload after service-worker update. Record commit and update time.
+For an update, commit the changes, rerun checks, synthesize the stack, inspect its diff and deploy to the same target. Confirm new files in Network and reload after the service worker updates. Note the commit and deployment time.
 
 **Checkpoint** is a production URL, correct three-function routing and permissions, source-bearing lookup, configured speech and PWA results.
 

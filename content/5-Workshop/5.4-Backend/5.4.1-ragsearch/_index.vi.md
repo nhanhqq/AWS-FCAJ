@@ -7,7 +7,7 @@ pre: " <b> 5.4.1 </b> "
 
 ## 1. Kiểm tra mã đầu vào
 
-Mở website local. Nhập các mã sau và ghi lại phản hồi.
+Truy cập website local, lần lượt thử các mã dưới đây và ghi nhận kết quả.
 
 | Mã | Mục đích | Kết quả local khi OFF tắt |
 | --- | --- | --- |
@@ -15,16 +15,16 @@ Mở website local. Nhập các mã sau và ghi lại phản hồi.
 | `123` | Sai độ dài | Giao diện báo mã không hợp lệ, API trả 400 |
 | `4006381333931` | Mã có check digit hợp lệ, ngoài fixture | API trả 404 `LOCAL_DEMO_NOT_FOUND` |
 
-GTIN được giữ dưới dạng chuỗi để giữ số 0 ở đầu. Đầu vào số trần hỗ trợ EAN-8, UPC-A và EAN-13. Với UPC-E, helper cần thông tin symbology để mở rộng sang UPC-A. Quét camera dùng BarcodeDetector và phương án ZXing đã đóng gói.
+GTIN luôn được xử lý như chuỗi để không mất số 0 đầu mã. Ô nhập số hỗ trợ EAN-8, UPC-A và EAN-13; chuyển UPC-E sang UPC-A cần metadata symbology. Khi quét camera, app thử BarcodeDetector trước và có ZXing đóng gói làm phương án thay thế.
 
-Thử từ chối quyền camera. Ô nhập tay vẫn giúp tiếp tục tra cứu. Đóng vùng camera hoặc rời trang để kiểm tra camera đã dừng.
+Từ chối quyền camera rồi dùng ô nhập tay để tiếp tục. Sau đó đóng khung quét hoặc chuyển trang, xác nhận camera không còn hoạt động.
 
 > **Ảnh cần bổ sung LV-08**  
 > Chụp mã hợp lệ có kết quả và mã sai có thông báo hướng dẫn nhập lại. Gợi ý tệp `5-4-lookup-validation.png`.
 
 ## 2. Bật Open Food Facts ở local
 
-Dừng server bằng Ctrl+C. Trong PowerShell từ thư mục gốc repo, đặt email liên hệ thực tế.
+Dừng server bằng Ctrl+C. Mở PowerShell tại thư mục gốc repo và điền email liên hệ đang sử dụng của dự án.
 
 ```powershell
 $env:PYTHONPATH = "$PWD/backend/src"
@@ -34,15 +34,15 @@ $env:LABELVOICE_OFF_BASE_URL = "https://world.openfoodfacts.net"
 py -3 -m labelvoice.server
 ```
 
-Host `.net` là staging mặc định của adapter, phù hợp kiểm tra tích hợp. Để tra catalogue production trong một lượt thử local có chủ ý, đổi biến `LABELVOICE_OFF_BASE_URL` thành `https://world.openfoodfacts.org` sau khi rà soát yêu cầu sử dụng và ghi nguồn, rồi khởi động lại server. Email liên hệ được đưa vào User-Agent.
+Adapter mặc định gọi host staging `.net` để kiểm tra tích hợp. Nếu cần chủ động thử catalogue production trên local, hãy rà soát quy định sử dụng và attribution trước, đổi `LABELVOICE_OFF_BASE_URL` thành `https://world.openfoodfacts.org`, rồi bật lại server. Email dự án sẽ xuất hiện trong User-Agent.
 
-Chụp mã vạch của sản phẩm bạn có, nhập đúng dãy số vào app và so sánh tên/biến thể bao bì. Nếu nguồn thiếu sản phẩm hoặc trường thông tin, chuyển sang đọc ảnh nhãn.
+Lấy mã trên một sản phẩm thật, nhập đầy đủ vào app rồi đối chiếu tên và biến thể với bao bì. Khi sản phẩm hoặc thông tin cần thiết không có trong nguồn, chuyển sang chức năng đọc ảnh.
 
-Cache và quota local nằm trong RAM. Đọc lại cùng mã giúp kiểm tra đường cache, nhưng khởi động lại server sẽ mất trạng thái này. Production dùng DynamoDB để chia sẻ trạng thái.
+Ở local, cache và quota chỉ được giữ trong RAM. Tra cùng một mã lần nữa để quan sát cache; trạng thái sẽ mất khi server khởi động lại. Môi trường production lưu trạng thái dùng chung trong DynamoDB.
 
 ## 3. Đọc nguồn và trạng thái từng mục
 
-Mở Developer Tools, tab **Network**, chọn request `/v1/products/...`, xem **Response**. Với mỗi trường trong `fields`, quan sát `value`, `evidence_state`, `source_refs`, `observed_at` nếu có và `warnings`.
+Trong Developer Tools, chuyển sang **Network**, chọn request `/v1/products/...` rồi mở **Response**. Kiểm tra các thuộc tính `value`, `evidence_state`, `source_refs`, `observed_at` (nếu có) và `warnings` của từng phần tử `fields`.
 
 | Trạng thái hoặc nhãn | Cách hiểu khi đọc kết quả |
 | --- | --- |
@@ -52,7 +52,7 @@ Mở Developer Tools, tab **Network**, chọn request `/v1/products/...`, xem **
 | `CONFLICT` | Các nguồn có khác biệt hoặc biến thể bao bì không khớp |
 | `OCR_UNVERIFIED` | Chữ được nhận dạng từ ảnh trên thiết bị, cần xem lại |
 
-Đọc riêng thành phần dị ứng được ghi nhận và cảnh báo vết chất “có thể chứa”. Khi dữ liệu thiếu, ứng dụng giữ trạng thái thiếu dữ liệu. Khi nguồn mâu thuẫn, xem các giá trị thay thế và đối chiếu nhãn.
+Phân biệt dị nguyên được khai báo với cảnh báo “có thể chứa”. Trường không có dữ liệu vẫn mang trạng thái thiếu; nếu các nguồn bất đồng, xem các phương án và so lại trên bao bì.
 
 > **Ảnh cần bổ sung LV-09**  
 > Chụp một kết quả có nguồn OFF cùng một trường thiếu dữ liệu, và Response JSON tương ứng. Nếu có nguồn mâu thuẫn trong bộ test, chụp trạng thái đó và ghi rõ dữ liệu kiểm thử. Gợi ý tệp `5-4-source-evidence.png`.
@@ -76,6 +76,6 @@ py -3 -m unittest discover -s backend/tests -p "test_off_adapter.py" -v
 py -3 -m unittest discover -s backend/tests -p "test_local_service.py" -v
 ```
 
-Đọc các ca hợp nhất nguồn, không tìm thấy và dữ liệu dị ứng trong test. Lưu kết quả cùng commit đang thử.
+Xem các trường hợp xử lý nguồn, sản phẩm không có và dị nguyên trong bộ test. Ghi kết quả kèm commit đã dùng để chạy.
 
 [Adapter OFF và xử lý nguồn](https://github.com/nhanhqq/LabelVoice/tree/ac13457658214a346d6437fe648685a0287fbfbb/backend/src/labelvoice)

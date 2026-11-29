@@ -5,9 +5,9 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-Workshop hướng dẫn chạy và triển khai LabelVoice, ứng dụng web giúp người lớn tuổi đọc thông tin trên nhãn thực phẩm bằng chữ lớn và giọng tiếng Việt. Người học thực hành từ bản chạy local đến một phiên thử nghiệm HTTPS trên AWS, sau đó tìm hiểu cấu hình production trong repo.
+Workshop này trình bày cách khởi chạy và triển khai LabelVoice, website hỗ trợ người lớn tuổi xem nhãn thực phẩm bằng chữ cỡ lớn và giọng đọc tiếng Việt. Lộ trình đi từ local đến lượt thử HTTPS trên AWS, rồi xem tiếp cấu hình production của repo.
 
-Nội dung dựa trên mã nguồn `ac13457658214a346d6437fe648685a0287fbfbb`. Các lệnh PowerShell dùng trên Windows, còn những khối Bash chạy trong Git Bash từ thư mục gốc của repo LabelVoice. Khi chuyển terminal, kiểm tra lại thư mục bằng `pwd`.
+Hướng dẫn ứng với commit `ac13457658214a346d6437fe648685a0287fbfbb`. Trên Windows, chạy ví dụ PowerShell trong PowerShell và lệnh Bash bằng Git Bash, bắt đầu từ thư mục gốc LabelVoice. Sau khi đổi terminal, xác nhận vị trí hiện tại bằng `pwd`.
 
 ## Kết quả sau workshop
 
@@ -30,13 +30,13 @@ Nội dung dựa trên mã nguồn `ac13457658214a346d6437fe648685a0287fbfbb`. C
 
 ## Cách bổ sung hình
 
-Các hộp **Ảnh cần bổ sung** ghi mã hình, nội dung cần chụp và tên tệp gợi ý. Khi có ảnh, lưu tại `static/images/5-Workshop/labelvoice/` của website workshop rồi thay hộp ghi chú bằng cú pháp Markdown.
+Mỗi ghi chú **Ảnh cần bổ sung** nêu mã hình, nội dung cần thể hiện và tên file đề xuất. Lưu ảnh vào `static/images/5-Workshop/labelvoice/` của website workshop, sau đó thay ghi chú bằng Markdown.
 
 ```markdown
 ![Mô tả nội dung ảnh](/images/5-Workshop/labelvoice/5-2-local-home.png)
 ```
 
-Mỗi ảnh nên thể hiện bước vừa thực hiện cùng kết quả quan sát được. Với AWS Console, giữ tên dịch vụ và trạng thái tài nguyên trong khung ảnh. Che khóa API, token và thông tin tài khoản trước khi đưa ảnh vào tài liệu.
+Ảnh chụp cần cho thấy thao tác lẫn kết quả hiện ra. Nếu chụp AWS Console, để tên dịch vụ và trạng thái tài nguyên trong khung hình. Ẩn API key, token và chi tiết tài khoản trước khi xuất bản.
 
 ## Tài liệu nguồn
 

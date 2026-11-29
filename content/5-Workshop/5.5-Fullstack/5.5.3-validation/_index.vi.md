@@ -7,9 +7,9 @@ pre: " <b> 5.5.3 </b> "
 
 ## 1. Chuẩn bị phiên kiểm tra
 
-Dùng URL HTTPS production hoặc phiên `phone` đang hoạt động. Với trial, giữ fixture và nhãn mẫu. Với production, chọn các sản phẩm thật có bao bì để đối chiếu. Ghi model điện thoại, hệ điều hành, trình duyệt, kết nối mạng, trạng thái đã cài PWA và phiên bản mã nguồn.
+Mở URL HTTPS của production hoặc dùng một phiên `phone` còn hoạt động. Trial chỉ nên dùng fixture và nhãn mẫu; khi kiểm tra production thì chọn sản phẩm thật để so sánh. Ghi lại mẫu điện thoại, OS, browser, mạng, trạng thái cài PWA và commit hiện tại.
 
-Chuẩn bị một ảnh chữ rõ, một ảnh nhãn cong/phản sáng và một mã vạch thiếu dữ liệu trong môi trường đang dùng. Trước khi thử với người dùng mục tiêu, cho họ biết cách dừng phiên và thống nhất việc lưu kết quả quan sát.
+Chuẩn bị ảnh chữ dễ đọc, ảnh trên bao bì cong hoặc phản sáng, cùng mã vạch chưa có trong nguồn hiện tại. Trước buổi thử với người dùng, thống nhất cách kết thúc phiên và những quan sát sẽ được ghi lại.
 
 ## 2. Kiểm tra camera và nhập tay
 
@@ -19,27 +19,27 @@ Chuẩn bị một ảnh chữ rõ, một ảnh nhãn cong/phản sáng và mộ
 4. Thu hồi quyền camera rồi thử lại để xem thông báo phục hồi.
 5. Nhập mã thủ công và tiếp tục cùng luồng tra cứu.
 
-Ghi lại khó khăn khi lấy nét, thời gian nhận mã và bước người dùng cần trợ giúp.
+Ghi nhận tình huống khó lấy nét, thời gian quét và các bước cần người hỗ trợ.
 
 ## 3. Kiểm tra ảnh và speech
 
-Thực hiện OCR trên hai ảnh đã chuẩn bị. Ghi vùng chọn, thời gian chờ, phần chữ sai và cách người dùng chỉnh lại. Xác nhận họ nhận ra nhãn chưa xác minh.
+Chạy OCR trên cả hai ảnh. Ghi vùng crop, thời gian xử lý, lỗi nhận dạng và nội dung được sửa; hỏi xem người tham gia có để ý nhãn chưa xác minh không.
 
-Nghe một đoạn trên loa điện thoại, sau đó tạm dừng, tiếp tục và nghe lại. Đánh giá phát âm tiếng Việt, độ dễ nghe của số, đơn vị dinh dưỡng và tên thành phần. Thử đổi tốc độ và chữ lớn.
+Phát thử bằng loa điện thoại rồi kiểm tra tạm dừng, tiếp tục và phát lại. Đánh giá giọng Việt, cách đọc số, đơn vị dinh dưỡng và tên nguyên liệu. Thử các tùy chọn tốc độ cùng cỡ chữ lớn.
 
 > **Ảnh cần bổ sung LV-20**  
 > Chụp màn hình điện thoại có vùng chọn OCR và trạng thái xem lại, kèm bảng ghi thiết bị và thời gian thực tế. Gợi ý tệp `5-5-device-ocr.png`.
 
 ## 4. Kiểm tra PWA và offline
 
-1. Khi có mạng, mở website và chạy OCR ít nhất một lần để tải tài nguyên.
+1. Mở website khi online, chạy OCR để tải các tài nguyên cần dùng.
 2. Cài PWA, đóng rồi mở lại từ màn hình chính.
 3. Bật chế độ máy bay, mở lại giao diện và chọn ảnh chữ đã chuẩn bị.
 4. Kiểm tra OCR với tài nguyên đã cache và giọng có sẵn trên thiết bị.
 5. Thử tra cứu sản phẩm để kiểm tra thông báo cần mạng.
-6. Bật lại mạng và thử lại một lượt tra cứu.
+6. Kết nối lại Internet rồi thực hiện lại tra cứu.
 
-Trong Developer Tools trên desktop có thể xem **Application → Manifest**, **Service Workers** và **Cache Storage** để đối chiếu. Kết quả trên điện thoại được ghi riêng theo từng model.
+Trên desktop, dùng Developer Tools để kiểm tra **Application → Manifest**, **Service Workers** và **Cache Storage**. Tách riêng kết quả kiểm tra của từng mẫu điện thoại.
 
 > **Ảnh cần bổ sung LV-21**  
 > Chụp manifest/service worker và thông báo tra cứu khi mất mạng. Gợi ý tệp `5-5-pwa-offline.png`.
@@ -59,7 +59,7 @@ Trong Developer Tools trên desktop có thể xem **Application → Manifest**, 
 
 ## 6. Mẫu ghi nhận kết quả
 
-Điền kết quả thực tế vào bảng sau khi thử.
+Sau khi hoàn tất các bước, cập nhật kết quả quan sát thực tế vào bảng.
 
 | Tác vụ | Thiết bị | Hoàn thành | Thời gian | Hỗ trợ cần thiết hoặc lỗi |
 | --- | --- | --- | --- | --- |
@@ -70,6 +70,6 @@ Trong Developer Tools trên desktop có thể xem **Application → Manifest**, 
 | Cài và mở lại PWA | Điền model | Điền đạt/chưa đạt | Điền số giây | Điền lỗi |
 | Thử offline và khôi phục mạng | Điền model | Điền đạt/chưa đạt | Điền số giây | Điền thông báo |
 
-**Checkpoint** là một bộ kết quả có thiết bị và tác vụ cụ thể, ảnh bằng chứng đã bổ sung, cùng danh sách lỗi cần sửa trước khi đánh giá sẵn sàng vận hành.
+**Checkpoint** gồm kết quả gắn với từng thiết bị/tác vụ, ảnh minh chứng đã thêm và danh sách vấn đề cần xử lý trước khi xem xét vận hành.
 
 [Kế hoạch kiểm tra và hướng dẫn phỏng vấn trong repo](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/PHONE_AND_PRODUCT_VALIDATION_PLAN.md)

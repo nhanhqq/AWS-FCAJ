@@ -7,22 +7,22 @@ pre: " <b> 1.3. </b> "
 
 ### Week 3 Objectives:
 
-*   Deploy an RDS instance, connect EC2 to RDS.
-*   Know how to apply Scaling with EC2 Auto Scaling.
-*   Develop Proposal ideas.
+*   Create an RDS instance and connect it with EC2.
+*   Learn to scale workloads with EC2 Auto Scaling.
+*   Shape ideas for the Proposal.
 
 ### Tasks accomplished this week:
 | Day | Task | Start Date | Completion Date | Reference Material |
 |---|---|---|---|---|
-| 2 | Finish lab 05:<br>- Set up an RDS instance and establish connectivity from EC2 to RDS.<br>- Practice backup/restore with snapshots and manage data replicas. | 05/10/2026 | 06/10/2026 | <https://000005.awsfcaj.com/> |
-| 3 | Join the weekly team progress meeting and develop initial ideas for the Proposal:<br>- Identify the target audience.<br>- Define the application's scope.<br>- Consider which AWS services could be used. | 06/10/2026 | 06/10/2026 | |
-| 4 | Finish lab 06:<br>- Build a Launch Template for consistent EC2 configuration.<br>- Configure an Auto Scaling Group connected to an Application Load Balancer.<br>- Vary the workload and monitor automatic ASG scale out/in behavior. | 07/10/2026 | 09/10/2026 | <https://000006.awsfcaj.com/> |
-| 5 | Develop the detailed Proposal:<br>- Assess the idea's feasibility.<br>- Describe the application's planned features. | 08/10/2026 | 09/10/2026 | |
-| 6 | Use the weekly team meeting to share learning progress, present ideas, and agree on how to divide into project teams. | 09/10/2026 | 09/10/2026 | |
-| 7 | Meet with the project team to reach an initial agreement on Proposal requirements and allocate the first tasks. | 10/10/2026 | 10/10/2026 | |
+| 2 | Complete lab 05:<br>- Launch an RDS instance and connect EC2 to RDS.<br>- Practice snapshot-based backup and restore, and manage replicas. | 05/10/2026 | 06/10/2026 | <https://000005.awsfcaj.com/> |
+| 3 | Attend the weekly team check-in and outline ideas for the Proposal:<br>- Decide who the application is intended for.<br>- Set the application's scope.<br>- Identify suitable AWS services. | 06/10/2026 | 06/10/2026 | |
+| 4 | Complete lab 06:<br>- Create a Launch Template to standardize EC2 settings.<br>- Link an Auto Scaling Group with an Application Load Balancer.<br>- Adjust the workload and observe automatic ASG scale out/in. | 07/10/2026 | 09/10/2026 | <https://000006.awsfcaj.com/> |
+| 5 | Expand the Proposal:<br>- Check whether the idea is feasible.<br>- Outline the application's intended features. | 08/10/2026 | 09/10/2026 | |
+| 6 | Share learning updates and ideas at the weekly team meeting, and decide how to organize the project teams. | 09/10/2026 | 09/10/2026 | |
+| 7 | Meet with the project team to align on initial Proposal requirements and divide the first assignments. | 10/10/2026 | 10/10/2026 | |
 
 ### Week 3 Achievements:
 
-*   **Database Administration:** Mastered how to deploy, connect, and manage backup/restore for the RDS service (Lab 05).
-*   **Scalable Architecture:** Understood and successfully practiced building a system with automatic scaling capabilities using Auto Scaling Group and Application Load Balancer (Lab 06).
-*   **Project Idea Development:** Completed the initial ideation, feasibility verification, and started writing the detailed Proposal. Formed a project team and made initial task assignments.
+*   **Database Administration:** Practiced deploying and connecting RDS, along with its backup and recovery tasks (Lab 05).
+*   **Scalable Architecture:** Learned how to build and test automatic scaling with Auto Scaling Group and Application Load Balancer (Lab 06).
+*   **Project Idea Development:** Defined an initial concept, reviewed its feasibility, and began drafting the Proposal. A project team was formed and its first tasks assigned.

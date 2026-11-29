@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-During my internship, I participated in 3 events. Each event was a great experience with a lot of new, interesting and useful knowledge. Besides, we also received gifts to bring home and had beautiful moments.
+I attended three events during my internship. Each one offered useful new information and memorable experiences, and we also brought home some gifts.
 
 ### [Event 1](4.2-event2/)  
 &emsp;**Event Name:** Buildrathon Kickoff: Code the Future with CMC Global

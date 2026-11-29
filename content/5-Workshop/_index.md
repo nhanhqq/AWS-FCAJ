@@ -5,9 +5,9 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-This workshop takes LabelVoice from a local Python website to a temporary HTTPS deployment on AWS, then examines the production configuration. The mobile-first PWA helps older adults read food labels with large text and Vietnamese speech.
+In this workshop, take LabelVoice from a locally running Python site to a short-lived HTTPS deployment on AWS, then review its production setup. The mobile-first PWA gives older adults large text and Vietnamese speech for reading food labels.
 
-The instructions follow commit `ac13457658214a346d6437fe648685a0287fbfbb`. Run PowerShell blocks on Windows and Bash blocks in Git Bash from the LabelVoice repository root. Check the current directory with `pwd` after switching terminals.
+The steps are based on commit `ac13457658214a346d6437fe648685a0287fbfbb`. On Windows, run PowerShell examples in PowerShell and Bash examples in Git Bash, from the LabelVoice repository root. After changing terminals, use `pwd` to confirm your location.
 
 ## Learning outcomes
 
@@ -30,13 +30,13 @@ The instructions follow commit `ac13457658214a346d6437fe648685a0287fbfbb`. Run P
 
 ## Add screenshots
 
-Each **Image to add** box gives an identifier, the expected capture, and a suggested filename. Save supplied images under `static/images/5-Workshop/labelvoice/` in the workshop website and replace the note with Markdown.
+Every **Image to add** callout lists an ID, what the screenshot should show and a proposed filename. Place the images in the workshop site's `static/images/5-Workshop/labelvoice/` folder, then replace the callout with Markdown.
 
 ```markdown
 ![Description of the screenshot](/images/5-Workshop/labelvoice/5-2-local-home.png)
 ```
 
-Capture the action and its visible result. For AWS Console images, include the service name and resource status. Mask API keys, tokens, and account details before publishing.
+Show the operation and its on-screen outcome in each capture. AWS Console screenshots should include the service and resource status. Hide API keys, tokens and account details before sharing.
 
 ## Source material
 

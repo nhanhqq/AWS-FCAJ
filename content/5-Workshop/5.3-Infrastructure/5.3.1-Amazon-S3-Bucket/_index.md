@@ -7,13 +7,13 @@ pre: " <b> 5.3.1 </b> "
 
 ## 1. S3 in the trial
 
-Each run of `scripts/aws_trial.sh` creates a bucket named like `labelvoice-trial-ACCOUNT-SUFFIX`. It holds `labelvoice-trial-lambda.zip`, containing the Python `labelvoice/` package and web assets, including OCR libraries.
+Every execution of `scripts/aws_trial.sh` makes a bucket with a name such as `labelvoice-trial-ACCOUNT-SUFFIX`. The bucket stores `labelvoice-trial-lambda.zip`, which bundles the Python `labelvoice/` package and web files, including OCR libraries.
 
-The archive layout must support `labelvoice.aws_web_handler.handler`. The script excludes Python bytecode and `__pycache__`.
+The ZIP structure needs to allow Python to import `labelvoice.aws_web_handler.handler`. Python bytecode and `__pycache__` are omitted by the script.
 
 ## 2. Follow the packaging steps
 
-Read `deploy_trial` in the script.
+Trace the `deploy_trial` function in the script to see how it packages and deploys the trial.
 
 1. Resolve the account through STS and generate a unique bucket suffix.
 2. Create the bucket in the selected region.
@@ -23,11 +23,11 @@ Read `deploy_trial` in the script.
 6. Pass `LV_LAMBDA_ASSET_BUCKET` and `LV_LAMBDA_ASSET_KEY` to CDK.
 7. Synthesize the trial, create its change set and deploy `Code.fromBucket`.
 
-Run these steps through the script in section 5.5.1. Keep a `phone` session open while inspecting the bucket.
+Section 5.5.1 runs these steps through the script. Leave a `phone` session active while you inspect its bucket.
 
 ## 3. Inspect the live package
 
-Find the exact bucket in S3 Console. Inspect **Permissions**, **Properties** and **Objects**. In a second Git Bash terminal, use the same profile and the printed bucket name.
+In S3 Console, locate the bucket created for this run and review **Permissions**, **Properties** and **Objects**. From a second Git Bash terminal, use the same profile and the bucket name printed by the script.
 
 ```bash
 read -r -p "Temporary bucket name: " LV_TRIAL_BUCKET
@@ -37,16 +37,16 @@ aws s3api head-object --bucket "$LV_TRIAL_BUCKET" \
   --key labelvoice-trial-lambda.zip --profile "$AWS_PROFILE"
 ```
 
-Check nonzero content length and `ServerSideEncryption=AES256`. Record the bucket name for cleanup recovery.
+Confirm that the content length is above zero and that `ServerSideEncryption=AES256` appears. Save the bucket name in case cleanup needs to be recovered.
 
 > **Image to add LV-05**  
 > Capture the ZIP object and Block Public Access settings. Suggested files `5-3-s3-package.png` and `5-3-s3-permissions.png`.
 
 ## 4. Package lifetime
 
-Normal trial cleanup deletes the stack, ZIP object and temporary bucket. After an abrupt interruption, check both stack and bucket in section 5.6. The script's `destroy` action handles the stack only, so an old staging bucket needs a separate check.
+When a trial exits normally, cleanup removes its stack, ZIP object and temporary bucket. If the run stops unexpectedly, follow section 5.6 to inspect both the stack and bucket. The script's `destroy` action removes only the stack, so check any leftover staging bucket separately.
 
-Production uses `Code.fromAsset` and CDK bootstrap resources to publish its assets.
+For production, `Code.fromAsset` packages the code and CDK bootstrap resources publish the assets.
 
 ## Checkpoint and recovery
 

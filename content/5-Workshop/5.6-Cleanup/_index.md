@@ -7,13 +7,13 @@ pre: " <b> 5.6 </b> "
 
 ## 1. Finish the normal trial
 
-The `trial` action cleans up after smoke checks. For `phone`, press Enter in the waiting terminal. Verify messages for deletion of `LabelVoiceTrial` and the temporary S3 bucket.
+The `trial` command removes its resources after smoke checks. To end `phone`, press Enter in the terminal waiting for input. Confirm the output reports removal of `LabelVoiceTrial` and its temporary S3 bucket.
 
-Record table and bucket names before ending if Console evidence is needed. Trial tables/logs use `DESTROY`; the script manages the staging bucket outside the stack.
+If you need Console evidence, note the table and bucket names before closing the session. Trial tables and logs use `DESTROY`; the script handles its staging bucket separately from the stack.
 
 ## 2. Verify deletion
 
-From the repository root in Git Bash, use the original profile and region.
+In Git Bash at the repository root, select the same profile and region used for the trial.
 
 ```bash
 export AWS_PROFILE=labelvoice-pilot
@@ -23,16 +23,16 @@ aws cloudformation describe-stacks --stack-name LabelVoiceTrial \
   --profile "$AWS_PROFILE" --region "$LV_AWS_REGION"
 ```
 
-After deletion, describe-stacks can report that the stack does not exist. The script's status action suppresses read errors, so use STS and the direct CLI call to investigate empty output.
+Once deletion is complete, `describe-stacks` may return a not-found response. Since the script's status action hides read errors, check STS identity and run the direct CLI command if the output is blank.
 
-Check S3 Console for the exact bucket and DynamoDB for the recorded trial table.
+In S3 Console, search for the recorded bucket; use DynamoDB to check the trial table name saved earlier.
 
 > **Image to add LV-23**  
 > Capture cleanup output and Console results filtered by the trial resource names. Suggested file `5-6-trial-cleanup.png`.
 
 ## 3. Recover from interruption
 
-Inspect the trial resources before cleanup.
+Review which trial resources remain before starting cleanup.
 
 ```bash
 aws sts get-caller-identity --profile "$AWS_PROFILE"
@@ -41,9 +41,9 @@ aws cloudformation describe-stack-resources --stack-name LabelVoiceTrial \
 bash scripts/aws_trial.sh destroy
 ```
 
-The destroy action waits for stack deletion. For `DELETE_FAILED`, inspect Events and resolve permissions or dependencies before retrying.
+`destroy` waits until the stack deletion finishes. If it reaches `DELETE_FAILED`, review Events and address any permission or dependency issue before trying again.
 
-Check the old staging bucket separately. Use its recorded exact name, inspect objects, then remove the trial ZIP and bucket.
+Handle any leftover staging bucket as a separate cleanup task. Use the exact name from the run record, review its objects, then remove the trial ZIP and bucket.
 
 ```bash
 read -r -p "Exact temporary trial bucket to remove: " LV_TRIAL_BUCKET
@@ -55,13 +55,13 @@ aws s3api delete-bucket --bucket "$LV_TRIAL_BUCKET" \
   --profile "$AWS_PROFILE" --region "$LV_AWS_REGION"
 ```
 
-Confirm the bucket belongs to the trial using its name, contents and deployment notes. Investigate other objects before further deletion. Verify stack and bucket outcomes separately.
+Before deletion, use the bucket name, contents and deployment notes to confirm it is the trial bucket. Investigate unexpected objects first. Check the stack and bucket deletion results independently.
 
 ## 4. Retire production when required
 
-Production enables stack termination protection and table deletion protection. Its table and logs use `RETAIN`. Save resource names, endpoint and required results before the project owner retires the environment.
+Production has termination protection on the stack and deletion protection on its table; the table and logs use `RETAIN`. Before the project owner retires the environment, save the resource names, endpoint and any results that need to be preserved.
 
-Use the production profile and region from section 5.5.2.
+Select the production profile and region configured in section 5.5.2.
 
 ```bash
 aws cloudformation list-stack-resources --stack-name LabelVoiceProduction \
@@ -74,20 +74,20 @@ aws cloudformation update-termination-protection --no-enable-termination-protect
 )
 ```
 
-Keep the production synth environment from section 5.5.2 because CDK evaluates account/provider checks during startup. Read the selected stack before confirmation.
+Retain the production synth environment from section 5.5.2 because CDK runs account and provider checks at startup. Review the selected stack details before confirming the command.
 
-After deletion, retained cache and logs remain. For full retirement, select the exact table in DynamoDB Console, disable its deletion protection and delete after preserving required data. Remove the recorded LabelVoice log groups when retention is no longer needed.
+The cache table and logs remain after the stack is deleted. To retire them too, locate the exact table in DynamoDB Console, turn off deletion protection and remove it only after saving needed data. Delete the recorded LabelVoice log groups when they are no longer required.
 
-The referenced secret has its own lifecycle. Check other consumers before scheduling deletion. CDK bootstrap can serve other stacks in the same account/region, so review ownership before removing its assets or resources.
+The referenced secret is managed separately, so check whether other workloads use it before scheduling removal. CDK bootstrap resources may support additional stacks in the same account/region; confirm ownership before deleting their assets or resources.
 
-Retained resources can continue to incur charges after stack deletion. [AWS DeletionPolicy reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
+Resources retained after stack deletion may still generate charges. [AWS DeletionPolicy reference](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-deletionpolicy.html)
 
 > **Image to add LV-24**  
 > For production retirement, capture stack status, retained/deleted resources and the final check. Suggested file `5-6-production-retained.png`.
 
 ## 5. Finish local work
 
-Stop the local server with Ctrl+C. Clear optional history and watch phrases through the app. For a fresh PWA test, uninstall and clear site data through browser settings.
+Stop the local server using Ctrl+C. If enabled, erase recent history and watched phrases in the app. To reset a PWA test, uninstall the app and clear its site data in browser settings.
 
 | Item | Completion evidence |
 | --- | --- |
@@ -98,4 +98,4 @@ Stop the local server with Ctrl+C. Clear optional history and watch phrases thro
 | Retained resources | Inventory and retention/deletion decision |
 | Local/PWA | Server stopped and test storage managed |
 
-Complete the workshop with recorded task results and a clear owner and lifecycle state for remaining resources.
+The workshop is complete when task outcomes are recorded and every remaining resource has a named owner and lifecycle status.

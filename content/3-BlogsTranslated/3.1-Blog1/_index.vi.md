@@ -1,26 +1,26 @@
 ---
 title: "Khi backend không cần xử lý mọi thứ ngay lập tức: Amazon SQS và AWS Lambda"
 menuTitle: "SQS và Lambda"
-description: "Thiết kế backend xử lý bất đồng bộ với Amazon SQS và AWS Lambda, từ hàng đợi đến retry, DLQ và giám sát."
+description: "Xây dựng backend bất đồng bộ với Amazon SQS và AWS Lambda, bao gồm retry, DLQ và giám sát."
 weight: 1
-author: "Dang Nguyen Huu Duc"
+author: "Hoang Quang Nhan"
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-**Tác giả:** Dang Nguyen Huu Duc
+**Tác giả:** Hoang Quang Nhan
 
-Hãy tưởng tượng chúng ta đang xây dựng một hệ thống cho phép người dùng tải ảnh lên, sau đó sử dụng AI để phân tích nội dung của ảnh.
+Hãy hình dung một ứng dụng cho phép người dùng gửi ảnh để một dịch vụ AI phân tích nội dung.
 
-Nếu backend phải đợi toàn bộ quá trình phân tích hoàn tất mới phản hồi người dùng, thời gian chờ sẽ phụ thuộc trực tiếp vào tốc độ của mô hình AI. Khi lượng người dùng tăng cao, backend cũng có nguy cơ bị quá tải.
+Nếu backend chỉ phản hồi sau khi việc phân tích kết thúc, người dùng sẽ phải chờ theo tốc độ xử lý của mô hình AI. Lượng truy cập tăng cũng có thể khiến backend chịu tải lớn.
 
-Từ bài toán này, mình muốn tìm hiểu một hướng thiết kế khá phổ biến trên AWS: kết hợp Amazon Simple Queue Service (SQS) với AWS Lambda để xây dựng hệ thống xử lý bất đồng bộ.
+Để giải quyết tình huống đó, mình tìm hiểu một mẫu thiết kế thường dùng trên AWS: phối hợp Amazon Simple Queue Service (SQS) và AWS Lambda để xử lý bất đồng bộ.
 
 ## 1. Tại sao cần một hàng đợi trong hệ thống?
 
-Amazon SQS là dịch vụ hàng đợi tin nhắn được AWS quản lý, giúp các thành phần trong hệ thống giao tiếp mà không cần xử lý công việc đồng thời.
+Amazon SQS là dịch vụ hàng đợi được AWS quản lý, cho phép các thành phần trao đổi công việc mà không phải thực hiện cùng lúc.
 
-Thay vì yêu cầu backend thực hiện ngay một tác vụ, backend có thể đưa thông tin về tác vụ đó vào hàng đợi và phản hồi rằng yêu cầu đã được tiếp nhận.
+Backend có thể ghi thông tin tác vụ vào hàng đợi rồi xác nhận đã nhận yêu cầu, còn việc xử lý sẽ diễn ra sau.
 
 SQS có hai loại hàng đợi chính:
 
@@ -28,13 +28,13 @@ SQS có hai loại hàng đợi chính:
 
 - **FIFO Queue:** Phù hợp với các nghiệp vụ cần duy trì thứ tự xử lý trong từng nhóm message, đồng thời hỗ trợ cơ chế chống gửi trùng.
 
-Điểm mình thấy đáng chú ý là hàng đợi không làm cho từng tác vụ AI chạy nhanh hơn, nhưng giúp hệ thống quản lý khối lượng công việc tốt hơn khi lượng request tăng đột biến.
+Hàng đợi không giúp một tác vụ AI riêng lẻ hoàn tất nhanh hơn. Thay vào đó, nó giúp hệ thống tiếp nhận và điều phối công việc khi request tăng đột ngột.
 
 ## 2. Thiết kế kiến trúc với SQS và Lambda
 
-Giả sử hệ thống cần phân tích ảnh bằng AI sau khi người dùng upload ảnh thành công.
+Giả sử ứng dụng cần phân tích ảnh sau khi người dùng tải ảnh lên thành công.
 
-Luồng hoạt động có thể được thiết kế như sau:
+Quy trình có thể gồm các bước sau:
 
 1. Người dùng gửi yêu cầu phân tích ảnh thông qua Amazon API Gateway.
 
@@ -48,39 +48,39 @@ Luồng hoạt động có thể được thiết kế như sau:
 
 6. Người dùng sử dụng Job ID để kiểm tra trạng thái và nhận kết quả qua API tra cứu. API cần kiểm tra quyền truy cập của người dùng đối với tác vụ tương ứng.
 
-Nếu tại một thời điểm có hàng nghìn yêu cầu, các message có thể nằm trong hàng đợi để được xử lý dần theo khả năng của hệ thống.
+Khi hàng nghìn yêu cầu đến cùng lúc, SQS có thể giữ message lại để hệ thống xử lý với tốc độ phù hợp.
 
-Backend tiếp nhận yêu cầu và thành phần thực hiện tác vụ không còn phụ thuộc trực tiếp vào thời gian hoạt động của nhau.
+Nhờ tách khâu tiếp nhận khỏi khâu thực thi, hai thành phần không phải chờ nhau hoàn tất công việc.
 
 {{< blog-figure src="images/3-Blog/3.1-Blog1/sqs-lambda-architecture.png" alt="Client gửi tác vụ qua API Gateway và Lambda đến SQS; Worker Lambda đọc ảnh từ S3, gọi AI và lưu kết quả vào DynamoDB; có DLQ và API tra cứu trạng thái." caption="Hình 1. Luồng tiếp nhận tác vụ và xử lý ảnh bất đồng bộ với Amazon SQS, AWS Lambda, Amazon S3 và Amazon DynamoDB." >}}
 
 ## 3. Điều gì xảy ra khi Lambda xử lý thất bại?
 
-Đây là phần quan trọng nhất khi đưa kiến trúc này vào một hệ thống thực tế.
+Trước khi áp dụng kiến trúc này vào hệ thống thực tế, cần xem xét kỹ các tình huống lỗi sau.
 
 ### Visibility Timeout
 
-Khi một message được Lambda nhận để xử lý, SQS sẽ tạm thời ẩn message đó khỏi các consumer khác trong khoảng Visibility Timeout. Khi cả batch được xử lý thành công, Lambda xóa các message tương ứng khỏi hàng đợi. Nếu xử lý thất bại, message có thể xuất hiện trở lại sau khi khoảng thời gian này kết thúc.
+Sau khi Lambda nhận message, SQS tạm ẩn message đó với các consumer khác trong thời gian Visibility Timeout. Lambda xóa message khi xử lý batch thành công; nếu có lỗi, message có thể quay lại hàng đợi khi thời hạn này kết thúc.
 
-AWS khuyến nghị cấu hình Visibility Timeout tối thiểu bằng sáu lần Function Timeout, cộng thêm thời gian batching window nếu sử dụng.
+AWS khuyên đặt Visibility Timeout ít nhất bằng sáu lần Function Timeout và cộng thêm batching window nếu có cấu hình.
 
 ### Dead-Letter Queue (DLQ)
 
-Một message có dữ liệu không hợp lệ có thể liên tục gây lỗi. Thay vì để message đó được xử lý lại mãi, chúng ta có thể cấu hình redrive policy của hàng đợi SQS để chuyển message đến Dead-Letter Queue khi vượt ngưỡng `maxReceiveCount`. DLQ này được cấu hình trên SQS, khác với DLQ dành cho lời gọi Lambda bất đồng bộ.
+Message chứa dữ liệu sai có thể thất bại lặp đi lặp lại. Redrive policy trên hàng đợi SQS nguồn có thể chuyển message sang Dead-Letter Queue khi số lần nhận vượt `maxReceiveCount`. DLQ này thuộc cấu hình hàng đợi SQS, không phải DLQ cho lời gọi Lambda bất đồng bộ.
 
 ### Partial Batch Response
 
-Lambda có thể nhận nhiều message trong cùng một lần thực thi. Nếu chỉ một message gặp lỗi, việc xử lý lại toàn bộ batch sẽ gây lãng phí tài nguyên.
+Trong một lần chạy, Lambda có thể nhận nhiều message. Nếu chỉ một message lỗi mà phải chạy lại toàn bộ batch thì tài nguyên sẽ bị sử dụng không cần thiết.
 
-Để sử dụng Partial Batch Response, cần bật `ReportBatchItemFailures` trên Event Source Mapping và để Worker trả về danh sách `batchItemFailures` chứa ID của các message thất bại. Với FIFO Queue, Worker cần dừng sau lỗi đầu tiên và trả về cả các message thất bại lẫn chưa xử lý để giữ đúng thứ tự.
+Để bật Partial Batch Response, cấu hình `ReportBatchItemFailures` trên Event Source Mapping và yêu cầu Worker trả danh sách `batchItemFailures` gồm ID của các message lỗi. Nếu dùng FIFO Queue, Worker nên dừng ở lỗi đầu tiên và báo lại cả message đó lẫn các message chưa chạy để duy trì thứ tự.
 
 ### Idempotency
 
-Một message có khả năng được xử lý nhiều lần. Vì vậy, logic của Worker cần được thiết kế sao cho việc thực hiện lại cùng một tác vụ không tạo ra kết quả ngoài mong muốn, chẳng hạn như ghi trùng dữ liệu hoặc tính phí hai lần.
+Do một message có thể được gửi đến xử lý nhiều lần, logic của Worker cần bảo đảm thao tác lặp lại không gây tác dụng phụ như tạo bản ghi trùng hoặc tính phí khách hàng nhiều lần.
 
 ## 4. Những chỉ số nên theo dõi
 
-Khi triển khai hệ thống, mình sẽ ưu tiên theo dõi một số chỉ số trên Amazon CloudWatch:
+Khi đưa hệ thống vào vận hành, mình sẽ theo dõi trước các chỉ số Amazon CloudWatch sau:
 
 - `ApproximateNumberOfMessagesVisible`: Số lượng message đang chờ xử lý.
 
@@ -90,13 +90,13 @@ Khi triển khai hệ thống, mình sẽ ưu tiên theo dõi một số chỉ s
 
 - **Lambda Throttles:** Số lần Lambda bị giới hạn thực thi.
 
-Ngoài ra, có thể giới hạn concurrency của Worker để tránh tạo quá nhiều kết nối đến database hoặc dịch vụ AI cùng lúc.
+Ngoài ra, đặt giới hạn concurrency cho Worker giúp tránh mở quá nhiều kết nối đến database hay dịch vụ AI trong cùng thời điểm.
 
 ## 5. Tổng kết
 
-SQS và Lambda là một sự kết hợp đáng cân nhắc đối với các hệ thống xử lý ảnh, gửi email, tạo báo cáo hoặc thực hiện tác vụ AI trong nền.
+Có thể cân nhắc kết hợp SQS và Lambda cho việc xử lý ảnh, gửi email, tạo báo cáo và chạy tác vụ AI nền.
 
-Điều mình rút ra từ kiến trúc này là không phải mọi request đều cần trả về kết quả ngay lập tức. Đôi khi, việc tách riêng quá trình tiếp nhận và xử lý công việc chính là cách giúp backend trở nên ổn định, linh hoạt và dễ mở rộng hơn.
+Bài học mình rút ra là không phải request nào cũng cần nhận kết quả cuối ngay. Phân chia riêng khâu nhận yêu cầu và khâu xử lý có thể giúp backend ổn định, linh hoạt và thuận tiện mở rộng hơn.
 
 ## Tài liệu tham khảo
 

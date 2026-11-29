@@ -7,7 +7,7 @@ pre: " <b> 5.5.1 </b> "
 
 ## 1. Kiểm tra điều kiện đầu vào
 
-Mở Git Bash tại thư mục gốc LabelVoice. Đảm bảo đã cài dependency CDK ở bài 5.2. Chọn profile và region cho phiên thử.
+Mở Git Bash trong thư mục gốc LabelVoice. Cài dependency CDK theo hướng dẫn bài 5.2, rồi chọn profile và region sẽ dùng cho trial.
 
 ```bash
 export AWS_PROFILE=labelvoice-pilot
@@ -20,7 +20,7 @@ jq --version
 curl --version
 ```
 
-Trên Windows, đặt đường dẫn trình duyệt Chromium có sẵn bằng đường dẫn Git Bash. Ví dụ dưới đây dùng Edge, hãy đổi theo vị trí cài thực tế.
+Trong Windows, khai báo đường dẫn Git Bash đến trình duyệt dựa trên Chromium đã cài. Ví dụ dùng Edge nên cần thay bằng đúng vị trí cài trên máy.
 
 ```bash
 export LV_BROWSER_BIN="$(cygpath -m '/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')"
@@ -28,7 +28,7 @@ test -x "$LV_BROWSER_BIN" && echo "Browser path ready"
 bash scripts/aws_trial.sh status
 ```
 
-Nếu Node chưa có trong PATH của Git Bash, đặt `LV_NODE_DIR` tới thư mục chứa `node.exe`. Nếu `LabelVoiceTrial` đã tồn tại, kiểm tra nguồn gốc và trạng thái ở bài 5.6 trước lượt mới. Script sẽ dừng khi stack cùng tên vẫn còn.
+Nếu Git Bash không tìm thấy Node, đặt `LV_NODE_DIR` trỏ tới thư mục có `node.exe`. Trước lần chạy mới, dùng bài 5.6 để xác định trạng thái và nguồn gốc của `LabelVoiceTrial` đang có. Script không chạy tiếp khi stack trùng tên chưa được xử lý.
 
 ## 2. Chạy smoke tự động
 
@@ -36,7 +36,7 @@ Nếu Node chưa có trong PATH của Git Bash, đặt `LV_NODE_DIR` tới thư 
 bash scripts/aws_trial.sh trial
 ```
 
-Script thực hiện theo thứ tự sau.
+Trong lần chạy này, script lần lượt thực hiện các việc dưới đây.
 
 1. Đọc account từ profile, tạo bucket S3 tạm và đóng gói mã.
 2. Synth template trial và kiểm tra kích thước template.
@@ -46,7 +46,7 @@ Script thực hiện theo thứ tự sau.
 6. Chạy Chromium smoke qua `scripts/smoke_browser.mjs`.
 7. Dọn fixture, stack và bucket qua trap cleanup.
 
-Các bước này tạo tài nguyên AWS có tính phí. Script trả mã thoát khác 0 khi kiểm tra hoặc cleanup không đạt.
+Trong thời gian tồn tại, các tài nguyên AWS này có thể phát sinh phí. Nếu smoke hoặc cleanup lỗi, script kết thúc với mã khác 0.
 
 | Kiểm tra tự động | Kỳ vọng |
 | --- | --- |
@@ -63,22 +63,22 @@ Các bước này tạo tài nguyên AWS có tính phí. Script trả mã thoát
 
 ## 3. Giữ endpoint để thử trực tiếp
 
-Chạy từ terminal tương tác.
+Chạy lệnh trong terminal tương tác để giữ phiên mở.
 
 ```bash
 bash scripts/aws_trial.sh phone
 ```
 
-Sau khi smoke đạt, script in URL HTTPS và chờ. Mở URL trên điện thoại để đọc fixture, thử camera, OCR và cài PWA. Đây cũng là thời gian chụp S3, DynamoDB, Lambda, API Gateway và CloudFormation ở các bài trước.
+Khi smoke hoàn tất, script hiện URL HTTPS rồi chờ thao tác tiếp. Mở URL trên điện thoại để xem fixture, quét camera, thử OCR và cài PWA. Trong lúc này cũng có thể chụp trạng thái S3, DynamoDB, Lambda, API Gateway và CloudFormation.
 
-Cửa sổ thử kết thúc khi nhấn Enter, Ctrl+C hoặc sau 30 phút. Giữ cửa sổ terminal mở trong lúc thử. Trial dùng fixture tổng hợp và tắt OFF/Google TTS. Dùng nhãn thử hoặc ảnh mẫu cho các thao tác camera/OCR.
+Phiên sẽ bắt đầu dọn dẹp khi nhấn Enter, Ctrl+C hoặc đạt giới hạn 30 phút. Không đóng terminal trong lúc kiểm tra. Trial dùng fixture giả lập và không bật OFF/Google TTS; hãy dùng nhãn hoặc ảnh mẫu cho camera/OCR.
 
 > **Ảnh cần bổ sung LV-17**  
 > Chụp CloudFormation `CREATE_COMPLETE`, tab Outputs có API URL và trang đang mở trên điện thoại. Gợi ý tệp `5-5-trial-outputs.png` và `5-5-phone-preview.png`.
 
 ## 4. Kiểm tra từ terminal thứ hai
 
-Trong Git Bash thứ hai, chọn lại profile/region như bước 1, rồi lấy endpoint.
+Ở cửa sổ Git Bash thứ hai, đặt lại profile và region ở bước 1 rồi truy vấn endpoint.
 
 ```bash
 LV_TRIAL_URL=$(aws cloudformation describe-stacks \
@@ -88,7 +88,7 @@ curl -i "$LV_TRIAL_URL/v1/health"
 curl -i "$LV_TRIAL_URL/v1/products/000000000000"
 ```
 
-Sau khi xong, quay lại terminal `phone`, nhấn Enter và kiểm tra hai thông báo dọn tài nguyên.
+Kết thúc kiểm tra bằng cách quay lại terminal `phone`, nhấn Enter và xác nhận cả hai dòng thông báo xóa tài nguyên.
 
 ## 5. Chẩn đoán khi lỗi
 
@@ -101,6 +101,6 @@ Sau khi xong, quay lại terminal `phone`, nhấn Enter và kiểm tra hai thôn
 | Smoke thất bại | Đọc body HTTP, log Lambda và báo cáo browser in ở terminal |
 | Không xác nhận được cleanup | Thực hiện bài 5.6 trước khi chạy tiếp |
 
-**Checkpoint** là ghi lại kết quả smoke, kết quả điện thoại nếu đã thử và bằng chứng tài nguyên tạm đã dọn.
+**Checkpoint** gồm kết quả smoke, kết quả trên điện thoại nếu có và xác nhận các tài nguyên tạm đã được dọn.
 
 [Script trial đang áp dụng](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/aws_trial.sh)

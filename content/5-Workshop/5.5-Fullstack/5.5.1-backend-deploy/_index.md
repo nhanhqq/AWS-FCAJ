@@ -7,7 +7,7 @@ pre: " <b> 5.5.1 </b> "
 
 ## 1. Check prerequisites
 
-Open Git Bash at the LabelVoice root. Install CDK dependencies as in section 5.2, then choose the trial profile and region.
+At the LabelVoice root, open Git Bash. Install the CDK packages following section 5.2, then select the profile and region for trial.
 
 ```bash
 export AWS_PROFILE=labelvoice-pilot
@@ -20,7 +20,7 @@ jq --version
 curl --version
 ```
 
-On Windows, point to an installed Chromium-family browser using a Git Bash path. Adjust this Edge example to your installation.
+On Windows, set a Git Bash path to an installed Chromium-based browser. Change the Edge example below to match the location on your machine.
 
 ```bash
 export LV_BROWSER_BIN="$(cygpath -m '/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')"
@@ -28,7 +28,7 @@ test -x "$LV_BROWSER_BIN" && echo "Browser path ready"
 bash scripts/aws_trial.sh status
 ```
 
-If Node is absent from Git Bash PATH, set `LV_NODE_DIR` to its binary directory. Inspect any existing `LabelVoiceTrial` before a new run. The script stops while that stack exists.
+When Git Bash cannot find Node on PATH, set `LV_NODE_DIR` to the directory containing its executable. Before starting again, inspect any existing `LabelVoiceTrial`; the script will not proceed while that stack remains.
 
 ## 2. Run the automated smoke
 
@@ -36,7 +36,7 @@ If Node is absent from Git Bash PATH, set `LV_NODE_DIR` to its binary directory.
 bash scripts/aws_trial.sh trial
 ```
 
-The script resolves the account, creates a private S3 code bucket, synthesizes the template, checks a CREATE change set against 18 allowed resources, deploys, seeds the fixture, runs HTTP and browser checks, and cleans up through an exit trap. Resources are billable while they exist.
+During this run, the script identifies the account, creates a private S3 bucket for the package, synthesizes the template, validates a CREATE change set against its 18-resource allowlist, deploys the stack, seeds a fixture, runs HTTP and browser checks, then invokes cleanup on exit. AWS resources may incur charges while active.
 
 | Check | Expected result |
 | --- | --- |
@@ -48,29 +48,29 @@ The script resolves the account, creates a private S3 code bucket, synthesizes t
 | Home page headers | Expected Content-Security-Policy |
 | Exit | Stack and temporary bucket deletion messages |
 
-The script returns a failure code if checks or cleanup fail.
+If any check or cleanup step fails, the script exits with a failure status.
 
 > **Image to add LV-16**  
 > Capture PASS lines and cleanup results. Suggested file `5-5-trial-smoke.png`.
 
 ## 3. Keep a live endpoint for phone testing
 
-Use an interactive terminal.
+Run this command in a terminal that accepts input.
 
 ```bash
 bash scripts/aws_trial.sh phone
 ```
 
-After smoke checks, the script prints an HTTPS URL and waits. Open it on the phone for fixture lookup, camera, OCR and PWA installation. Inspect AWS resources and capture Console images during this session.
+Once smoke checks pass, the script displays an HTTPS address and stays open. Visit it on a phone to try fixture lookup, camera scanning, OCR and PWA installation. Use the active session to inspect AWS resources and take Console screenshots.
 
-Enter, Ctrl+C or the 30-minute timeout starts cleanup. Keep the terminal open during testing. The trial disables OFF and Google TTS and uses synthetic data. Use a sample label for camera/OCR tasks.
+Cleanup begins when you press Enter, use Ctrl+C or reach the 30-minute limit. Leave the terminal open throughout testing. Trial uses synthetic data and turns OFF and Google TTS off; use a sample package for camera and OCR exercises.
 
 > **Image to add LV-17**  
 > Capture CloudFormation `CREATE_COMPLETE`, API output and the phone page. Suggested files `5-5-trial-outputs.png` and `5-5-phone-preview.png`.
 
 ## 4. Check from a second terminal
 
-Select the same profile and region in a second Git Bash terminal.
+Open another Git Bash terminal and select the same profile and region.
 
 ```bash
 LV_TRIAL_URL=$(aws cloudformation describe-stacks \
@@ -80,7 +80,7 @@ curl -i "$LV_TRIAL_URL/v1/health"
 curl -i "$LV_TRIAL_URL/v1/products/000000000000"
 ```
 
-Return to the phone terminal, press Enter and verify both deletion messages.
+Go back to the terminal running `phone`, press Enter and confirm that both resources report deletion.
 
 ## 5. Troubleshooting
 
@@ -93,6 +93,6 @@ Return to the phone terminal, press Enter and verify both deletion messages.
 | Smoke failure | Read response bodies, Lambda logs and browser output |
 | Cleanup unconfirmed | Complete section 5.6 before another run |
 
-**Checkpoint** is recorded smoke and phone results, with temporary-resource deletion verified.
+**Checkpoint** is the saved smoke/phone evidence and confirmation that temporary resources were removed.
 
 [Trial script source](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/aws_trial.sh)

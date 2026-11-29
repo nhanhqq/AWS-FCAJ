@@ -7,11 +7,13 @@ chapter: false
 # Báo cáo thực tập
 
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Dang Nguyen Huu Duc
+&emsp; **Họ và tên:** Hoang Quang Nhan
 
-&emsp; **Số điện thoại:** 0364292889
+&emsp; **Số điện thoại:** 096 556 1013
 
-&emsp; **Email:** huuduc01042006@gmail.com
+&emsp; **Email:** nhanhqse204283@fpt.edu.vn
+
+&emsp; **Mã sinh viên:** SE204283
 
 &emsp; **Trường:** Đại học FPT TP.Hồ Chí Minh
 
@@ -23,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 08/09/2026 đến ngày 31/12/2026
 
-<img src="/images/avatar.jpg" alt="Your profile picture" width="300">
+<img src="/images/citations.jpg" alt="Ảnh hồ sơ Hoang Quang Nhan" width="300">
 
 
 

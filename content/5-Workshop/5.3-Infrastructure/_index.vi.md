@@ -7,11 +7,11 @@ pre: " <b> 5.3 </b> "
 
 ## Mục tiêu
 
-Đối chiếu cấu hình hạ tầng trước khi triển khai. Trong LabelVoice, CDK tạo template CloudFormation, sau đó CloudFormation tạo và quản lý tài nguyên. Hai file stack định nghĩa cấu hình trial và production riêng.
+Trước khi deploy, hãy xem lại cách khai báo hạ tầng. CDK tổng hợp template cho CloudFormation, còn CloudFormation chịu trách nhiệm tạo và quản lý tài nguyên. LabelVoice có cấu hình stack riêng cho trial và production.
 
 ## 1. Đọc các file hạ tầng
 
-Mở các file sau trong trình soạn thảo.
+Trong editor, lần lượt xem các file sau.
 
 | File | Nội dung cần tìm |
 | --- | --- |
@@ -42,7 +42,7 @@ Trong Git Bash, từ thư mục gốc repo đã cài dependency.
 (cd infra/cdk && npm test)
 ```
 
-Để học cách synth trial, dùng giá trị minh họa chỉ cho thao tác tổng hợp template.
+Khối lệnh dưới đây dùng các giá trị giả định để minh họa việc synth template trial.
 
 ```bash
 (
@@ -57,14 +57,14 @@ Trong Git Bash, từ thư mục gốc repo đã cài dependency.
 )
 ```
 
-Mở `infra/cdk/cdk.out/LabelVoiceTrial.template.json`. Account và bucket trong khối này là dữ liệu minh họa để đọc template. Ở lượt triển khai thực tế, script trial tự đặt account và bucket thật.
+Mở `infra/cdk/cdk.out/LabelVoiceTrial.template.json` để xem kết quả. Account và bucket trong ví dụ chỉ phục vụ việc đọc template; khi triển khai, script trial sẽ truyền các giá trị thực tế.
 
 > **Ảnh cần bổ sung LV-04**  
 > Chụp template được synth, có các loại tài nguyên Lambda, DynamoDB và API Gateway. Gợi ý tệp `5-3-cdk-template.png`.
 
 ## 4. Kiểm tra trên Console sau khi trial chạy
 
-Trong cửa sổ thử điện thoại của bài 5.5.1, mở CloudFormation, chọn `LabelVoiceTrial` và xem **Resources**, **Outputs**, **Events**. Ghi lại API URL, tên bảng thực tế và S3 bucket tạm từ terminal. Tên construct trong CDK được CloudFormation chuyển thành tên tài nguyên vật lý.
+Khi phiên thử điện thoại ở bài 5.5.1 vẫn chạy, vào CloudFormation, chọn `LabelVoiceTrial`, rồi xem **Resources**, **Outputs** và **Events**. Ghi lại API URL, tên bảng được tạo và S3 bucket tạm hiển thị trong terminal. CloudFormation tạo tên vật lý dựa trên các construct của CDK.
 
 Tiếp tục với [gói mã và S3](5.3.1-Amazon-S3-Bucket/), sau đó [DynamoDB và quota](5.3.2-DynamoDB/).
 

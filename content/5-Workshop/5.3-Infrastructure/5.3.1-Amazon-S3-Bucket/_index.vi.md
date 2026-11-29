@@ -7,13 +7,13 @@ pre: " <b> 5.3.1 </b> "
 
 ## 1. Vai trò của S3 trong trial
 
-Script `scripts/aws_trial.sh` tạo một bucket riêng cho mỗi lượt chạy, dạng `labelvoice-trial-ACCOUNT-SUFFIX`. Bucket chứa object `labelvoice-trial-lambda.zip`. Gói ZIP gồm thư mục Python `labelvoice/` và các tệp web, bao gồm thư viện OCR.
+Mỗi lần chạy `scripts/aws_trial.sh`, script tạo bucket dạng `labelvoice-trial-ACCOUNT-SUFFIX` để riêng cho lượt đó. Trong bucket có object `labelvoice-trial-lambda.zip`, đóng gói package Python `labelvoice/` cùng các tài nguyên web, kể cả thư viện OCR.
 
-Tên package và thư mục bên trong quyết định Python có import được handler `labelvoice.aws_web_handler.handler` hay không. Script bỏ các file `__pycache__` và `.pyc`.
+Cấu trúc thư mục trong ZIP cần giúp Python nạp được handler `labelvoice.aws_web_handler.handler`. Script loại `__pycache__` và các file `.pyc` khỏi gói.
 
 ## 2. Theo dõi các bước script thực hiện
 
-Đọc hàm `deploy_trial` trong `scripts/aws_trial.sh` theo thứ tự sau.
+Theo dõi lần lượt các thao tác của hàm `deploy_trial` trong `scripts/aws_trial.sh`.
 
 1. Xác định account bằng STS và tạo hậu tố ngẫu nhiên cho bucket.
 2. Tạo bucket trong region đã chọn.
@@ -23,11 +23,11 @@ Tên package và thư mục bên trong quyết định Python có import đượ
 6. Truyền tên bucket và key qua `LV_LAMBDA_ASSET_BUCKET`, `LV_LAMBDA_ASSET_KEY`.
 7. Synth stack trial, tạo change set rồi triển khai Lambda dùng `Code.fromBucket`.
 
-Trong bài thực hành, chạy các bước này thông qua script ở phần 5.5.1. Giữ terminal `phone` mở để có thời gian xem bucket trên Console.
+Ở bài 5.5.1, script sẽ thực hiện chuỗi bước trên. Giữ phiên `phone` đang mở trong lúc xem bucket bằng Console.
 
 ## 3. Kiểm tra bucket khi trial còn hoạt động
 
-Trong S3 Console cùng region, tìm đúng tên bucket vừa in ở terminal. Xem **Permissions** để xác nhận Block Public Access, **Properties** để xem encryption và **Objects** để thấy gói ZIP.
+Trong S3 Console tại cùng region, tìm bucket theo tên terminal đã in. Kiểm tra **Permissions** cho Block Public Access, **Properties** cho encryption và **Objects** để xác nhận ZIP đã được tải lên.
 
 Trong Git Bash thứ hai, điền tên bucket và profile đúng của lượt chạy.
 
@@ -39,16 +39,16 @@ aws s3api head-object --bucket "$LV_TRIAL_BUCKET" \
   --key labelvoice-trial-lambda.zip --profile "$AWS_PROFILE"
 ```
 
-Kiểm tra kích thước object lớn hơn 0 và `ServerSideEncryption=AES256`. Chép lại chính xác bucket vào ghi chú cleanup nếu cần khôi phục sau một phiên bị ngắt.
+Xác nhận object có kích thước khác 0 và dùng `ServerSideEncryption=AES256`. Lưu lại nguyên tên bucket để có thể xử lý cleanup nếu phiên bị gián đoạn.
 
 > **Ảnh cần bổ sung LV-05**  
 > Chụp Objects có ZIP, cùng Permissions thể hiện Block Public Access. Có thể dùng hai ảnh `5-3-s3-package.png` và `5-3-s3-permissions.png`.
 
 ## 4. Vòng đời gói mã
 
-Khi trial kết thúc bình thường, trap cleanup xóa stack, object ZIP và bucket tạm. Nếu script bị tắt đột ngột, cần kiểm tra cả stack và bucket theo bài 5.6. Lệnh `destroy` của script chỉ dọn stack, còn bucket tạm từ lượt cũ cần được kiểm tra riêng.
+Trong lần chạy hoàn tất bình thường, trap cleanup xóa stack, object ZIP rồi đến bucket tạm. Nếu script dừng bất thường, thực hiện bài 5.6 để rà cả stack lẫn bucket. Lệnh `destroy` chỉ xử lý stack; bucket staging còn lại phải được kiểm tra và dọn riêng.
 
-Ở production, `Code.fromAsset` để CDK đóng gói mã và quản lý việc xuất bản asset qua môi trường bootstrap. Ghi lại tài nguyên production theo stack tương ứng.
+Với production, CDK dùng `Code.fromAsset` để đóng gói mã và xuất bản asset qua tài nguyên bootstrap. Theo dõi các tài nguyên đó trong stack production tương ứng.
 
 ## Checkpoint và xử lý lỗi
 

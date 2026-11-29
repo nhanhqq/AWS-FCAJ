@@ -8,39 +8,39 @@ pre: " <b> 7. </b> "
 ### Đánh giá chung
 
 **1. Môi trường làm việc**  
-Công ty đã tạo ra một môi trường làm việc tích cực, cởi mở và rất thuận lợi cho việc học tập cũng như phát triển kỹ năng của thực tập sinh. Không khí làm việc thân thiện, chuyên nghiệp giúp em luôn cảm thấy thoải mái và yên tâm trong quá trình thực tập.
+Công ty xây dựng môi trường làm việc cởi mở, thân thiện và hỗ trợ tốt cho việc học hỏi, rèn luyện của thực tập sinh. Sự chuyên nghiệp cùng không khí gần gũi giúp em cảm thấy an tâm và có động lực trong suốt kỳ thực tập.
 
 **2. Sự hỗ trợ của mentor / team admin**  
-Các mentor luôn hỗ trợ tận tình, sẵn sàng giải đáp thắc mắc và hướng dẫn khi em gặp khó khăn, kể cả ngoài giờ làm việc. Sự nhiệt tình và tinh thần trách nhiệm của các anh chị đã giúp em học hỏi được nhiều kiến thức thực tế, đồng thời hình thành tư duy làm việc đúng đắn trong môi trường doanh nghiệp.
+Các mentor nhiệt tình giải đáp thắc mắc và hướng dẫn em mỗi khi gặp vướng mắc, đôi lúc còn hỗ trợ ngoài giờ làm việc. Nhờ sự tận tâm và tác phong chuyên nghiệp của các anh chị, em có thêm trải nghiệm thực tế và hiểu rõ hơn cách làm việc trong môi trường doanh nghiệp.
 
 **3. Sự phù hợp giữa công việc và chuyên ngành học**  
-Tuy rằng em không học được nhiều và tốt được như các bạn Software Engineer đã có nền kiến thức tốt cũng như phạm vi ứng dụng rộng hơn, nhưng những nội dung và kiến thức được tiếp cận trong quá trình thực tập đã hỗ trợ em rất nhiều trong định hướng của em hiện tại cũng như là cho các dự án cá nhân của em. Bên cạnh đó, em cũng thấy được giá trị ứng dụng lâu dài của những kiến thức và kỹ năng này trong các học kỳ tiếp theo và tương lai xa hơn.
+So với các bạn Software Engineer có nền tảng phát triển phần mềm vững hơn và nhiều cơ hội thực hành hơn, trải nghiệm học tập của em có thể chưa sâu rộng bằng. Dù vậy, những gì tiếp thu trong kỳ thực tập đã hỗ trợ định hướng hiện tại và các dự án cá nhân của em. Em cũng nhận thấy các kỹ năng này có thể tiếp tục hữu ích trong những học kỳ sau và chặng đường nghề nghiệp lâu dài.
 
 **4. Cơ hội học hỏi & phát triển kỹ năng**  
-Chương trình mang lại nhiều cơ hội để em trau dồi kỹ năng chuyên môn, đặc biệt là các kiến thức liên quan đến AWS services. Đây là nền tảng quan trọng, giúp em tự tin hơn trong định hướng học tập và phát triển nghề nghiệp trong tương lai. Sự đồng hành của các mentor là yếu tố giúp em học hỏi hiệu quả hơn.
+Chương trình tạo điều kiện để em phát triển năng lực chuyên môn, nhất là những kiến thức về AWS services. Những trải nghiệm này trở thành nền tảng cho việc học và định hướng nghề nghiệp sau này. Sự hướng dẫn liên tục từ các mentor cũng giúp em tiếp thu tốt hơn.
 
 **5. Văn hóa & tinh thần đồng đội**  
-Văn hóa công ty được xây dựng trên tinh thần hợp tác, tôn trọng và hỗ trợ lẫn nhau. Các anh chị luôn sẵn sàng phối hợp và hỗ trợ công việc chung, tạo nên một môi trường làm việc tích cực, giúp thực tập sinh cảm thấy được hòa nhập và ghi nhận.
+Tinh thần hợp tác, tôn trọng và giúp đỡ lẫn nhau là những nét nổi bật trong văn hóa công ty. Mọi người chủ động phối hợp trong công việc chung, nhờ đó thực tập sinh có thể hòa nhập và cảm nhận được sự ghi nhận.
 
 **6. Chính sách / phúc lợi cho thực tập sinh**  
-Các chính sách và quyền lợi dành cho thực tập sinh được triển khai rõ ràng theo đúng nội dung chương trình. Bên cạnh đó, thực tập sinh còn được tạo điều kiện tham gia các hoạt động đào tạo và chia sẻ nội bộ để nâng cao kiến thức, kỹ năng.
+Chính sách và quyền lợi của thực tập sinh được thông tin minh bạch và thực hiện theo chương trình. Ngoài ra, các buổi đào tạo và chia sẻ trong nội bộ cũng giúp thực tập sinh bổ sung kiến thức và rèn luyện kỹ năng.
 
 
 ### Một số câu hỏi khác
 - Điều bạn **hài lòng nhất** trong thời gian thực tập?  
-Điều em cảm thấy hài lòng nhất là môi trường học tập tích cực, sự hỗ trợ tận tâm từ các anh mentor và cơ hội được tiếp cận với các kiến thức thực tiễn, đặc biệt là về AWS services.
+Em hài lòng nhất với môi trường học tập tích cực, sự đồng hành tận tình của các mentor và cơ hội tiếp xúc với kiến thức thực tế, nhất là về AWS services.
 - Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?  
-Trong một số thời điểm, thông tin triển khai giữa các bên có thể chưa hoàn toàn đồng bộ, khiến thực tập sinh đôi lúc gặp khó khăn trong việc nắm bắt kịp thời. Tuy nhiên, công ty và các anh mentor đã chủ động hỗ trợ và điều chỉnh khi có vấn đề phát sinh, vì vậy đây chỉ là một điểm nhỏ có thể cân nhắc cải thiện thêm trong tương lai.
+Đôi khi thông tin giữa các bên liên quan chưa được cập nhật đồng nhất, khiến thực tập sinh khó theo kịp tình hình. Khi phát sinh vấn đề, công ty và các mentor đã hỗ trợ và điều chỉnh kịp thời. Việc phối hợp thông tin tốt hơn vẫn có thể giúp trải nghiệm sau này thuận lợi hơn.
 - Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?  
-Em sẵn sàng giới thiệu chương trình này vì đây là môi trường phù hợp để học hỏi, tích lũy kinh nghiệm và phát triển kỹ năng một cách bài bản.
+Em sẽ giới thiệu chương trình này cho bạn bè vì đây là cơ hội tốt để học tập có định hướng, tích lũy trải nghiệm thực tế và trau dồi kỹ năng.
 
 ### Đề xuất & mong muốn
 - Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập? 
 
-Em mong rằng việc truyền đạt thông tin giữa các bên liên quan sẽ tiếp tục được hoàn thiện và thống nhất hơn, nhằm giúp thực tập sinh chủ động hơn trong quá trình thực tập.
+Em đề xuất tăng cường sự thống nhất trong việc trao đổi thông tin giữa các bên để thực tập sinh có thể chủ động hơn trong công việc.
 - Bạn có muốn tiếp tục chương trình này trong tương lai?
 
-Dạ có. Em rất mong có cơ hội tiếp tục đồng hành cùng chương trình trong thời gian tới để tiếp tục học hỏi và phát triển bản thân.
+Dạ có. Nếu có cơ hội tham gia tiếp, em mong muốn được tiếp tục tích lũy kiến thức và phát triển năng lực của mình.
 - Lời chia sẻ
 
-Em xin chân thành cảm ơn công ty và các anh mentor đã luôn quan tâm, hỗ trợ và tạo điều kiện cho thực tập sinh trong suốt thời gian thực tập vừa qua.
+Em chân thành cảm ơn công ty và các anh mentor đã quan tâm, đồng hành và hỗ trợ em trong suốt kỳ thực tập.

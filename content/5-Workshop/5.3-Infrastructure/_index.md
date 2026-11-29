@@ -7,7 +7,7 @@ pre: " <b> 5.3 </b> "
 
 ## Objective
 
-Inspect the infrastructure definitions before deployment. CDK synthesizes CloudFormation templates, and CloudFormation manages the resources. LabelVoice defines trial and production stacks separately.
+Review the infrastructure before deploying. CDK produces the CloudFormation templates that CloudFormation uses to create and manage resources. LabelVoice keeps the trial and production stacks separate.
 
 ## 1. Inspect the files
 
@@ -55,14 +55,14 @@ Use illustrative values to synthesize a trial template for inspection.
 )
 ```
 
-Open `infra/cdk/cdk.out/LabelVoiceTrial.template.json`. These account and bucket values are for template inspection. The deployment script supplies actual values during the trial.
+Open `infra/cdk/cdk.out/LabelVoiceTrial.template.json`. The account and bucket in this example only let you inspect the template; the trial script provides the real values when it deploys.
 
 > **Image to add LV-04**  
 > Capture the generated template showing Lambda, DynamoDB and API Gateway resource types. Suggested file `5-3-cdk-template.png`.
 
 ## 4. Inspect the deployed trial
 
-During the phone session in section 5.5.1, open **CloudFormation → LabelVoiceTrial** and inspect **Resources**, **Outputs** and **Events**. Record the API URL, physical table name and temporary bucket. CloudFormation generates physical names from the CDK constructs.
+While the phone session in section 5.5.1 is running, go to **CloudFormation → LabelVoiceTrial** and review **Resources**, **Outputs** and **Events**. Note the API URL, actual table name and temporary bucket. CloudFormation derives physical resource names from the CDK constructs.
 
 Continue with [S3 packaging](5.3.1-Amazon-S3-Bucket/) and [DynamoDB and quotas](5.3.2-DynamoDB/).
 

@@ -7,13 +7,13 @@ pre: " <b> 5.1 </b> "
 
 ## Bài toán và người sử dụng
 
-LabelVoice hỗ trợ người lớn tuổi và người gặp khó khăn khi đọc chữ nhỏ trên nhãn thực phẩm đóng gói. Ứng dụng cho phép tra cứu bằng mã vạch, đọc chữ từ ảnh và phát nội dung bằng giọng tiếng Việt. Nguồn và trạng thái dữ liệu được thể hiện theo từng mục để người dùng đối chiếu với bao bì.
+LabelVoice hướng đến người lớn tuổi và những ai khó xem phần chữ nhỏ trên bao bì thực phẩm. Ứng dụng kết hợp tra mã vạch, OCR từ ảnh và giọng đọc tiếng Việt. Từng trường thông tin đi kèm nguồn cùng trạng thái bằng chứng để tiện so sánh với nhãn.
 
 ## Kiến trúc tổng thể
 
 ![Sơ đồ kiến trúc LabelVoice](/images/2-Proposal/labelvoice-architecture.jpg)
 
-Sơ đồ dùng chung với Proposal. Các thành phần trong sơ đồ được đối chiếu với `infra/cdk/lib/labelvoice-production-stack.js` và `labelvoice-trial-stack.js`.
+Proposal cũng sử dụng sơ đồ này. Có thể kiểm tra các cấu hình triển khai trong `infra/cdk/lib/labelvoice-production-stack.js` và `labelvoice-trial-stack.js`.
 
 | Thành phần | Vai trò |
 | --- | --- |
@@ -29,9 +29,9 @@ Sơ đồ dùng chung với Proposal. Các thành phần trong sơ đồ đượ
 
 ## Ba luồng thao tác
 
-1. **Tra cứu mã vạch.** Camera hoặc ô nhập tay tạo GTIN. API kiểm tra mã, tra cache và gọi Open Food Facts nếu cần. Kết quả giữ nguồn, thời điểm và trạng thái của từng trường.
-2. **Đọc ảnh nhãn.** Người dùng chọn ảnh, khoanh vùng và xem lại chữ Tesseract.js nhận dạng. Ảnh ở trên thiết bị. Văn bản OCR mang trạng thái chưa xác minh, có thể chỉnh trước khi dùng.
-3. **Nghe thông tin.** Khi cloud speech chưa cấu hình, trình duyệt dùng giọng tiếng Việt của thiết bị. Khi bật dịch vụ Google TTS, yêu cầu đọc được gửi qua Lambda speech. Nút đọc bản chép ảnh dùng đường đọc trên thiết bị.
+1. **Tra cứu mã vạch.** Quét hoặc nhập GTIN để API kiểm tra định dạng, xem cache và chỉ gọi Open Food Facts khi cần. Kết quả kèm nguồn, thời điểm và bằng chứng của từng trường.
+2. **Đọc ảnh nhãn.** Chọn ảnh, cắt vùng cần đọc và rà lại kết quả từ Tesseract.js. Ảnh không rời thiết bị; chữ OCR có thể sửa nhưng vẫn hiển thị là chưa xác minh.
+3. **Nghe thông tin.** Khi chưa thiết lập cloud speech, trình duyệt phát bằng giọng Việt có trên thiết bị. Nếu dùng Google TTS, Lambda speech chuyển tiếp nội dung đọc. Bản chép từ ảnh vẫn phát bằng giọng của thiết bị.
 
 > **Ảnh cần bổ sung LV-01**  
 > Chụp trang LabelVoice với hai thao tác chính quét mã vạch và chọn ảnh nhãn, chữ lớn và nút nghe. Gợi ý tệp `5-1-main-actions.png`.
@@ -44,10 +44,10 @@ Sơ đồ dùng chung với Proposal. Các thành phần trong sơ đồ đượ
 | AWS trial | Một Lambda, HTTP API, DynamoDB và gói S3 tạm | Script `trial` hoặc `phone`, fixture `000000000000` |
 | AWS production | Ba Lambda riêng, cache và quota chung, OFF được cấu hình rõ | CDK synth, diff, deploy và kiểm tra endpoint đích |
 
-Trial dùng dữ liệu giả lập. Việc tra cứu sản phẩm thật thuộc luồng OFF local được bật có chủ ý hoặc môi trường production đã cấu hình.
+Trial chỉ truy xuất dữ liệu giả. Muốn tìm sản phẩm thật, cần chủ động bật OFF ở local hoặc dùng production đã cấu hình nguồn này.
 
 ## Checkpoint
 
-Giải thích được ảnh xử lý ở đâu, khi nào văn bản đi đến nhà cung cấp giọng đọc, và khi nào một kết quả được hiển thị là thiếu hoặc chưa xác minh. Xác định được môi trường đang chạy từ `GET /v1/health`.
+Trình bày ảnh được xử lý ở đâu, trường hợp nào văn bản được gửi tới dịch vụ speech và cách nhận biết dữ liệu thiếu/chưa xác minh. Dùng `GET /v1/health` để xem mode đang chạy.
 
 [Đọc README và sơ đồ trong repo](https://github.com/nhanhqq/LabelVoice/tree/ac13457658214a346d6437fe648685a0287fbfbb)

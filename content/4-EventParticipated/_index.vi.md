@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Trong quá trình thực tập, em đã tham gia 3 events. Mỗi event là một trải nghiệm tuyệt vời với vô vàn kiến thức mới, hay và bổ ích. Bên cạnh đó, tụi em còn nhận được những món quà mang về và có cho mình những khoảnh khắc đẹp.
+Trong thời gian thực tập, em có dịp tham dự ba sự kiện. Mỗi lần tham gia đều đem lại kiến thức mới và những kỷ niệm đáng nhớ; mọi người cũng nhận được một số món quà lưu niệm.
 
 ### [Event 1](4.2-event2/)
 &emsp;**Tên sự kiện:** Buildrathon Kickoff: Code the Future with CMC Global

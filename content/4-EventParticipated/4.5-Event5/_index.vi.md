@@ -12,30 +12,30 @@ pre: " <b> 4.5. </b> "
 
 ## **Mục tiêu sự kiện**
 
-Workshop này mang đến cái nhìn **chuyên sâu và toàn diện về trụ cột Security trong AWS Well-Architected Framework**, tập trung vào cách thiết kế, triển khai và vận hành hệ thống an toàn trên AWS.  
-Nội dung bao phủ **đầy đủ 5 miền bảo mật**, từ quản lý danh tính đến ứng phó sự cố, với trọng tâm là **các best practices có thể áp dụng ngay trong thực tế**.
+Workshop phân tích **trụ cột Security của AWS Well-Architected Framework** và cách thiết kế, triển khai, vận hành workload AWS an toàn.  
+Chương trình đi qua **cả 5 miền bảo mật**, từ danh tính đến xử lý sự cố, đồng thời giới thiệu **best practices thực tiễn** có thể áp dụng vào công việc hằng ngày.
 
 
 ## **Cấu trúc chương trình & Nội dung chính**
 
 ### **Khai mạc & Nền tảng bảo mật**
 
-* Tổng quan về **Security Pillar** trong AWS Well-Architected Framework  
-* Các nguyên tắc cốt lõi:
+* Giới thiệu **Security Pillar** thuộc AWS Well-Architected Framework  
+* Những nguyên tắc bảo mật nền tảng:
   * **Least Privilege**  
   * **Zero Trust**  
   * **Defense in Depth**  
-* Hiểu rõ **AWS Shared Responsibility Model**
+* Ôn lại **AWS Shared Responsibility Model**
 
 
 ### **Pillar 1 — Identity & Access Management (IAM)**
 
-* Thiết kế IAM hiện đại:
+* Các cách thiết kế IAM hiện nay:
   * Users – Roles – Policies  
 * **IAM Identity Center**:
   * Single Sign-On (SSO)  
   * Permission sets  
-* Best practices:
+* Thực hành bảo mật nên áp dụng:
   * Multi-Factor Authentication (MFA)  
   * Credential rotation  
   * IAM Access Analyzer  
@@ -43,23 +43,23 @@ Nội dung bao phủ **đầy đủ 5 miền bảo mật**, từ quản lý danh
 
 ### **Pillar 2 — Detection & Monitoring**
 
-* Phát hiện và giám sát liên tục với:
+* Theo dõi, phát hiện liên tục thông qua:
   * AWS CloudTrail  
   * Amazon GuardDuty  
   * AWS Security Hub  
-* Logging ở mọi lớp:
+* Thu thập log trên các lớp:
   * VPC Flow Logs  
   * Application Load Balancer logs  
   * Amazon S3 access logs  
-* Giới thiệu khái niệm **Detection-as-Code**
+* Làm quen với khái niệm **Detection-as-Code**
 
 
 ### **Pillar 3 — Infrastructure Protection**
 
-* Bảo mật mạng và workload:
+* Bảo vệ mạng và workload bằng:
   * Chiến lược phân tách VPC  
   * So sánh Security Groups và Network ACLs  
-* Phòng thủ nhiều lớp:
+* Kết hợp nhiều lớp bảo vệ:
   * AWS WAF  
   * AWS Shield  
   * AWS Network Firewall  
@@ -67,10 +67,10 @@ Nội dung bao phủ **đầy đủ 5 miền bảo mật**, từ quản lý danh
 
 ### **Pillar 4 — Data Protection**
 
-* Chiến lược mã hóa dữ liệu:
+* Các phương thức mã hóa dữ liệu:
   * Mã hóa at-rest  
   * Mã hóa in-transit  
-* Quản lý khóa và secrets:
+* Quản trị khóa và secrets thông qua:
   * AWS KMS  
   * AWS Secrets Manager  
   * AWS Systems Manager Parameter Store  
@@ -78,46 +78,46 @@ Nội dung bao phủ **đầy đủ 5 miền bảo mật**, từ quản lý danh
 
 ### **Pillar 5 — Incident Response**
 
-* Vòng đời xử lý sự cố (Incident Response lifecycle)  
-* Playbook ứng phó sự cố:
+* Chuẩn bị cho vòng đời xử lý sự cố (Incident Response lifecycle)  
+* Playbook dùng trong các tình huống:
   * IAM key bị lộ  
   * S3 bucket public ngoài ý muốn  
-* Tự động phản ứng sự cố bằng:
+* Tự động hóa phản ứng bằng:
   * AWS Lambda  
   * AWS Step Functions  
 
 
 ### **Tổng kết & Hỏi đáp**
 
-* Tóm tắt các ý chính  
-* Thảo luận các tình huống thực tế
+* Nhắc lại các chủ điểm bảo mật  
+* Trao đổi câu hỏi và kịch bản thực tiễn
 
 
 ## **Những điều học được**
 
 * **Least Privilege là nền tảng**  
-  * Luôn bắt đầu với quyền tối thiểu, chỉ mở rộng khi thực sự cần.
+  * Khởi đầu với phạm vi quyền nhỏ nhất rồi chỉ bổ sung khi có lý do cần thiết.
 
 * **Zero Trust Architecture**  
-  * Không mặc định tin tưởng bất kỳ thành phần nào, kể cả trong mạng nội bộ.
+  * Mọi thành phần, kể cả nội bộ, đều cần được xác thực thay vì mặc định tin cậy.
 
 * **Defense in Depth**  
-  * Bảo mật hiệu quả phải được triển khai đồng thời ở nhiều lớp.
+  * Cần phối hợp nhiều lớp kiểm soát để tạo hệ thống bảo vệ hiệu quả.
 
 * **Tự động hóa phát hiện sự cố**  
-  * Hệ thống phát hiện cần hoạt động liên tục và tự động.
+  * Giám sát an ninh nên diễn ra liên tục và có tự động hóa hỗ trợ.
 
 * **Chuẩn bị Incident Response**  
-  * Playbook cần được tài liệu hóa, kiểm thử và cập nhật thường xuyên.
+  * Cần ghi lại, thử nghiệm và rà soát playbook định kỳ.
 
 
 ## **Ứng dụng vào công việc**
 
-* Triển khai **IAM Access Analyzer** cho các AWS account hiện tại.  
-* Thiết lập **GuardDuty** và **Security Hub** để giám sát tập trung.  
-* Xây dựng **playbook ứng phó sự cố** cho các kịch bản phổ biến.  
-* Rà soát và siết chặt **Security Group rules** theo nguyên tắc least privilege.  
-* Bật mã hóa cho toàn bộ data store:
+* Bật **IAM Access Analyzer** trên các AWS account đang sử dụng.  
+* Dùng **GuardDuty** và **Security Hub** để tập trung quan sát bảo mật.  
+* Soạn và lưu **playbook ứng phó sự cố** cho tình huống thường gặp.  
+* Kiểm tra, thu hẹp **Security Group rules** theo least privilege.  
+* Mã hóa tất cả data store:
   * Amazon S3  
   * Amazon RDS  
   * Amazon DynamoDB  
@@ -125,24 +125,24 @@ Nội dung bao phủ **đầy đủ 5 miền bảo mật**, từ quản lý danh
 
 ## **Trải nghiệm sự kiện**
 
-Trước đây, bảo mật luôn là chủ đề khô khan và khó tiếp cận, nhưng workshop này đã biến nó thành **những tình huống “chiến đấu” rất thực tế**.
+Trước kia, tôi thường thấy bảo mật khá trừu tượng và khó nắm bắt; workshop đã chuyển chủ đề này thành **các bài toán tình huống cụ thể**.
 
-* Việc mô tả các kịch bản như **lộ access key** hay **S3 bucket bị public** chỉ ra mức độ nguy hiểm của những lỗi tưởng chừng rất cơ bản.  
-* Tư duy **Zero Trust** làm thay đổi hoàn toàn cách thiết kế kiến trúc hệ thống – không còn tin tưởng bất kỳ thành phần nào.  
-* Các dịch vụ như **GuardDuty** hay **Security Hub** mang lại sự yên tâm khi vận hành hệ thống trên Cloud.
+* Các ví dụ **access key bị lộ** và **S3 bucket public** cho thấy lỗi cấu hình nhỏ cũng có thể dẫn đến rủi ro lớn.  
+* **Zero Trust** khiến tôi nhìn lại cách thiết kế hệ thống: không thành phần nào được mặc nhiên tin cậy.  
+* Công cụ như **GuardDuty** và **Security Hub** giúp theo dõi môi trường liên tục, từ đó giảm bớt áp lực vận hành.
 
 
 ## **Kết luận chính**
 
 * **Security by Design**  
-  * Bảo mật phải được tính toán ngay từ đầu, không phải là phần bổ sung sau khi sản phẩm hoàn thành.
+* Đưa yêu cầu bảo mật vào quyết định kiến trúc đầu tiên thay vì bổ sung khi sản phẩm đã xong.
 
 * **Nguyên tắc Least Privilege**  
-  * Dù việc cấu hình IAM chi tiết tốn nhiều công sức, đây vẫn là “điểm chặn” quan trọng nhất để giảm thiểu thiệt hại khi sự cố xảy ra.
+* Cấu hình IAM kỹ lưỡng cần thời gian nhưng giúp thu hẹp phạm vi ảnh hưởng khi gặp sự cố.
 
 * **Luôn sẵn sàng ứng phó**  
-  * Sự cố có thể xảy ra bất cứ lúc nào.  
-  * Việc chuẩn bị playbook giúp đội ngũ xử lý vấn đề một cách bình tĩnh, có hệ thống và nhanh chóng hơn.
+* Sự cố vẫn có thể phát sinh dù đã có biện pháp phòng ngừa.  
+* Playbook được chuẩn bị tốt giúp nhóm phản ứng nhanh, bình tĩnh và theo trình tự.
 
 ### Hình ảnh sự kiện
 

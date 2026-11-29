@@ -16,11 +16,11 @@ pre: " <b> 5.2 </b> "
 | jq và curl trong Git Bash | Script trial đọc JSON và gọi HTTPS | `jq --version`, `curl --version` |
 | Chromium, Chrome hoặc Edge | Thử giao diện và headless smoke | Ghi lại phiên bản trình duyệt |
 
-Cài các công cụ từ nguồn chính thức. Trong repo, `infra/cdk/package-lock.json` ghim các gói CDK. Python Lambda hiện dùng runtime 3.14, ARM64. Ghi lại phiên bản Python local khi nộp kết quả.
+Tải các công cụ từ website chính thức. Repo khóa phiên bản CDK tại `infra/cdk/package-lock.json`; Lambda được cấu hình Python 3.14 trên ARM64. Khi ghi kết quả, nêu phiên bản Python đã dùng ở máy local.
 
 ## 2. Clone và kiểm tra cấu trúc
 
-Chạy trong PowerShell tại thư mục bạn muốn chứa mã nguồn.
+Mở PowerShell tại vị trí dự kiến lưu thư mục mã nguồn.
 
 ```powershell
 git clone https://github.com/nhanhqq/LabelVoice.git
@@ -43,7 +43,7 @@ Get-ChildItem
 
 ## 3. Chạy website local
 
-Từ thư mục gốc LabelVoice, dùng một trong hai terminal sau. Các provider được tắt rõ ràng cho lượt chạy đầu.
+Ở thư mục gốc LabelVoice, chọn PowerShell hoặc Git Bash bên dưới. Lượt khởi chạy ban đầu tắt rõ các provider.
 
 ```powershell
 $env:PYTHONPATH = "$PWD/backend/src"
@@ -59,11 +59,11 @@ LABELVOICE_OFF_ENABLED=false LABELVOICE_GOOGLE_TTS_ENABLED=false \
 PYTHONPATH=backend/src python3 -m labelvoice.server
 ```
 
-Mở `http://127.0.0.1:8080/`. Terminal phải báo server đang lắng nghe. Giữ terminal này mở và dùng terminal thứ hai để chạy các bước tiếp theo. Nếu cổng 8080 bận, đặt `LABELVOICE_PORT=8081` trong môi trường rồi khởi động lại, đồng thời đổi URL kiểm tra.
+Truy cập `http://127.0.0.1:8080/` và xác nhận terminal báo server đang chạy. Để cửa sổ này mở, dùng terminal khác cho phần kiểm tra. Nếu 8080 đã được dùng, đặt `LABELVOICE_PORT=8081`, khởi động lại và cập nhật các URL tương ứng.
 
 ## 4. Kiểm tra health và fixture
 
-Trong terminal PowerShell thứ hai, từ thư mục gốc repo.
+Trong cửa sổ PowerShell thứ hai tại gốc repo, gọi health endpoint và fixture bằng các lệnh sau.
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8080/v1/health
@@ -73,9 +73,9 @@ curl.exe -i http://127.0.0.1:8080/v1/products/123
 curl.exe -i http://127.0.0.1:8080/v1/products/4006381333931
 ```
 
-Kết quả cần đối chiếu lần lượt là health có `mode=local-fixtures`, fixture có `data_mode=synthetic_fixture`, mã `123` trả 400 và mã hợp lệ chưa có trong catalogue trả 404. Với OFF tắt, phản hồi 404 dùng `LOCAL_DEMO_NOT_FOUND`.
+Kiểm tra health trả `mode=local-fixtures`, fixture có `data_mode=synthetic_fixture`, mã `123` cho HTTP 400 và một mã hợp lệ không có trong catalogue cho HTTP 404. Khi OFF đang tắt, mã lỗi dự kiến là `LOCAL_DEMO_NOT_FOUND`.
 
-Nhập `000000000000` trên giao diện. Tên sản phẩm phải thể hiện đây là bản minh họa. Các mục thành phần, dị ứng và dinh dưỡng thiếu dữ liệu vẫn giữ trạng thái tương ứng trong API.
+Thử mã `000000000000` trên giao diện; tên bản ghi sẽ cho biết đây là fixture. Trong API, các trường thành phần, dị ứng và dinh dưỡng không có thông tin vẫn phải giữ nguyên trạng thái bằng chứng.
 
 > **Ảnh cần bổ sung LV-03**  
 > Chụp giao diện fixture kèm nhãn TEST ONLY và terminal health. Gợi ý tệp `5-2-local-home.png`.
@@ -89,11 +89,11 @@ py -3 -m unittest discover -s scripts/finops -p "test_*.py" -v
 py -3 scripts/smoke_local.py
 ```
 
-Lưu số lượng ca đạt và lỗi thực tế. Bộ browser review đầy đủ có thêm yêu cầu OFF local và trình duyệt, được mô tả ở phần 5.5.
+Ghi lại số ca thành công cùng mọi lỗi phát sinh. Hướng dẫn ở phần 5.5 nêu các điều kiện bổ sung về OFF local và browser cho lượt browser review đầy đủ.
 
 ## 6. Chuẩn bị AWS cho những bài triển khai
 
-Trong Git Bash, chọn profile đã được cấp quyền cho dự án, xác thực theo phương thức của tài khoản và kiểm tra danh tính.
+Trong Git Bash, chọn profile dự án đã được cấp quyền, hoàn tất đăng nhập theo quy trình của account rồi xác minh danh tính.
 
 ```bash
 export AWS_PROFILE=labelvoice-pilot
@@ -102,8 +102,8 @@ aws sts get-caller-identity --profile "$AWS_PROFILE"
 (cd infra/cdk && npm ci && npm test)
 ```
 
-Nếu profile dùng IAM Identity Center, hoàn tất phiên đăng nhập SSO trước khi gọi STS. Điền tên profile thực tế của bạn thay cho tên ví dụ. Các bước AWS sau tạo tài nguyên có tính phí.
+Nếu profile dựa trên IAM Identity Center, đăng nhập SSO xong rồi mới chạy STS. Thay profile mẫu bằng tên thực tế được cấp. Những bước triển khai AWS tiếp theo sẽ tạo tài nguyên có thể bị tính phí.
 
-**Checkpoint** là website local, ba ca API và các lệnh kiểm tra chạy thành công, cùng profile/region đã xác định cho trial.
+**Checkpoint** gồm website local đang chạy, ba tình huống API và các kiểm tra local đã hoàn thành, cùng profile/region xác định cho trial.
 
 [Hướng dẫn chính thức của repo](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/README.md)

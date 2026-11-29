@@ -9,9 +9,9 @@ pre: " <b> 4.1. </b> "
 
 ## **Mục Đích Của Sự Kiện**
 
-- **Khám phá AI tạo sinh và tác nhân AI:** Mở rộng hiểu biết về AWS Cloud, các xu hướng Agentic AI mới nổi và cách các doanh nghiệp hàng đầu ứng dụng AI để giải quyết những thách thức thực tế trong kinh doanh.
-- **Thực hành:** Nâng cao kỹ năng kỹ thuật thông qua việc thiết kế và phát triển các giải pháp tác nhân AI dưới sự hướng dẫn của các chuyên gia trong ngành.
-- **Kết nối chuyên môn:** Mở rộng mạng lưới quan hệ, trao đổi góc nhìn và tìm kiếm cơ hội hợp tác với những người cùng đam mê công nghệ Cloud và AI.
+- **Khám phá AI tạo sinh và tác nhân AI:** Tìm hiểu sâu hơn về AWS Cloud, xu hướng Agentic AI và cách doanh nghiệp ứng dụng AI vào bài toán kinh doanh thực tiễn.
+- **Thực hành:** Rèn luyện chuyên môn qua việc thiết kế, phát triển giải pháp AI Agent cùng sự hướng dẫn của chuyên gia.
+- **Kết nối chuyên môn:** Gặp gỡ người trong ngành, chia sẻ kinh nghiệm và kết nối với cộng đồng quan tâm đến Cloud và AI.
 
 ## **Danh Sách Diễn Giả**
 
@@ -23,86 +23,84 @@ pre: " <b> 4.1. </b> "
 
 ### **Tư duy thiết kế trong talkshow The Thinking Behind Building The Bot**
 
-* Phần trao đổi cùng CMC Global gắn kiến trúc AI Agent với cách doanh nghiệp giao việc cho hệ thống.
-* Chẳng hạn, khi thiết kế trợ lý hỗ trợ nội bộ, nhóm phải xác định trợ lý được đọc tài liệu nào và được phép thay người dùng thực hiện thao tác gì.
-* Để tra cứu một chính sách, trợ lý cần tìm đúng đoạn văn bản.
-* Để gửi một yêu cầu, trợ lý còn cần có đủ thông tin, có quyền thực hiện và cho người dùng kiểm tra nội dung trước khi gửi.
-* Hai yêu cầu trông gần giống nhau trên giao diện chat nhưng dẫn đến hai cách thiết kế khác nhau.
+* Buổi trao đổi với CMC Global cho thấy kiến trúc agent liên quan trực tiếp đến các lựa chọn nghiệp vụ thường ngày.
+* Chẳng hạn, nhóm phát triển trợ lý hỗ trợ cần quy định tài liệu nào được phép đọc và agent có thể làm gì thay mặt người dùng.
+* Khi cần tra cứu chính sách, trợ lý phải tìm đúng phần nội dung.
+* Để gửi yêu cầu, ngoài thông tin đầy đủ và quyền thao tác, người dùng còn cần được xem lại nội dung trước khi gửi.
+* Do đó, hai yêu cầu trông tương tự trên giao diện chat đôi khi cần cách triển khai khác nhau.
 
 ### **Thực hành với thử thách AI Agent**
 
-* Bài tập có mentor hướng dẫn kết hợp việc viết prompt, sử dụng kho tri thức và kỹ thuật tạo sinh có hỗ trợ truy xuất (RAG) trên AWS.
-* Kho tri thức chứa tài liệu tham khảo.
-* Bước truy xuất chọn đoạn có liên quan đến câu hỏi.
-* Prompt hướng dẫn mô hình sử dụng đoạn đó để trả lời.
-* Khi cùng phân tích các bài thử thách, em thấy việc tách ba khâu này có ý nghĩa thực tế: nếu câu trả lời sai, nhóm đã có từng điểm cụ thể để kiểm tra trước khi sửa nguyên mẫu.
+* Thử thách nhỏ do mentor hướng dẫn kết hợp prompt engineering, kho tri thức và retrieval-augmented generation (RAG) trên AWS.
+* Kho tri thức lưu tài liệu nguồn, retrieval chọn đoạn phù hợp với câu hỏi, còn prompt chỉ dẫn mô hình sử dụng các đoạn đó.
+* Khi phân tích ví dụ, em thấy việc tách các phần này hữu ích trong thực tế: nếu câu trả lời sai, nhóm có thể kiểm tra từng điểm trước khi điều chỉnh prototype.
 
 #### **Phân biệt lỗi truy xuất tài liệu với lỗi trong prompt**
 
-* Nếu trợ lý trả lời sai về thời lượng mùa thi, bước đầu tiên của em là xem nó đã nhận được đoạn tài liệu nào.
-* Thông báo về buổi khai mạc chỉ mô tả một sự kiện, còn thông báo về mùa thi mô tả cả chương trình.
-* Nếu hệ thống lấy nhầm tài liệu, em sẽ kiểm tra cách đặt nhãn và cách chọn đoạn văn.
-* Nếu mô hình đã nhận đúng đoạn mà vẫn nhầm hai khái niệm, em sẽ sửa hướng dẫn trong prompt để làm rõ phạm vi câu hỏi.
-* Cách kiểm tra này giúp em biết thay đổi nào thực sự cải thiện kết quả.
+* Nếu trợ lý đưa sai thời lượng mùa thi, trước tiên em sẽ kiểm tra đoạn nguồn đã được chuyển đến mô hình.
+* Nội dung buổi khai mạc nói về một sự kiện riêng, còn thông báo mùa thi bao gồm toàn bộ chương trình.
+* Nếu retrieval chọn sai nguồn, em sẽ rà soát nhãn và quy tắc chọn tài liệu.
+* Nếu mô hình nhận đúng thông báo nhưng vẫn nhầm hai ý, em sẽ chỉnh prompt để phân biệt kickoff với cả mùa thi.
+* Thứ tự kiểm tra này giúp em đánh giá được tác động của từng thay đổi.
 
 #### **Kiểm thử cả những câu hỏi khó trả lời**
 
-* Em sẽ giữ lại ba tình huống để nhóm có thể chạy lại sau mỗi lần chỉnh sửa:
-  * **Câu hỏi có đáp án trong tài liệu.** Hỏi mùa thi kéo dài bao lâu, sau đó đối chiếu cả câu trả lời lẫn đoạn tài liệu được dẫn.
-  * **Câu hỏi mơ hồ.** Hỏi “Sự kiện kéo dài bao lâu?” và xem trợ lý có hỏi lại người dùng đang nói đến buổi khai mạc hay toàn bộ mùa thi hay không.
-  * **Câu hỏi thiếu dữ liệu.** Hỏi số thành viên tối đa của một đội trong khi thông báo đang dùng không nêu giới hạn. Trợ lý cần chỉ rõ thông tin còn thiếu và hướng người tham gia đến ban tổ chức.
-* Ba trường hợp này kiểm tra ba khả năng khác nhau: trả lời đúng, làm rõ ý định và nhận biết giới hạn của tài liệu.
-* Dùng lại cùng bộ câu hỏi giúp nhóm so sánh kết quả trước và sau khi áp dụng góp ý của mentor.
+* Em sẽ lưu ba ví dụ để nhóm chạy lại sau từng lần cập nhật:
+  * **Câu hỏi có đáp án trong tài liệu.** Hỏi mùa thi kéo dài bao lâu và kiểm tra cả nội dung trả lời lẫn đoạn nguồn được viện dẫn.
+  * **Câu hỏi mơ hồ.** Hỏi “Sự kiện kéo dài bao lâu?” để xem trợ lý có xác nhận người dùng muốn nói đến sự kiện nào không.
+  * **Câu hỏi thiếu dữ liệu.** Hỏi giới hạn thành viên tối đa dù thông báo không nêu số lượng. Trợ lý nên nêu thiếu sót đó và hướng người tham gia liên hệ ban tổ chức.
+* Các ví dụ lần lượt kiểm tra khả năng trả lời, làm rõ câu hỏi và nhận biết dữ liệu chưa đủ.
+* Giữ một bộ câu hỏi cố định giúp nhóm dễ so sánh và áp dụng nhận xét từ mentor.
 
 ### **Cách xây dựng một AI Agent**
 
 #### **Xác định nhiệm vụ và phạm vi hoạt động**
 
-* **Bắt đầu từ kết quả cụ thể.** Một AI Agent hỗ trợ CNTT nội bộ có thể trả lời câu hỏi về chính sách và giúp nhân viên tạo phiếu hỗ trợ. Với câu hỏi chính sách, kết quả cần có câu trả lời kèm nguồn. Với yêu cầu tạo phiếu, agent cần hiển thị nội dung để nhân viên xác nhận, rồi trả về mã phiếu sau khi gửi.
-* **Quy định agent được đọc và thao tác những gì.** Cho agent truy cập tài liệu hỗ trợ đã được phê duyệt và cấp các công cụ cần cho nhiệm vụ. Ứng dụng kiểm tra quyền của nhân viên và các trường bắt buộc trước khi gửi phiếu. Nếu còn thiếu thông tin, agent hỏi lại. Các yêu cầu cần quyền quản trị được chuyển cho đội CNTT.
-* **Đặt điều kiện dừng và chuyển tiếp.** Khi tài liệu không đủ để trả lời hoặc hệ thống tạo phiếu báo lỗi nhiều lần, agent dừng và thông báo những gì đã xác minh hoặc đã thực hiện. Nhân viên có thể tiếp tục xử lý từ đó.
+* **Bắt đầu từ kết quả cụ thể.** AI Agent cho IT nội bộ có thể giải đáp chính sách và hỗ trợ nhân viên gửi phiếu. Câu trả lời chính sách cần dẫn nguồn. Với phiếu, agent nên trình bày bản nháp để nhân viên duyệt trước, rồi cung cấp mã phiếu sau khi gửi thành công.
+* **Quy định agent được đọc và thao tác những gì.** Cho phép agent đọc tài liệu hỗ trợ được duyệt và dùng những công cụ cần thiết cho nhiệm vụ. Trước khi gửi phiếu, ứng dụng kiểm tra quyền nhân viên và các trường bắt buộc. Agent hỏi bổ sung khi thiếu dữ liệu; yêu cầu cần quyền admin chuyển đến đội IT.
+* **Đặt điều kiện dừng và chuyển tiếp.** Nếu tài liệu không đủ trả lời hoặc hệ thống phiếu liên tục lỗi, agent dừng và cho biết điều gì đã được xác minh hay hoàn tất. Nhân viên có thể chọn cách tiếp tục.
 
 #### **Kết hợp các thành phần chính**
 
-* **Mô hình và hướng dẫn.** Mô hình đọc yêu cầu và chọn bước tiếp theo. Phần hướng dẫn quy định khi nào cần tra cứu, hỏi thêm, đề xuất tạo phiếu hoặc trả lời trực tiếp.
-* **Kho tri thức và công cụ.** Kho tri thức cung cấp các đoạn chính sách liên quan. Mỗi công cụ có nhiệm vụ và đầu vào rõ ràng. Chẳng hạn, công cụ tạo phiếu cần danh mục, tiêu đề và mô tả, sau đó trả về mã phiếu hoặc thông tin lỗi.
-* **Luồng thực thi và trạng thái tác vụ.** Ứng dụng kiểm tra từng đề xuất gọi công cụ, thực hiện khi đủ điều kiện rồi chuyển kết quả về cho mô hình. Ứng dụng ghi nhận phiếu đã được xác nhận hay đã gửi để tránh tạo trùng khi người dùng hỏi tiếp hoặc hệ thống thử lại.
+* **Mô hình và hướng dẫn.** Mô hình diễn giải yêu cầu rồi quyết định bước kế tiếp. Hướng dẫn nêu lúc nào cần tìm tài liệu, hỏi làm rõ, chuẩn bị phiếu hay phản hồi trực tiếp.
+* **Kho tri thức và công cụ.** Kho tri thức chứa đoạn chính sách liên quan; mỗi công cụ có mục đích và định dạng đầu vào cụ thể. Ví dụ, công cụ tạo phiếu cần danh mục, tiêu đề và mô tả, rồi trả mã phiếu hoặc lỗi.
+* **Luồng thực thi và trạng thái tác vụ.** Ứng dụng kiểm duyệt từng đề xuất gọi tool, thực thi khi đáp ứng điều kiện và gửi kết quả về mô hình. Trạng thái xác nhận, gửi phiếu được lưu để tránh tạo trùng khi có câu hỏi tiếp theo hoặc retry.
 
 #### **Kiểm soát và đo chi phí**
 
-* **Phân luồng theo độ phức tạp.** Với câu hỏi chính sách đơn giản, có thể tra cứu tài liệu rồi gọi mô hình một lần. Dùng mô hình chi phí thấp hơn cho các yêu cầu mà nó xử lý ổn định qua kiểm thử. Dành mô hình có khả năng cao hơn cho yêu cầu cần đối chiếu nhiều chính sách hoặc làm rõ nội dung mơ hồ.
-* **Giảm xử lý lặp lại.** Chỉ gửi các đoạn tài liệu liên quan và phần hội thoại cần thiết vào mô hình. Tái sử dụng kết quả tra cứu ít thay đổi giữa những người dùng có cùng quyền truy cập và làm mới kết quả khi nguồn thay đổi. Đặt giới hạn token, số lần gọi công cụ, số lần thử lại và thời gian xử lý cho mỗi yêu cầu.
-* **Đo chi phí trên mỗi yêu cầu xử lý đúng.** Lấy tổng chi phí gọi mô hình, truy xuất tài liệu và chạy công cụ chia cho số yêu cầu hoàn thành đúng. Đối chiếu chỉ số này với tỷ lệ hoàn thành và thời gian phản hồi trên cùng một bộ yêu cầu trước khi chọn cấu hình rẻ hơn.
+* **Phân luồng theo độ phức tạp.** Câu hỏi chính sách cơ bản có thể xử lý qua một lần tra cứu và một lần gọi model. Dùng model có chi phí thấp cho yêu cầu đã chạy ổn định trong kiểm thử; dành model mạnh hơn cho việc so sánh nhiều chính sách hay giải quyết câu hỏi chưa rõ.
+* **Giảm xử lý lặp lại.** Chỉ gửi đoạn nội dung và lịch sử hội thoại cần thiết. Có thể dùng lại kết quả tra cứu ổn định cho user cùng quyền, và cập nhật lại khi tài liệu nguồn đổi. Giới hạn token, lượt gọi tool, lần retry và tổng thời gian cho mỗi request.
+* **Đo chi phí trên mỗi yêu cầu xử lý đúng.** Cộng phí gọi model, truy xuất và thực thi công cụ rồi chia cho số yêu cầu hoàn thành chính xác. So sánh với tỷ lệ thành công và thời gian đáp ứng trên cùng bộ câu hỏi trước khi chuyển sang cấu hình rẻ hơn.
 
 ### **Liên hệ bài thực hành với định hướng nghề nghiệp**
 
-* Phần hỏi đáp đề cập đến nghề nghiệp trong lĩnh vực Cloud, chứng chỉ và thử thách Buildrathon.
-* Người tham dự cũng có cơ hội trao đổi trực tiếp với đội ngũ tuyển dụng của CMC Global và tìm đồng đội.
-* Với em, một nguyên mẫu nhỏ còn là chất liệu cho cuộc trao đổi chuyên môn: em có thể chỉ ra phần việc mình đảm nhận, giải thích một quyết định kỹ thuật và đưa ra căn cứ khiến mình điều chỉnh quyết định đó.
+* Phần hỏi đáp xoay quanh nghề nghiệp Cloud, chứng chỉ và cuộc thi Buildrathon.
+* Người tham dự có thể nói chuyện trực tiếp với nhà tuyển dụng CMC Global và gặp gỡ các thành viên tiềm năng.
+* Với em, một prototype nhỏ còn giúp mở đầu trao đổi chuyên môn: em có thể trình bày đóng góp, quyết định kỹ thuật và lý do khiến mình thay đổi quyết định.
 
 ## **Những Gì Học Được**
 
-* Xác định AI Agent được đọc tài liệu nào và thực hiện thao tác gì, cùng thông tin, quyền và bước kiểm tra cần thiết trước khi thao tác.
-* Kiểm tra riêng đoạn tài liệu được truy xuất và prompt khi tìm nguyên nhân khiến câu trả lời dựa trên kho tri thức bị sai.
-* Dùng lại các câu hỏi có đáp án, câu hỏi mơ hồ và câu hỏi thiếu dữ liệu để đánh giá tác động của mỗi lần chỉnh sửa.
-* Dùng câu hỏi ban đầu, đoạn truy xuất và câu trả lời để giải thích và kiểm chứng quyết định kỹ thuật khi trao đổi với mentor, đồng đội hoặc nhà tuyển dụng.
-* Xác định nhiệm vụ của AI Agent rồi chọn mô hình, kho tri thức và công cụ phù hợp. Đo chi phí trên mỗi yêu cầu xử lý đúng cùng với chất lượng và thời gian phản hồi.
+* Đặt giới hạn cho việc AI Agent được xem và làm, đồng thời xác định quyền, dữ liệu và bước xác nhận cần có trước khi hành động.
+* Khi phản hồi từ kho tri thức có lỗi, phân tích riêng đoạn retrieval và hướng dẫn trong prompt.
+* Giữ bộ câu hỏi có căn cứ, câu hỏi mơ hồ và câu hỏi thiếu dữ liệu để đo ảnh hưởng của mỗi lần thay đổi.
+* Dùng câu hỏi, đoạn được truy xuất và câu trả lời để giải thích hoặc xác nhận quyết định kỹ thuật khi trao đổi với mentor, thành viên nhóm hay nhà tuyển dụng.
+* Xác định rõ nhiệm vụ AI Agent và chọn model, knowledge base, tool phù hợp. Theo dõi chi phí cho từng lần xử lý đúng cùng chất lượng và thời gian phản hồi.
 
 ## **Ứng Dụng Vào Công Việc**
 
-* Áp dụng AI-DLC vào quy trình hiện tại để giảm thời gian lập kế hoạch, thiết kế và review.  
-* Sử dụng Amazon Q Developer để tăng tốc coding, kiến trúc và test.  
-* Dùng KIRO cho các dự án yêu cầu xây nhanh prototype hoặc tính trực quan cao.  
-* Thiết lập workflow rõ ràng \+ ghi lại reasoning để đảm bảo kiểm soát chất lượng khi AI tham gia sâu vào SDLC.
-* Thử xây dựng AI Agent hỗ trợ CNTT nội bộ có thể trả lời từ tài liệu đã phê duyệt và hỏi xác nhận trước khi gửi phiếu. So sánh các cấu hình mô hình trên cùng bộ ca kiểm thử trước khi mở rộng nguyên mẫu.
+* Dùng AI-DLC trong quy trình hiện tại để rút ngắn các công đoạn lập kế hoạch, thiết kế và review.  
+* Khai thác Amazon Q Developer để hỗ trợ coding, thiết kế kiến trúc và kiểm thử.  
+* Cân nhắc KIRO cho dự án cần làm prototype nhanh hoặc đòi hỏi tính trực quan cao.  
+* Thiết kế workflow minh bạch và lưu lại reasoning để kiểm soát chất lượng khi AI tham gia sâu vào SDLC.
+* Tạo thử AI Agent hỗ trợ IT nội bộ, dùng tài liệu được duyệt để trả lời và xin xác nhận trước khi gửi phiếu. Dùng cùng bộ test để so sánh cấu hình model trước khi mở rộng.
 
 ## **Trải Nghiệm Trong Sự Kiện**
 
-Buổi học đem lại góc nhìn rõ ràng về cách GenAI đang thay đổi software engineering.  
-Các diễn giả cung cấp phương pháp thực tế, công cụ hiện đại, và hướng triển khai phù hợp cho mọi quy mô dự án.  
-Việc kết hợp Amazon Q Developer và KIRO tạo nên bức tranh trọn vẹn về AI-driven development – từ enterprise workflows đến prototype builds.
+Buổi chia sẻ giúp em hình dung rõ ảnh hưởng của GenAI đối với software engineering.  
+Diễn giả giới thiệu các phương pháp thực tế, công cụ mới và hướng áp dụng cho dự án ở nhiều quy mô.  
+Amazon Q Developer và KIRO minh họa AI-driven development ở cả enterprise workflows lẫn prototype builds.
 
-Bài thực hành tại Buildrathon giúp em thấy một mục tiêu cụ thể định hình toàn bộ AI Agent như thế nào. Với yêu cầu hỗ trợ CNTT, em có thể phác thảo luồng từ bước tìm đúng chính sách đến bước chuẩn bị phiếu để nhân viên kiểm tra. Qua ví dụ này, em biết cần cân nhắc agent cần thông tin gì, khi nào người phụ trách nên tiếp nhận và cách theo dõi chi phí để xử lý đúng một yêu cầu.
+Thử thách Buildrathon cho em thấy một mục tiêu rõ ràng có thể định hướng thiết kế AI Agent ra sao. Với yêu cầu hỗ trợ IT, em có thể phác thảo quy trình từ tìm chính sách phù hợp tới chuẩn bị phiếu cho nhân viên xem lại. Bài tập giúp em xác định dữ liệu agent cần, thời điểm con người cần tiếp nhận và cách đo chi phí của một kết quả chính xác.
 
 ### **Một số hình ảnh khi tham gia sự kiện**
 

@@ -11,11 +11,11 @@ pre: " <b> 2. </b> "
 
 ### 1. Executive Summary
 
-Small print on food packaging can make ingredient lists and nutrition information difficult to read, especially for older adults and others who struggle with fine print. LabelVoice is an installable, mobile-first progressive web app (PWA) that presents label information in large text and reads it aloud in Vietnamese.
+Small lettering on food packages can be hard to read, particularly for older adults and people who have difficulty with fine print. LabelVoice is an installable, mobile-first progressive web app (PWA) that enlarges label details and reads them aloud in Vietnamese.
 
-Users can scan or enter a barcode to look up a product in Open Food Facts, or photograph the label to recognize text directly on their device. When the lookup returns incomplete data or no match, users can still read the packaging itself and review or correct the recognized text. LabelVoice shows the source and evidence status of each field, including missing data, conflicting records, and unverified text recognized from a photo. Combining the two ways to read a label reduces dependence on the coverage of a single product database.
+Users can scan or type a barcode to search Open Food Facts, or take a label photo and recognize its text on the device. If the search has gaps or finds no product, users can rely on the package itself and review or edit the OCR result. LabelVoice identifies the source and evidence state for every field, including absent or conflicting information and photo text that has not been verified. Supporting both lookup and photo reading makes the app less dependent on one database's coverage.
 
-Amazon API Gateway and AWS Lambda serve the app, handle product lookups, and support optional cloud speech. Amazon DynamoDB caches results and tracks request quotas. AWS IAM scopes execution permissions, Amazon CloudWatch collects logs, and AWS CDK and CloudFormation define and deploy the infrastructure. The serverless design can scale with traffic, while caching reduces calls to external services.
+The app runs through Amazon API Gateway and AWS Lambda, which provide product lookup and optional cloud speech. Amazon DynamoDB stores cached results and quota counts. AWS IAM limits execution access, Amazon CloudWatch gathers logs, and AWS CDK with CloudFormation define and deploy the resources. The serverless setup can adjust to demand, and caching helps avoid repeated calls to outside services.
 
 ---
 
@@ -23,27 +23,27 @@ Amazon API Gateway and AWS Lambda serve the app, handle product lookups, and sup
 
 #### The Problem
 
-Ingredients, nutrition information, and warnings are often printed in small text or on curved, reflective packaging. A barcode lookup can make the information easier to find, but the online record may omit fields or differ from the package in front of the user. Users need to see where each piece of information came from and when to check the label again.
+Ingredient details, nutrition facts, and warnings often appear in small print or on curved, shiny packaging. Barcode search can help locate details, but an online record may leave fields blank or not match the product at hand. Users need to know the source of each detail and which information should be checked against the physical label.
 
 #### The Solution
 
-1. **Look up a barcode.** Users can scan with the camera or enter a code manually. When Open Food Facts is enabled, the app shows available fields such as ingredients, nutrition, and allergen information recorded on the label.
-2. **Read the package itself.** When a lookup is incomplete, users can capture or select a photo, crop to the relevant area, and review or correct the Vietnamese OCR output. The device processes the photo locally. The app marks the recognized text as unverified and keeps it separate from the source record.
-3. **Check the source and listen.** The reader defaults to large text and slow speech. It highlights missing or conflicting data, and users can listen to individual fields and adjust playback speed.
+1. **Look up a barcode.** A user may scan the code or type it in. If Open Food Facts is enabled, LabelVoice displays the available label fields, including ingredients, nutrition, and allergen details.
+2. **Read the package itself.** If the lookup does not provide enough information, users can take or choose a photo, crop it, and check or edit the Vietnamese OCR result. Processing stays on the device. The app labels the text as unverified and keeps it separate from the database record.
+3. **Check the source and listen.** The display starts with large text and slower speech. Missing or inconsistent fields are flagged, and users may listen to each field and change playback speed.
 
-The app supports side-by-side comparison with sources for each field, a local history of recent barcodes that the user can enable, and export of the displayed information as a text summary. Users can also search for personal watch phrases in available label text. A match is a text match. Users should check the physical label when a field is missing, uncertain or conflicting, especially for allergens and traces. The PWA is the current delivery scope. [PWA feature scope](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/WEB_SCOPE.md)
+Users can compare products side by side with a source shown for each field, optionally keep a local history of recent barcodes, and export the visible details as a text summary. They can also search label text for phrases they want to watch. This is a text match only. When details are missing, uncertain, or inconsistent, users should verify them on the actual package, particularly allergens and possible traces. The current deliverable is a PWA. [PWA feature scope](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/WEB_SCOPE.md)
 
 #### Benefits and Evaluation
 
-- **Accessibility.** Large text and Vietnamese speech help users find and read key label information independently. Evaluate task completion, time on task, and assistance needed in user sessions.
-- **Coverage when online records are incomplete.** Measure how often barcode lookup returns a matching product and how often users can recover the information they need from a label photo.
-- **Clarity of information.** Check whether users can identify the source of a field and recognize unverified or conflicting data. Measure lookup latency and OCR time separately on test devices.
+- **Accessibility.** Large lettering and spoken Vietnamese are intended to help people read important label information on their own. In user sessions, record completion, duration, and the support participants need.
+- **Coverage when online records are incomplete.** Track the share of barcode searches that find the right product and whether users can get needed details from label photos when lookup falls short.
+- **Clarity of information.** Assess whether users can tell where a field came from and spot unverified or inconsistent data. Record lookup delay and OCR processing time separately on test phones.
 
 ---
 
 ### 3. Solution Architecture
 
-LabelVoice splits processing between the browser and a serverless backend. The diagram shows the production design, isolated trial and local development setup. Spoonacular is used for recipes in local development.
+LabelVoice distributes work between the browser and a serverless backend. The diagram covers production, a separate trial environment, and local development, where Spoonacular provides recipe data.
 
 ![LabelVoice architecture](/images/2-Proposal/labelvoice-architecture.jpg)
 
@@ -60,15 +60,15 @@ LabelVoice splits processing between the browser and a serverless backend. The d
 | AWS CloudFormation | Deploys and manages the production and trial stacks generated by AWS CDK. |
 | AWS Secrets Manager (optional) | Provides the existing server-side Google Cloud Text-to-Speech API key to the Speech Lambda when a secret ARN is configured. |
 
-AWS CDK defines the infrastructure. The table reflects the services and optional integration in the repository's deployment definitions. [LabelVoice AWS service inventory](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
+AWS CDK describes the infrastructure. The listed services and optional integration match the repository's deployment definitions. [LabelVoice AWS service inventory](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
 
 #### Component Design
 
-- **Browser.** The PWA decodes barcodes using BarcodeDetector or ZXing and recognizes Vietnamese text with Tesseract.js. The service worker caches the app shell and previously loaded OCR assets for offline reuse. Product lookup needs a network connection. Camera frames and label photos stay in the browser. Optional barcode history stores only the code and timestamp in browser storage.
-- **API and data.** API Gateway HTTP API routes web assets and health checks to Site, GTIN lookups to Product and audio requests to Speech. The Product Lambda checks the DynamoDB cache before calling Open Food Facts. The same on-demand table stores positive and negative cache records, quota counters and short-lived locks. The code defaults to 100 product lookups per day and sets separate upstream quotas of 10 per minute and 25 per day. The API is public and requires no user account.
-- **Speech.** A Vietnamese device voice is used when cloud speech is disabled and for direct playback of the photo transcript. With cloud speech configured, the product-result reading flow can send text through `POST /v1/speech` to Google Cloud Text-to-Speech. The Speech Lambda checks quotas before reading the API key from Secrets Manager. Check the disclosure on each reading path, including when a photo leads to a product lookup.
-- **Access and monitoring.** IAM assigns a separate role to each Lambda function. CloudWatch collects API and Lambda logs with 14-day production retention. The health route reports the handler's mode, version and speech configuration. Check the external providers separately.
-- **Deployment.** AWS CDK defines separate CloudFormation stacks for production and the temporary trial. The trial serves synthetic data and stages its Lambda ZIP in a temporary S3 bucket. Production publishes its code assets via CDK bootstrap. The repository defines the stacks, and the production deployment status needs confirmation in the target AWS account. [Production stack](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/infra/cdk/lib/labelvoice-production-stack.js)
+- **Browser.** BarcodeDetector or ZXing handles barcode decoding in the PWA, and Tesseract.js reads Vietnamese text. The service worker saves the app shell and downloaded OCR assets for offline reuse. Product search remains online. Camera frames and label photos remain in the browser. If history is enabled, only the barcode and its timestamp are stored locally.
+- **API and data.** The API Gateway HTTP API directs web files and health checks to Site, GTIN requests to Product, and audio requests to Speech. Before reaching Open Food Facts, Product checks the DynamoDB cache. One on-demand table contains cache entries for both matches and misses, quota counters, and temporary locks. Defaults allow 100 product lookups per day, plus upstream limits of 10 per minute and 25 per day. The API is public and does not require accounts.
+- **Speech.** Device-based Vietnamese speech is used when cloud speech is off and to play back text recognized from photos. If cloud speech is configured, product-result playback can send text to Google Cloud Text-to-Speech through `POST /v1/speech`. The Speech Lambda enforces quotas before retrieving its key from Secrets Manager. Show the disclosure for every reading route, including a photo that triggers product lookup.
+- **Access and monitoring.** Each Lambda receives its own IAM role. CloudWatch stores API and Lambda logs for 14 days in production. The health route returns the handler mode, version, and speech settings. External providers require separate checks.
+- **Deployment.** AWS CDK generates distinct CloudFormation stacks for production and the temporary trial. The trial returns synthetic data and puts its Lambda ZIP in a temporary S3 bucket. Production publishes code assets through CDK bootstrap. Although the repository defines the stacks, deployment in the target AWS account still needs to be confirmed. [Production stack](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/infra/cdk/lib/labelvoice-production-stack.js)
 
 ---
 
@@ -76,20 +76,20 @@ AWS CDK defines the infrastructure. The table reflects the services and optional
 
 #### Implementation Workstreams
 
-- **On-device reading.** Build the PWA around barcode scanning and reading text from a photo. Keep manual barcode entry available when the user denies camera permission or scanning fails.
-- **Lookup and evidence display.** Validate GTINs, integrate Open Food Facts, cache results, and display source and evidence state per field. Show declared allergens and possible traces separately when the source supplies both.
-- **OCR and speech.** Let users select a text region, review recognition output, read individual fields aloud, and adjust playback speed. Verify fallback to the device voice when cloud speech is unavailable.
-- **Infrastructure and testing.** Check CDK configuration, API routing, IAM permissions, and quotas. Use synthetic data for trial checks, then validate the camera, OCR, Vietnamese voice, and PWA installation on physical phones.
+- **On-device reading.** Center the PWA on barcode scanning and photo-based text reading. Retain manual entry for cases when camera access is refused or scanning does not work.
+- **Lookup and evidence display.** Validate GTINs, connect Open Food Facts, cache responses, and show each field's source and evidence state. If both are available, distinguish declared allergens from possible traces.
+- **OCR and speech.** Support selecting text, reviewing OCR, listening to individual fields, and adjusting speed. Confirm that device speech is available as a fallback when cloud speech cannot be used.
+- **Infrastructure and testing.** Review CDK, API routing, IAM access, and quotas. First use synthetic data in trial, then test camera, OCR, Vietnamese speech, and PWA installation on real phones.
 
 #### Technical Requirements
 
-- Use HTTPS for phone trials. Verify camera permissions, PWA installation, and Vietnamese voice availability on the target browsers.
-- For production, verify the AWS account and region, the official Open Food Facts endpoint, a real contact address for the provider's User-Agent, required attribution and data-use terms. Record the provider review before deploying the production stack. [Open Food Facts API](https://openfoodfacts.github.io/openfoodfacts-server/api/)
-- Store the optional Google Cloud Text-to-Speech key in the existing Secrets Manager secret and grant access only to the Speech role. Confirm that the disclosure appears before each reading action that can send text and that the device fallback works when available.
+- Run phone trials over HTTPS. On target browsers, check camera permissions, PWA installation, and availability of Vietnamese speech.
+- Before production, validate the AWS account and region, official Open Food Facts endpoint, a real provider contact address in the User-Agent, attribution requirements, and data-use terms. Record the provider review before deploying the stack. [Open Food Facts API](https://openfoodfacts.github.io/openfoodfacts-server/api/)
+- Keep the optional Google Cloud Text-to-Speech key in the existing Secrets Manager secret and give access only to the Speech role. Make sure users see a disclosure before any reading action that sends text, and verify device speech fallback where supported.
 
 #### Evidence and pilot acceptance
 
-The repository records local backend, CDK and browser checks. The remaining acceptance work includes testing on physical phones, checking whether participants can read labels independently, validating provider behavior and collecting the billing inputs in Section 6. Use an HTTPS trial with synthetic data for initial device checks. [Local test audit](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/FEATURE_TEST_AUDIT.md) · [Phone and product validation plan](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/PHONE_AND_PRODUCT_VALIDATION_PLAN.md)
+The repository documents local backend, CDK, and browser checks. Acceptance still requires physical-phone trials, observing whether participants can read labels independently, checking provider behavior, and collecting the budget inputs in Section 6. Start device validation with an HTTPS trial using synthetic data. [Local test audit](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/FEATURE_TEST_AUDIT.md) · [Phone and product validation plan](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/PHONE_AND_PRODUCT_VALIDATION_PLAN.md)
 
 | Acceptance item | Evidence to record |
 | --- | --- |
@@ -101,7 +101,7 @@ The repository records local backend, CDK and browser checks. The remaining acce
 
 ### 5. Planned Timeline and Milestones
 
-The proposed **12-week** schedule has six phases. Close each phase after checking the corresponding implementation or validation evidence.
+The plan spans **12 weeks** across six phases. Each phase should be considered complete once its implementation or validation evidence is reviewed.
 
 | Period | Milestone |
 | --- | --- |
@@ -112,7 +112,7 @@ The proposed **12-week** schedule has six phases. Close each phase after checkin
 | Weeks 9–10 | Check the AWS trial stack with synthetic data, including routing, caching, quotas, and logging. |
 | Weeks 11–12 | Validate on physical phones and with target users, review production prerequisites, and hand over operating instructions. |
 
-The 90-day AWS spending window in Section 6 is a budget planning period. Record the actual trial dates and monitoring period at pilot kickoff.
+Section 6 uses a 90-day period to plan AWS spending. At the start of the pilot, record the trial dates and monitoring window that will actually be used.
 
 ---
 
@@ -120,7 +120,7 @@ The 90-day AWS spending window in Section 6 is a budget planning period. Record 
 
 #### Resource Investment Time Estimation
 
-The estimate assumes five contributors, each working 20 hours per week for two weeks per phase. It budgets six weeks of team effort within the 12-week delivery schedule in Section 5. The labor estimate assumes that all five contributors volunteer their time.
+This estimate is based on five contributors working 20 hours per week for two weeks in each phase. It accounts for six weeks of team work within the 12-week schedule in Section 5, and assumes each person volunteers their time.
 
 | Project phase | Total estimated hours |
 | :---: | :---: |
@@ -132,21 +132,21 @@ The estimate assumes five contributors, each working 20 hours per week for two w
 
 #### Cost Optimization Measures
 
-- **On-device OCR and speech.** Run Tesseract OCR in the browser and use the device's speech synthesis when available. Price the optional Google Cloud voice separately.
-- **Caching.** Cache product hits and misses in DynamoDB to reduce repeat provider calls. Cache the PWA shell and downloaded OCR assets with the service worker to reduce repeat transfers.
-- **Usage limits.** Use on-demand DynamoDB, ARM64 Lambda, API throttling, reserved concurrency and application quotas to manage demand during the pilot.
-- **Log retention and trial cleanup.** Retain production logs for 14 days. Confirm that the temporary trial stack and S3 artifacts are removed after phone testing.
+- **On-device OCR and speech.** Perform Tesseract OCR in the browser and use built-in device speech when available. Estimate optional Google Cloud speech as a separate cost.
+- **Caching.** Store both successful and unsuccessful lookups in DynamoDB to avoid unnecessary provider requests. Let the service worker retain the PWA shell and OCR downloads to reduce repeat transfers.
+- **Usage limits.** Manage pilot load with on-demand DynamoDB, ARM64 Lambda, API throttling, reserved concurrency, and application-level quotas.
+- **Log retention and trial cleanup.** Keep production logs for 14 days and verify removal of the trial stack and S3 files after phone testing.
 
 #### Budget Control
 
-- **AWS spending target.** Set the proposal's 90-day AWS budget at **US$200 before credits**. Track optional Google Cloud, devices, participant sessions and any paid labor separately.
-- **Monitoring.** Assign a billing owner. Configure actual and forecast alerts in AWS Budgets, and review usage in Cost Explorer or a billing export. Review Google Cloud billing if cloud speech is enabled. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
-- **Approval.** Use pilot measurements to forecast low, expected and peak usage. Add AWS production and trial charges, verify account allowances, credits and applicable support and taxes, then add Google Cloud and approved delivery costs to calculate the project total.
+- **AWS spending target.** Reserve **US$200 before credits** for AWS over the proposal's 90-day period. Keep optional Google Cloud, devices, participant sessions, and paid labor in separate estimates.
+- **Monitoring.** Name a billing owner, configure actual and forecast alerts with AWS Budgets, and review Cost Explorer or billing exports. If cloud speech is enabled, monitor Google Cloud charges too. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- **Approval.** Use pilot data to estimate low, expected, and peak use. Add production and trial AWS costs, check account allowances, credits, support, and taxes, then include Google Cloud and approved delivery expenses in the total.
 
 <details>
 <summary>Unit prices and calculation details</summary>
 
-The public rates below are in USD for **Asia Pacific (Singapore), `ap-southeast-1`**, the CDK default region, checked on **29 November 2026**. [AWS Pricing Calculator](https://calculator.aws/)
+The following public prices are in USD for **Asia Pacific (Singapore), `ap-southeast-1`**, the region configured by default in CDK, and were checked on **29 November 2026**. [AWS Pricing Calculator](https://calculator.aws/)
 
 ##### Production costs
 
@@ -160,9 +160,9 @@ The public rates below are in USD for **Asia Pacific (Singapore), `ap-southeast-
 | S3 deployment assets | Standard storage starts at $0.025 per GB-month. PUT/COPY/POST/LIST are $0.005 per 1,000 and GET and most other requests are $0.0004 per 1,000. | In production, include CDK bootstrap and asset publishing, package uploads/downloads and retained ZIP versions. Allocate a share if the bootstrap bucket is shared. Photos are processed in the browser. [AWS price list](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-southeast-1/index.json) · [CDK bootstrapping](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html) |
 | IAM, AWS CDK and CloudFormation | No separate service fee for the execution roles, CDK tooling or CloudFormation's use of native AWS resource types in these stacks | Carry the cost of the resources created and the deployment assets in their own rows. [IAM pricing FAQ](https://aws.amazon.com/iam/faqs/) · [CloudFormation pricing](https://aws.amazon.com/cloudformation/pricing/) |
 
-**Reproducible partial estimate.** Reuse the repository's illustrative inputs of 100,000 monthly requests and 250 ms of average billed Lambda duration. Treat those requests as 100,000 billable HTTP API units and assume one Lambda invocation each for this example. At the current 256 MiB setting, that gives 6,250 GB-seconds. API Gateway request charges are $0.125, Lambda requests are $0.020, and Lambda execution is about $0.0833. Together they are **about $0.23 per month or $0.69 for three identical months** before allowances, credits and taxes. This subtotal prices the request and compute meters only. Measure DynamoDB, CloudWatch, transfer and deployment assets before totaling production. The repository's earlier 128 MiB scenario predates the split production stack. [Scenario inputs](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/finops/ASSUMPTIONS.md)
+**Reproducible partial estimate.** Use the repository's example inputs: 100,000 requests per month and 250 ms average billed Lambda time. For this calculation, count each as one billable HTTP API unit and one Lambda invocation. At 256 MiB, the workload is 6,250 GB-seconds. API Gateway requests cost $0.125, Lambda requests $0.020, and Lambda compute about $0.0833. The total is **about $0.23 monthly, or $0.69 over three matching months**, before free allowances, credits, and tax. This covers request and compute charges only. Measure DynamoDB, CloudWatch, data transfer, and deployment assets to estimate production more fully. The earlier 128 MiB example in the repository predates the split production stack. [Scenario inputs](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/finops/ASSUMPTIONS.md)
 
-In a local run of the Site handler with gzip enabled, the OCR engine and Vietnamese model returned 2,204,518 bytes combined. At the first paid transfer tier, 1,000 such downloads would cost about $0.25 for those two response bodies. Use pilot network measurements for the complete page, repeated visits and audio.
+During a local test with gzip enabled, the Site handler returned 2,204,518 bytes for the OCR engine and Vietnamese model combined. At the first paid data-transfer tier, 1,000 downloads of those responses would cost approximately $0.25. Use network measurements from the pilot to account for the full page, repeat visits, and audio.
 
 ##### Optional voice and the temporary trial
 
@@ -172,7 +172,7 @@ In a local run of the Site handler with gzip enabled, the OCR engine and Vietnam
 | Google Cloud Text-to-Speech | The adapter selects `vi-VN-Neural2-A`. Price the characters sent to Google at $16 per million billable characters at the published Neural2 rate. Verify any Google allowance separately. The code limits speech to 5 attempts per minute, 100 per UTC day, and 4,500 UTF-8 bytes per request. These controls count requests and bytes. Google bills characters. Include speech Lambda, quota writes, secret reads and audio egress in the AWS rows. [Google pricing](https://cloud.google.com/text-to-speech/pricing) · [Speech adapter](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/backend/src/labelvoice/google_tts.py) |
 | Temporary HTTPS trial | Estimate per run using HTTP requests, one 128 MiB ARM64 Lambda, DynamoDB on demand, API and Lambda logs, egress, and S3 storage and requests for the temporary ZIP. Trial retention is 3 days for API logs and 7 days for Lambda logs. The interactive phone test has a 30-minute automatic cleanup trigger. Include setup and cleanup time and verify that the stack, ZIP and bucket have been removed after the run. [Trial stack](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/infra/cdk/lib/labelvoice-trial-stack.js) · [Trial script](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/aws_trial.sh) |
 
-Budget the delivery of PWA and OCR assets in the AWS rows. Check Open Food Facts usage terms, attribution and usage limits before production. Record device loan or purchase costs, network costs and any approved participant expenses in the delivery budget. Use measured monthly traffic for longer-term forecasts.
+Include PWA and OCR asset delivery in the AWS estimate. Before production, review Open Food Facts usage terms, attribution, and request limits. Add device purchase or lending, network access, and approved participant expenses to the delivery budget. Base longer-term projections on measured monthly traffic.
 
 </details>
 
@@ -182,21 +182,21 @@ Budget the delivery of PWA and OCR assets in the AWS rows. Check Open Food Facts
 
 | Risk | Mitigation |
 | --- | --- |
-| Blur, glare, or curved packaging causes OCR errors. | Let users recrop, retake the photo, or edit the text. Keep OCR output marked as unverified. |
-| Open Food Facts has missing information or differs from the physical label. | Show source and evidence state per field. Identify missing or conflicting data and let users read the physical label from a photo. |
-| The browser denies camera access or lacks a Vietnamese voice. | Keep manual entry and large text available. Verify the camera and voice on physical devices and offer cloud speech when configured. |
-| External providers are slow, unavailable, or rate-limited. | Use caching, request limits, and CloudWatch logs. Offer the label-photo flow when lookup is unavailable. |
-| Cloud speech sends text to an external provider. | Process the photo on the device, disclose the transfer at playback, and send only the text to be read. Keep the provider key on the server. |
-| Traffic spikes, repeated asset downloads or voice usage increase costs. | Review usage by route and provider, monitor billed units, retain request throttling and quotas, and assign an operator to review alerts and disable optional speech when needed. |
-| Device support or label coverage limits rollout. | Test named Android and iOS devices with real packaging and target users. Record completion, errors and assistance before making accessibility or coverage claims. |
+| Blur, glare, or curved packaging causes OCR errors. | Allow users to adjust the crop, take another photo, or edit recognized text. Clearly label OCR as unverified. |
+| Open Food Facts has missing information or differs from the physical label. | Identify the source and evidence state for each field, flag gaps or conflicts, and let users refer to a package photo. |
+| The browser denies camera access or lacks a Vietnamese voice. | Preserve manual barcode entry and large text. Test camera and speech on actual devices, and enable cloud speech when configured. |
+| External providers are slow, unavailable, or rate-limited. | Apply caching and request quotas, review CloudWatch logs, and offer photo-based reading if lookup is unavailable. |
+| Cloud speech sends text to an external provider. | Process photos locally, disclose text transfer before playback, send only the words to be read, and keep the provider key on the server. |
+| Traffic spikes, repeated asset downloads or voice usage increase costs. | Review route and provider usage, track billed units, keep throttling and quotas in place, and have an operator respond to alerts or turn off optional speech. |
+| Device support or label coverage limits rollout. | Evaluate named Android and iOS devices using real packages and target users. Document completion, errors, and assistance before making accessibility or coverage claims. |
 
 ---
 
 ### 8. Expected Outcomes
 
-- **User outcome.** The pilot evaluates whether older adults and others who struggle with small print can look up and read label details independently, listen in Vietnamese and tell when to check the package.
-- **Technical outcome.** The PWA supports barcode lookup and Vietnamese OCR, with a path to read the label when online data is incomplete. CDK defines separate AWS production and trial configurations with scoped permissions, request quotas, and logging.
-- **Validation outcome.** Physical-phone and user trials capture task completion, OCR quality, and speech intelligibility before assessing rollout readiness.
+- **User outcome.** The pilot will assess whether older adults and people who find small print difficult can locate and read label information themselves, listen in Vietnamese, and recognize when they should check the package.
+- **Technical outcome.** Barcode lookup and Vietnamese OCR are available in the PWA, with photo reading as a fallback for incomplete online data. CDK describes distinct AWS production and trial setups with scoped permissions, request quotas, and logs.
+- **Validation outcome.** Trials on physical phones and with users will record task completion, OCR accuracy, and speech clarity before rollout readiness is decided.
 
 #### Technical References
 
@@ -205,4 +205,4 @@ Budget the delivery of PWA and OCR assets in the AWS rows. Check Open Food Facts
 - [AWS service inventory and architecture roles](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
 - [Phone and product validation plan](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/PHONE_AND_PRODUCT_VALIDATION_PLAN.md)
 
-Repository references require access to the LabelVoice repository.
+The linked repository materials are available to users with access to LabelVoice.

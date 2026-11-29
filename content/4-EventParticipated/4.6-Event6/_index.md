@@ -36,15 +36,15 @@ pre: " <b> 4.6. </b> "
 
 ### **Opening – Nguyen Gia Hung**
 
-* Introduced the workshop objectives: understanding Agentic AI on AWS, how it operates, and how to build real-world workflows.
+* Outlined the workshop's aims: learn about Agentic AI on AWS, understand its operation, and create practical workflows.
 
 ### **Amazon Bedrock AgentCore – Kien Nguyen**
 
 #### **1\. Evolution of Agentic AI**
 
-* From chatbot → agent → multi-agent.
+* Traced the progression from chatbot → agent → multi-agent.
 
-* AWS vision: build the best platform for developing and scaling AI agents.
+* AWS's direction is to provide a platform for building and scaling AI agents.
 
 * Framework ecosystem: CrewAI, Google ADK, LangGraph, LangChain, LlamaIndex, OpenAI Agents SDK, Strands Agents.
 
@@ -52,33 +52,33 @@ pre: " <b> 4.6. </b> "
 
 **I. Enhance with tools & memory**
 
-* **Memory:** contextual \+ long-term; supports self-managed storage.
+* **Memory:** retains contextual \+ long-term information and supports self-managed storage.
 
-* **Gateway:** convert API/Lambda into tools; supports MCP \+ IAM.
+* **Gateway:** makes API/Lambda available as tools and supports MCP \+ IAM.
 
-* **Browser Tool:** allows agents to access permitted web/resources.
+* **Browser Tool:** gives agents access to approved websites and resources.
 
-* **Interpreter:** sandbox compute environment for data analysis, code generation, and safe script execution.
+* **Interpreter:** provides a sandbox for analysis, code generation, and safer script execution.
 
 **II. Deploy securely at scale**
 
-* **Runtime:** serverless, supports long-running workloads, cost-optimized, session isolation.
+* **Runtime:** provides serverless execution, supports long-running workloads, optimizes cost, and isolates sessions.
 
-* **Identity:** manage agent identities, permissions, audit, and control allowed tools/APIs.
+* **Identity:** handles agent identity, access permissions, auditing, and approved tools/APIs.
 
 **III. Agentic operations**
 
-* **Observability:** trace plan → tool calls; metrics (token, latency); detailed logs.
+* **Observability:** follows the plan → tool calls and records token and latency metrics with detailed logs.
 
 #### **3\. Key Benefits**
 
-* No infrastructure management required.
+* Removes the need to manage infrastructure directly.
 
-* Optimized performance – scalability – security – governance.
+* Supports performance, scalability, security, and governance.
 
-* Standardized multi-agent for enterprise.
+* Provides standardized multi-agent capabilities for enterprise use.
 
-* Partner solutions available on AWS Marketplace.
+* Offers partner products through AWS Marketplace.
 
 * Demo/POC: [agentcore.builderstudio.marketing.aws.dev](http://agentcore.builderstudio.marketing.aws.dev)
 
@@ -86,28 +86,28 @@ pre: " <b> 4.6. </b> "
 
 #### **1\. Business Problems**
 
-* Time-consuming repetitive tasks.
+* Repetitive processes take significant time.
 
-* Data privacy concerns when using external AI.  
-   ➡ Diaflow runs directly within enterprise infrastructure → data never leaves the internal environment.
+* External AI can raise data privacy concerns.  
+   ➡ Diaflow operates inside the enterprise environment, keeping information within its infrastructure.
 
 #### **2\. Architecture**
 
-* Multi-agent architecture.
+* Uses a multi-agent design.
 
-* User-defined workflows aligned with enterprise processes.
+* Lets users configure workflows that reflect enterprise processes.
 
-* Easy to package into widgets or integrate directly.
+* Can be packaged as widgets or integrated into existing systems.
 
 #### **3\. Key Highlights**
 
-* Automates repetitive tasks → increases efficiency.
+* Automates recurring work to improve efficiency.
 
-* Cost saving: reduces processing time and manual errors.
+* Saves cost by shortening processing time and reducing manual mistakes.
 
-* Fast deployment.
+* Supports rapid deployment.
 
-* Easy to use, suitable for non-technical users.
+* Simple to use, including for non-technical users.
 
 #### **4\. Case Studies**
 
@@ -166,43 +166,43 @@ pre: " <b> 4.6. </b> "
 
 #### **CloudThinker Hack: Hands-on Workshop – Kha Van**
 
-Hands-on practice using CloudThinker with various use cases.
+The session provided practical exercises with CloudThinker across several use cases.
 
 ## **Key Learnings**
 
 ##### **About AgentCore**
 
-A powerful platform enabling enterprises to build AI agents that are secure, flexible, and infrastructure-free.
+AgentCore gives enterprises a platform for creating secure, adaptable AI agents without managing the underlying infrastructure.
 
 ##### **About Diaflow**
 
-Clear effectiveness in automating repetitive workflows, ensuring data privacy, and reducing costs.
+Diaflow demonstrated ways to automate recurring workflows while protecting data and managing expenses.
 
 ##### **About CloudThinker**
 
-Optimizing cloud ops through agentic orchestration & multi-agent optimization.
+CloudThinker applies agentic orchestration and multi-agent optimization to cloud operations.
 
 ##### **About Technical Practices**
 
-* Start with simple architectures.
+* Begin with straightforward system designs.
 
-* Focus on evals and observability.
+* Establish evaluation and observability early.
 
-* Optimize context (caching, compaction, parallel calling).
+* Reduce context overhead through caching, compaction, and parallel calls.
 
 ## **Applications to Work**
 
-* Experiment with Amazon Bedrock AgentCore for multi-step agentic AI requiring scalability and security.
+* Try Amazon Bedrock AgentCore for multi-step agentic AI workflows that need security and scale.
 
-* Use Diaflow to automate enterprise workflows with high privacy requirements.
+* Consider Diaflow for enterprise workflows with strict data privacy needs.
 
-* Use CloudThinker for cloud ops (cost, security, infra optimization).
+* Apply CloudThinker to cloud operations such as cost, security, and infrastructure optimization.
 
-* When building complex agentic systems: start modular, use memory \+ observability early for easy scaling.
+* For complex agentic systems, begin with modular components and add memory \+ observability early to support scaling.
 
 ## **Event Experience**
 
-The workshop provided a comprehensive view of the Agentic AI landscape, including AWS vision, AgentCore architecture, Diaflow and CloudThinker solutions, and hands-on practice.
+The workshop surveyed Agentic AI from several angles: AWS's direction, AgentCore architecture, Diaflow and CloudThinker offerings, and practical exercises.
 
 ### **Some photos from the event**
 

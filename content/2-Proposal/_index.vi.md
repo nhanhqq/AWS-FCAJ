@@ -11,11 +11,11 @@ pre: " <b> 2. </b> "
 
 ### 1. Tóm tắt
 
-Chữ in nhỏ trên bao bì khiến người lớn tuổi và những người gặp khó khăn khi đọc khó tiếp cận thông tin về thành phần và dinh dưỡng. LabelVoice là ứng dụng web có thể cài đặt (PWA), ưu tiên thiết bị di động, giúp người dùng xem thông tin bằng chữ lớn và nghe nội dung đọc thành tiếng bằng tiếng Việt.
+Chữ nhỏ trên nhãn thực phẩm gây khó khăn cho người lớn tuổi và những người khó đọc chữ li ti khi tìm thông tin thành phần, dinh dưỡng. LabelVoice là progressive web app (PWA) có thể cài đặt, thiết kế ưu tiên điện thoại, hiển thị nội dung cỡ lớn và đọc thành tiếng bằng tiếng Việt.
 
-Người dùng có thể quét hoặc nhập mã vạch để tra cứu thông tin từ Open Food Facts, hoặc chụp ảnh nhãn để nhận dạng chữ ngay trên thiết bị. Khi dữ liệu tra cứu thiếu hoặc không tìm thấy sản phẩm, người dùng vẫn có thể đọc thông tin trực tiếp từ bao bì, xem lại nội dung nhận dạng và chỉnh sửa trước khi sử dụng. Ứng dụng hiển thị nguồn và trạng thái xác minh theo từng mục thông tin, bao gồm dữ liệu còn thiếu, khác nhau giữa các nguồn hoặc được nhận dạng từ ảnh và chưa xác minh. Việc kết hợp hai cách đọc giúp giảm phụ thuộc vào độ bao phủ của cơ sở dữ liệu sản phẩm.
+Người dùng có thể quét hoặc nhập mã vạch để tìm sản phẩm trong Open Food Facts, hoặc chụp nhãn để thiết bị nhận dạng chữ. Nếu kết quả tra cứu thiếu trường hoặc không có sản phẩm phù hợp, người dùng vẫn đọc được thông tin trên bao bì, xem lại và chỉnh sửa văn bản OCR. LabelVoice cho biết nguồn và tình trạng kiểm chứng của từng mục, kể cả khi dữ liệu thiếu, không thống nhất giữa các nguồn hay nhận dạng từ ảnh nhưng chưa được xác minh. Kết hợp tra cứu mã vạch với đọc ảnh giúp ứng dụng không phụ thuộc hoàn toàn vào một cơ sở dữ liệu.
 
-Trên AWS, Amazon API Gateway và AWS Lambda phục vụ ứng dụng, tra cứu sản phẩm và xử lý yêu cầu tạo giọng nói trên đám mây khi dịch vụ được cấu hình. Amazon DynamoDB lưu bộ nhớ đệm và theo dõi hạn mức. AWS IAM quản lý quyền thực thi, Amazon CloudWatch thu thập nhật ký, còn AWS CDK và CloudFormation định nghĩa và triển khai hạ tầng. Kiến trúc serverless cho phép hệ thống điều chỉnh theo lưu lượng và dùng bộ nhớ đệm để giảm số lần gọi dịch vụ bên ngoài.
+Amazon API Gateway và AWS Lambda cung cấp ứng dụng, tra cứu sản phẩm và hỗ trợ giọng đọc đám mây nếu được bật. Amazon DynamoDB giữ kết quả cache và bộ đếm quota. AWS IAM giới hạn quyền thực thi, Amazon CloudWatch thu thập log, còn AWS CDK cùng CloudFormation tạo và triển khai hạ tầng. Thiết kế serverless có thể điều chỉnh theo nhu cầu, trong khi cache giảm các lần gọi đến nhà cung cấp bên ngoài.
 
 ---
 
@@ -23,27 +23,27 @@ Trên AWS, Amazon API Gateway và AWS Lambda phục vụ ứng dụng, tra cứu
 
 #### Vấn đề
 
-Thành phần, thông tin dinh dưỡng và cảnh báo in trên nhãn thực phẩm thường nằm trong vùng chữ nhỏ hoặc khó đọc do bao bì cong và phản sáng. Việc tra cứu qua mã vạch có thể nhanh hơn, nhưng dữ liệu trực tuyến có thể thiếu một số mục hoặc khác với bao bì đang cầm trên tay. Người dùng cần biết thông tin đến từ đâu và mục nào cần đối chiếu lại trên nhãn.
+Thông tin về thành phần, dinh dưỡng và cảnh báo thường được in nhỏ hoặc nằm trên bề mặt cong, dễ phản sáng. Tra cứu mã vạch có thể thuận tiện, nhưng bản ghi trực tuyến đôi khi thiếu dữ liệu hoặc không khớp sản phẩm thực tế. Người dùng cần thấy nguồn của từng thông tin và biết lúc nào cần xác minh lại trên bao bì.
 
 #### Giải pháp
 
-1. **Tra cứu theo mã vạch.** Người dùng quét bằng camera hoặc nhập mã thủ công. Khi tích hợp Open Food Facts được bật, hệ thống trả về các mục có dữ liệu, chẳng hạn như thành phần, dinh dưỡng và thông tin chất gây dị ứng ghi trên nhãn.
-2. **Đọc chữ trên bao bì.** Khi tra cứu thiếu dữ liệu, người dùng có thể chụp hoặc chọn ảnh, khoanh vùng chữ, rồi xem lại và chỉnh sửa kết quả OCR tiếng Việt. Ảnh được xử lý trên thiết bị. Văn bản nhận dạng được hiển thị là chưa xác minh và được giữ riêng với dữ liệu nguồn.
-3. **Xem nguồn và nghe từng mục.** Giao diện ưu tiên chữ lớn và tốc độ đọc chậm. Thông tin chưa có dữ liệu hoặc có khác biệt giữa các nguồn được trình bày rõ. Người dùng có thể nghe từng mục và điều chỉnh tốc độ đọc.
+1. **Tra cứu theo mã vạch.** Có thể dùng camera để quét hoặc nhập mã bằng tay. Nếu Open Food Facts được tích hợp, ứng dụng hiển thị các trường có sẵn như thành phần, dinh dưỡng và thông tin dị nguyên trên nhãn.
+2. **Đọc chữ trên bao bì.** Nếu kết quả tra cứu chưa đầy đủ, người dùng chọn hoặc chụp ảnh, cắt vùng cần đọc rồi xem và sửa văn bản OCR tiếng Việt. Thiết bị tự xử lý ảnh. Nội dung nhận dạng được đánh dấu chưa xác minh và tách khỏi bản ghi nguồn.
+3. **Xem nguồn và nghe từng mục.** Giao diện mặc định dùng chữ lớn và giọng đọc chậm. Các trường bị thiếu hoặc mâu thuẫn được nêu rõ. Người dùng có thể phát từng mục và thay đổi tốc độ đọc.
 
-Ứng dụng hỗ trợ so sánh hai sản phẩm và hiển thị nguồn theo từng mục, bật lịch sử mã vạch trên thiết bị và xuất bản tóm tắt dưới dạng văn bản. Người dùng có thể tìm từ khóa quan tâm trong nội dung nhãn hiện có. Kết quả đối sánh chỉ cho biết có từ khóa trong văn bản. Khi dữ liệu thiếu, chưa xác minh hoặc mâu thuẫn, cần đối chiếu bao bì thực tế, nhất là thông tin dị nguyên và cảnh báo có thể chứa. Phạm vi bàn giao hiện tại là PWA. [Phạm vi chức năng](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/WEB_SCOPE.md)
+Ứng dụng cho phép đặt hai sản phẩm cạnh nhau, xem nguồn của từng trường, tùy chọn lưu mã vạch gần đây trên thiết bị và xuất nội dung đang xem thành bản tóm tắt. Người dùng cũng có thể tìm cụm từ cần chú ý trong nội dung nhãn. Tính năng này chỉ kiểm tra chuỗi văn bản có khớp hay không. Nếu thông tin thiếu, chưa xác minh hoặc khác nhau, người dùng cần xem lại bao bì, đặc biệt với dị nguyên và cảnh báo có thể chứa. Sản phẩm bàn giao hiện tại là PWA. [Phạm vi chức năng](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/WEB_SCOPE.md)
 
 #### Lợi ích và cách đánh giá
 
-- **Khả năng tiếp cận.** Chữ lớn và giọng đọc tiếng Việt hướng đến việc giúp người dùng tự tìm và đọc các mục quan trọng trên nhãn. Đánh giá bằng tỷ lệ hoàn thành tác vụ, thời gian thực hiện và mức hỗ trợ cần thiết trong buổi thử nghiệm.
-- **Khả năng tra cứu khi nguồn trực tuyến thiếu dữ liệu.** Đánh giá tỷ lệ tìm thấy sản phẩm theo mã vạch và tỷ lệ người dùng đọc được mục cần tìm bằng ảnh nhãn khi tra cứu thiếu kết quả.
-- **Mức độ rõ ràng của thông tin.** Kiểm tra người dùng có nhận ra nguồn dữ liệu, mục chưa xác minh và trường hợp các nguồn ghi khác nhau hay không. Đo độ trễ tra cứu và thời gian OCR riêng trên thiết bị thử nghiệm.
+- **Khả năng tiếp cận.** Chữ lớn và lời đọc tiếng Việt nhằm giúp người dùng tự tìm hiểu thông tin quan trọng. Trong buổi thử, ghi lại mức hoàn thành, thời gian và sự hỗ trợ cần dùng.
+- **Khả năng tra cứu khi nguồn trực tuyến thiếu dữ liệu.** Theo dõi tần suất mã vạch tìm được đúng sản phẩm và khả năng lấy thông tin cần thiết từ ảnh nhãn khi bản ghi trực tuyến chưa đủ.
+- **Mức độ rõ ràng của thông tin.** Đánh giá người dùng có xác định được nguồn, nhận ra dữ liệu chưa kiểm chứng hay mâu thuẫn không. Đo riêng độ trễ tra cứu và thời gian OCR trên các thiết bị thử nghiệm.
 
 ---
 
 ### 3. Kiến trúc giải pháp
 
-LabelVoice chia luồng xử lý giữa trình duyệt và các dịch vụ serverless. Sơ đồ trình bày cấu hình production, môi trường thử nghiệm độc lập và môi trường phát triển local. Spoonacular phục vụ gợi ý món ăn trong môi trường local.
+LabelVoice thực hiện một phần xử lý trong trình duyệt và phần còn lại ở backend serverless. Sơ đồ bao gồm môi trường production, trial tách biệt và thiết lập phát triển local; Spoonacular được dùng cho công thức nấu ăn trong môi trường local.
 
 ![Sơ đồ kiến trúc LabelVoice](/images/2-Proposal/labelvoice-architecture.jpg)
 
@@ -60,15 +60,15 @@ LabelVoice chia luồng xử lý giữa trình duyệt và các dịch vụ serv
 | AWS CloudFormation | Triển khai và quản lý các stack production và thử nghiệm do AWS CDK tạo. |
 | AWS Secrets Manager (tùy chọn) | Cung cấp khóa API Google Cloud Text-to-Speech từ secret hiện có cho hàm Speech khi đã cấu hình ARN của secret. |
 
-AWS CDK là công cụ định nghĩa hạ tầng. Bảng trên phản ánh các dịch vụ và tích hợp tùy chọn trong cấu hình triển khai của repo. [Danh mục dịch vụ AWS của LabelVoice](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
+AWS CDK dùng để mô tả hạ tầng. Các dịch vụ và tích hợp tùy chọn trong bảng tương ứng với cấu hình triển khai trong repo. [Danh mục dịch vụ AWS của LabelVoice](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/diagrams/AWS_SERVICE_INVENTORY.md)
 
 #### Thiết kế thành phần
 
-- **Trình duyệt.** PWA giải mã mã vạch bằng BarcodeDetector hoặc ZXing và nhận dạng tiếng Việt bằng Tesseract.js. Service worker lưu giao diện và các tài nguyên OCR đã tải để dùng ngoại tuyến. Tra cứu sản phẩm cần kết nối mạng. Hình ảnh camera và ảnh nhãn ở lại trong trình duyệt. Nếu người dùng bật lịch sử, trình duyệt chỉ lưu mã vạch và thời điểm.
-- **API và dữ liệu.** API Gateway HTTP API chuyển yêu cầu tải web và health check đến Site, tra cứu GTIN đến Product và yêu cầu âm thanh đến Speech. Hàm Product kiểm tra cache DynamoDB trước khi gọi Open Food Facts. Bảng theo nhu cầu này chứa cache của cả kết quả tìm thấy và không tìm thấy, bộ đếm hạn mức và khóa ngắn hạn. Cấu hình mặc định cho phép 100 lượt tra cứu sản phẩm mỗi ngày, với giới hạn riêng khi gọi Open Food Facts là 10 lượt/phút và 25 lượt/ngày. API công khai và không yêu cầu tài khoản người dùng.
-- **Giọng đọc.** Khi tắt giọng đám mây, ứng dụng dùng giọng tiếng Việt có sẵn của thiết bị. Nút đọc trực tiếp bản chép từ ảnh cũng dùng giọng thiết bị. Khi bật giọng đám mây, luồng đọc kết quả sản phẩm có thể gửi văn bản qua `POST /v1/speech` tới Google Cloud Text-to-Speech. Lambda Speech kiểm tra hạn mức trước khi đọc khóa API từ Secrets Manager. Kiểm tra thông báo trên từng luồng đọc, kể cả khi ảnh dẫn đến tra cứu sản phẩm.
-- **Phân quyền và giám sát.** IAM cấp vai trò riêng cho từng Lambda. CloudWatch thu thập log truy cập API và log Lambda, với thời gian lưu production là 14 ngày. Health check báo trạng thái hàm, phiên bản, chế độ và cấu hình giọng đọc. Cần kiểm tra kết nối tới nhà cung cấp riêng.
-- **Triển khai.** AWS CDK định nghĩa các stack CloudFormation riêng cho production và thử nghiệm. Môi trường thử nghiệm phục vụ dữ liệu giả lập và lưu ZIP của Lambda trong bucket S3 tạm. Production xuất bản gói mã qua CDK bootstrap. Cần xác minh trạng thái triển khai trên tài khoản AWS đích. [Stack production](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/infra/cdk/lib/labelvoice-production-stack.js)
+- **Trình duyệt.** PWA dùng BarcodeDetector hoặc ZXing để đọc mã vạch và Tesseract.js để nhận dạng tiếng Việt. Service worker giữ lại giao diện chính và tài nguyên OCR đã tải để dùng khi offline. Tra cứu sản phẩm vẫn cần mạng. Khung hình camera và ảnh nhãn không rời trình duyệt. Khi bật lịch sử, chỉ mã và thời gian được lưu cục bộ.
+- **API và dữ liệu.** API Gateway HTTP API chuyển tài nguyên web và health check tới Site, truy vấn GTIN tới Product, còn yêu cầu âm thanh tới Speech. Product kiểm tra cache DynamoDB trước khi gọi Open Food Facts. Cùng bảng đó lưu kết quả có và không tìm thấy, bộ đếm hạn mức và khóa tạm thời. Mặc định có 100 lượt tra cứu sản phẩm/ngày; hạn mức gọi nguồn ngoài là 10 lượt/phút và 25 lượt/ngày. API được công khai và không cần tài khoản.
+- **Giọng đọc.** Khi cloud speech tắt, dùng giọng tiếng Việt của thiết bị; chức năng đọc trực tiếp phần văn bản từ ảnh cũng hoạt động bằng giọng này. Nếu bật cloud speech, luồng đọc kết quả sản phẩm gửi chữ đến Google Cloud Text-to-Speech qua `POST /v1/speech`. Lambda Speech xác nhận quota trước khi lấy khóa API trong Secrets Manager. Cần hiển thị thông báo ở mọi luồng đọc, kể cả trường hợp ảnh dẫn tới tra cứu.
+- **Phân quyền và giám sát.** Mỗi Lambda có IAM role riêng. CloudWatch lưu log API và Lambda trong 14 ngày ở production. Health route cung cấp chế độ, phiên bản và cấu hình speech của handler. Các nhà cung cấp bên ngoài cần được kiểm tra riêng.
+- **Triển khai.** AWS CDK tạo các CloudFormation stack riêng cho production và trial. Trial trả dữ liệu mẫu và đặt ZIP Lambda trong bucket S3 tạm; production xuất bản asset thông qua CDK bootstrap. Repo định nghĩa stack nhưng cần xác nhận việc triển khai trên tài khoản AWS đích. [Stack production](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/infra/cdk/lib/labelvoice-production-stack.js)
 
 ---
 
@@ -76,32 +76,32 @@ AWS CDK là công cụ định nghĩa hạ tầng. Bảng trên phản ánh các
 
 #### Các hạng mục triển khai
 
-- **Luồng đọc nhãn trên thiết bị.** Xây dựng PWA với hai thao tác chính là quét mã vạch và đọc chữ từ ảnh. Duy trì lựa chọn nhập mã thủ công khi người dùng từ chối quyền camera hoặc trình duyệt gặp lỗi quét.
-- **Tra cứu và hiển thị dữ liệu.** Kiểm tra mã GTIN, tích hợp Open Food Facts, lưu bộ nhớ đệm và hiển thị nguồn cũng như trạng thái theo từng mục. Giữ riêng thông tin được ghi nhận và cảnh báo “có thể chứa” khi nguồn cung cấp cả hai.
-- **OCR và giọng đọc.** Cho phép chọn vùng chữ, xem lại văn bản nhận dạng, nghe từng mục và điều chỉnh tốc độ. Kiểm tra phương án dùng giọng thiết bị khi giọng đọc đám mây chưa được cấu hình hoặc không phản hồi.
-- **Hạ tầng và kiểm thử.** Kiểm tra cấu hình CDK, định tuyến API, quyền IAM và các hạn mức. Chạy thử với dữ liệu giả lập, sau đó xác thực camera, OCR, giọng tiếng Việt và thao tác cài PWA trên điện thoại thật.
+- **Luồng đọc nhãn trên thiết bị.** Thiết kế PWA xoay quanh quét mã vạch và nhận dạng chữ từ ảnh. Vẫn cung cấp nhập mã bằng tay nếu camera bị từ chối hoặc tính năng quét gặp trục trặc.
+- **Tra cứu và hiển thị dữ liệu.** Xác thực GTIN, kết nối Open Food Facts, cache kết quả và trình bày nguồn cùng trạng thái bằng chứng cho từng trường. Khi có đủ dữ liệu, tách biệt dị nguyên đã khai báo với cảnh báo có thể chứa.
+- **OCR và giọng đọc.** Hỗ trợ khoanh vùng chữ, kiểm tra kết quả OCR, phát từng mục và chỉnh tốc độ. Xác minh giọng đọc trên thiết bị hoạt động dự phòng khi cloud speech không sẵn sàng.
+- **Hạ tầng và kiểm thử.** Rà CDK, route API, IAM và quota. Dùng dữ liệu giả để thử trial trước, rồi kiểm tra camera, OCR, giọng Việt và cài PWA trên điện thoại thật.
 
 #### Yêu cầu kỹ thuật
 
-- Dùng HTTPS cho môi trường thử trên điện thoại. Kiểm tra quyền camera, khả năng cài PWA và giọng tiếng Việt trên từng trình duyệt mục tiêu.
-- Trước khi triển khai production, xác nhận tài khoản và vùng AWS, endpoint chính thức của Open Food Facts, email liên hệ thật trong User-Agent, yêu cầu ghi nguồn và điều khoản sử dụng. Ghi nhận kết quả rà soát nhà cung cấp trước khi triển khai stack. [API Open Food Facts](https://openfoodfacts.github.io/openfoodfacts-server/api/)
-- Lưu khóa Google Cloud Text-to-Speech tùy chọn trong secret có sẵn, chỉ cấp quyền đọc cho vai trò Speech. Xác nhận thông báo xuất hiện trước từng thao tác có thể gửi văn bản và kiểm tra phương án dùng giọng thiết bị khi có sẵn.
+- Sử dụng HTTPS khi thử trên điện thoại. Xác minh quyền camera, cài PWA và hỗ trợ giọng tiếng Việt trên những browser mục tiêu.
+- Trước production, kiểm tra AWS account/region, endpoint Open Food Facts chính thức, email liên hệ thật trong User-Agent, điều kiện attribution và điều khoản dùng dữ liệu. Ghi lại kết quả đánh giá nhà cung cấp trước khi triển khai stack. [API Open Food Facts](https://openfoodfacts.github.io/openfoodfacts-server/api/)
+- Giữ key Google Cloud Text-to-Speech tùy chọn trong secret hiện có, chỉ cho role Speech đọc. Đảm bảo thông báo hiện ra trước mọi thao tác gửi chữ đi và xác nhận giọng thiết bị làm phương án dự phòng nếu có.
 
 #### Bằng chứng kiểm thử và tiêu chí nghiệm thu pilot
 
-Kho mã ghi nhận kiểm thử backend, CDK và trình duyệt trên môi trường local. Các bước cần xác thực tiếp gồm kiểm thử trên điện thoại thật, quan sát người tham gia tự đọc nhãn, kiểm tra nhà cung cấp và thu thập dữ liệu tính phí ở mục 6. Dùng môi trường thử nghiệm HTTPS với dữ liệu giả lập cho vòng kiểm tra thiết bị đầu tiên. [Báo cáo kiểm thử local](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/FEATURE_TEST_AUDIT.md) · [Kế hoạch xác thực trên điện thoại và nhãn sản phẩm](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/PHONE_AND_PRODUCT_VALIDATION_PLAN.md)
+Repo đã lưu kết quả kiểm tra backend, CDK và trình duyệt ở môi trường local. Phần còn lại cần thử trên điện thoại thật, quan sát người dùng đọc nhãn, xác minh nhà cung cấp và thu thập đầu vào tính phí ở mục 6. Bắt đầu kiểm tra thiết bị bằng trial HTTPS với dữ liệu giả lập. [Báo cáo kiểm thử local](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/FEATURE_TEST_AUDIT.md) · [Kế hoạch xác thực trên điện thoại và nhãn sản phẩm](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/PHONE_AND_PRODUCT_VALIDATION_PLAN.md)
 
 | Hạng mục nghiệm thu | Bằng chứng cần ghi nhận |
 | --- | --- |
-| Mã vạch và phương án dự phòng | Trên từng điện thoại mục tiêu, thử quyền camera, nhập tay, mã có dữ liệu, mã chưa có bản ghi và mất kết nối. Ghi thiết bị, trình duyệt, kết quả hoàn thành và lỗi. |
-| OCR và khả năng tiếp cận | So sánh chữ nhận dạng với nhãn thật dễ đọc và khó đọc. Thử lần tải đầu, OCR ngoại tuyến sau khi tải, chữ lớn, điều hướng bằng bàn phím hoặc công cụ hỗ trợ và điều khiển giọng Việt. Ghi độ trễ, lỗi cần sửa và mức hỗ trợ. |
-| Dữ liệu và mức sẵn sàng vận hành | Kiểm tra nhãn nguồn, mục chưa rõ hoặc mâu thuẫn, lưu cục bộ theo lựa chọn, thông báo giọng đọc và hạn mức. Ghi mức sử dụng tài nguyên, bằng chứng dọn môi trường thử và các quyết định trước khi duyệt vận hành lâu hơn. |
+| Mã vạch và phương án dự phòng | Với từng điện thoại mục tiêu, xác minh quyền camera, nhập mã thủ công, mã hợp lệ, mã không có bản ghi và tình huống mất mạng. Ghi mẫu máy, browser, mức hoàn thành và lỗi quan sát được. |
+| OCR và khả năng tiếp cận | Đối chiếu kết quả nhận dạng với nhãn rõ và khó đọc. Kiểm tra lần tải đầu và OCR ngoại tuyến sau đó, chữ lớn, điều hướng bàn phím/công cụ hỗ trợ cùng điều khiển tiếng Việt. Ghi thời gian, phần cần sửa và nhu cầu hỗ trợ. |
+| Dữ liệu và mức sẵn sàng vận hành | Xem nhãn nguồn, cách xử lý dữ liệu thiếu/mâu thuẫn, lưu trữ cục bộ có lựa chọn, thông báo speech và quota. Lưu mức dùng tài nguyên, bằng chứng dọn trial và các quyết định trước khi duyệt vận hành dài hạn. |
 
 ---
 
 ### 5. Tiến độ và mốc bàn giao dự kiến
 
-Tiến độ dự kiến gồm sáu giai đoạn trong **12 tuần**. Xác nhận bằng chứng triển khai hoặc kiểm thử trước khi bàn giao từng mốc.
+Lộ trình gồm sáu giai đoạn trải dài **12 tuần**. Mỗi mốc chỉ được khép lại sau khi kiểm tra bằng chứng triển khai hoặc xác thực tương ứng.
 
 | Thời gian | Mốc bàn giao |
 | --- | --- |
@@ -112,7 +112,7 @@ Tiến độ dự kiến gồm sáu giai đoạn trong **12 tuần**. Xác nhậ
 | Tuần 9–10 | Kiểm tra triển khai stack AWS thử nghiệm với dữ liệu giả lập, gồm định tuyến, bộ nhớ đệm, hạn mức và nhật ký. |
 | Tuần 11–12 | Xác thực trên điện thoại và với người dùng mục tiêu, rà soát điều kiện vận hành production và bàn giao hướng dẫn. |
 
-Khoảng 90 ngày ở mục 6 là kỳ lập ngân sách AWS. Ghi ngày chạy thử thực tế và kỳ theo dõi chi phí khi bắt đầu pilot.
+Khoảng 90 ngày trong mục 6 chỉ dùng để dự trù ngân sách AWS. Khi bắt đầu pilot, cần ghi lại ngày thử nghiệm và giai đoạn theo dõi thực tế.
 
 ---
 
@@ -120,7 +120,7 @@ Khoảng 90 ngày ở mục 6 là kỳ lập ngân sách AWS. Ghi ngày chạy t
 
 #### Ước tính thời gian thực hiện
 
-Dự toán giả định nhóm có 5 người, mỗi người dành 20 giờ mỗi tuần trong 2 tuần cho mỗi giai đoạn. Dự toán công sức tương ứng với 6 tuần làm việc của nhóm trong tiến độ 12 tuần ở mục 5. Chi phí nhân sự dựa trên giả định cả nhóm đóng góp thời gian tự nguyện.
+Phép tính giả định 5 thành viên, mỗi người làm 20 giờ/tuần trong 2 tuần cho một giai đoạn. Tổng cộng là 6 tuần công sức nhóm trong lịch triển khai 12 tuần ở mục 5. Khoản nhân công bằng 0 USD vì giả sử cả 5 thành viên tham gia tự nguyện.
 
 | Giai đoạn dự án | Tổng số giờ dự kiến |
 | :---: | :---: |
@@ -132,21 +132,21 @@ Dự toán giả định nhóm có 5 người, mỗi người dành 20 giờ m�
 
 #### Biện pháp tối ưu chi phí
 
-- **OCR và giọng đọc trên thiết bị.** Chạy Tesseract trong trình duyệt và sử dụng giọng đọc của thiết bị khi có sẵn. Tính riêng chi phí giọng Google Cloud tùy chọn.
-- **Bộ nhớ đệm.** Lưu kết quả tìm thấy và không tìm thấy trong DynamoDB để giảm số lần gọi nguồn dữ liệu. Service worker lưu giao diện PWA và tài nguyên OCR đã tải để giảm lưu lượng tải lại.
-- **Giới hạn sử dụng.** Dùng DynamoDB theo nhu cầu và Lambda ARM64, đồng thời áp dụng giới hạn tốc độ API, số lượt Lambda chạy đồng thời và hạn mức trong ứng dụng.
-- **Lưu nhật ký và dọn môi trường thử nghiệm.** Giữ nhật ký production trong 14 ngày. Kiểm tra stack thử nghiệm và gói triển khai trong S3 đã được xóa sau khi thử trên điện thoại.
+- **OCR và giọng đọc trên thiết bị.** Cho Tesseract chạy trong trình duyệt, dùng speech synthesis của thiết bị nếu khả dụng. Báo giá riêng phần giọng Google Cloud nếu bật.
+- **Bộ nhớ đệm.** Giữ cả kết quả tra cứu thành công và không có kết quả trong DynamoDB để hạn chế gọi lại nguồn. Service worker lưu PWA shell và tài nguyên OCR nhằm tránh tải lặp.
+- **Giới hạn sử dụng.** Quản lý nhu cầu bằng DynamoDB on-demand, Lambda ARM64, API throttling, reserved concurrency và quota của ứng dụng.
+- **Lưu nhật ký và dọn môi trường thử nghiệm.** Duy trì log production 14 ngày và xác nhận stack thử cùng các tệp S3 được dọn sau khi kiểm tra điện thoại.
 
 #### Kiểm soát ngân sách
 
-- **Mục tiêu chi phí AWS.** Ngân sách AWS trong Proposal là **200 USD cho 90 ngày**, trước khi trừ credit. Theo dõi riêng giọng đọc Google Cloud tùy chọn, thiết bị, các buổi thử nghiệm với người dùng và chi phí nhân sự có thù lao nếu phát sinh.
-- **Theo dõi.** Phân công người theo dõi hóa đơn. Cấu hình cảnh báo chi phí thực tế và dự báo qua AWS Budgets, đối chiếu mức sử dụng qua Cost Explorer hoặc dữ liệu thanh toán xuất ra. Theo dõi riêng hóa đơn Google Cloud nếu bật giọng đọc đám mây. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
-- **Duyệt dự toán.** Dùng số liệu thử nghiệm để ước tính ba mức tải thấp, dự kiến và cao. Cộng phí production và thử nghiệm trên AWS, kiểm tra hạn mức, credit, phí hỗ trợ và thuế áp dụng, sau đó cộng phần Google Cloud và chi phí thực hiện đã được duyệt để tính tổng dự án.
+- **Mục tiêu chi phí AWS.** Đặt mức chi AWS **200 USD cho 90 ngày** trong Proposal, chưa khấu trừ credit. Hạch toán tách biệt Google Cloud tùy chọn, thiết bị, buổi thử với người dùng và nhân công có trả phí nếu có.
+- **Theo dõi.** Chỉ định người phụ trách billing. Tạo cảnh báo chi phí đã phát sinh và dự báo trong AWS Budgets, rồi xem lại Cost Explorer hoặc bản xuất billing. Nếu bật cloud speech, theo dõi cả Google Cloud. [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- **Duyệt dự toán.** Dựa trên số liệu pilot để lập ba kịch bản sử dụng thấp, thông thường và cao. Cộng phí AWS của production và trial, xác minh allowance, credit, hỗ trợ và thuế, rồi tính thêm Google Cloud cùng khoản triển khai đã được chấp thuận.
 
 <details>
 <summary>Đơn giá và cách tính chi tiết</summary>
 
-Các đơn giá công khai dưới đây tính bằng USD tại **Asia Pacific (Singapore), `ap-southeast-1`**, vùng mặc định của CDK, đối chiếu ngày **29/11/2026**. [AWS Pricing Calculator](https://calculator.aws/)
+Các mức giá công khai này được ghi bằng USD tại **Asia Pacific (Singapore), `ap-southeast-1`**, region mặc định trong CDK, kiểm tra vào **29/11/2026**. [AWS Pricing Calculator](https://calculator.aws/)
 
 ##### Chi phí production
 
@@ -160,9 +160,9 @@ Các đơn giá công khai dưới đây tính bằng USD tại **Asia Pacific (
 | S3 cho gói triển khai | Standard từ 0,025 USD/GB-tháng. PUT/COPY/POST/LIST giá 0,005 USD/1.000 lượt, GET và hầu hết yêu cầu khác giá 0,0004 USD/1.000 lượt. | Tính phần lưu gói mã qua CDK bootstrap, lượt tải gói lên/xuống và các bản ZIP còn giữ. Phân bổ phần sử dụng nếu bucket bootstrap dùng chung. Ảnh nhãn được xử lý trên trình duyệt. [Bảng giá AWS](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-southeast-1/index.json) · [CDK bootstrap](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html) |
 | IAM, AWS CDK và CloudFormation | Không có phí dịch vụ riêng cho vai trò thực thi, công cụ CDK và việc CloudFormation dùng các loại tài nguyên AWS gốc trong các stack này | Tính chi phí tài nguyên được tạo và gói triển khai ở từng dòng tương ứng. [IAM](https://aws.amazon.com/iam/faqs/) · [Giá CloudFormation](https://aws.amazon.com/cloudformation/pricing/) |
 
-**Ví dụ tính được từ giả định trong repo.** Dùng kịch bản minh họa 100.000 yêu cầu/tháng và thời gian chạy Lambda trung bình được tính phí là 250 ms. Ví dụ coi đây là 100.000 đơn vị HTTP API tính phí, mỗi yêu cầu gọi Lambda một lần. Ở cấu hình 256 MiB, tổng thời lượng quy đổi là 6.250 GB-giây. Phí yêu cầu API Gateway là 0,125 USD, phí lượt gọi Lambda là 0,020 USD và phí thực thi Lambda khoảng 0,0833 USD. Cộng ba khoản được **khoảng 0,23 USD/tháng hoặc 0,69 USD cho ba tháng giống nhau** trước khi áp dụng hạn mức miễn phí, credit và thuế. Đây là tổng riêng của yêu cầu và tính toán. Cần đo DynamoDB, CloudWatch, lưu lượng ra và gói triển khai trước khi chốt tổng production. Kịch bản Lambda 128 MiB trong repo thuộc cấu hình trước khi production tách ba hàm. [Giả định đầu vào](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/finops/ASSUMPTIONS.md)
+**Ví dụ có thể tái lập.** Dựa theo giả định minh họa trong repo: 100.000 request mỗi tháng và Lambda có thời lượng trung bình được tính phí 250 ms. Mỗi request được tính là một HTTP API unit chịu phí và một lượt gọi Lambda. Với cấu hình 256 MiB, tổng thời lượng tương đương 6.250 GB-giây. API Gateway tiêu tốn 0,125 USD, lượt gọi Lambda 0,020 USD và phần compute Lambda khoảng 0,0833 USD. Tổng ba dòng là **xấp xỉ 0,23 USD/tháng hoặc 0,69 USD trong ba tháng tương tự**, chưa trừ allowance, credit hay thuế. Đây chỉ là phí request và compute; cần đo DynamoDB, CloudWatch, data transfer và asset triển khai để ước tính production đầy đủ. Ví dụ Lambda 128 MiB trước đây trong repo được lập trước khi tách ba hàm production. [Giả định đầu vào](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/finops/ASSUMPTIONS.md)
 
-Trong lần chạy Site handler trên máy với gzip, bộ OCR và mô hình tiếng Việt trả tổng cộng 2.204.518 byte. Ở bậc truyền dữ liệu tính phí đầu tiên, 1.000 lần tải như vậy tốn khoảng 0,25 USD cho riêng hai nội dung phản hồi đó. Dùng số liệu mạng của pilot để tính cả trang, các lần truy cập lặp lại và âm thanh.
+Khi chạy Site handler local có gzip, bộ OCR cùng model tiếng Việt trả tổng cộng 2.204.518 byte. Theo bậc data transfer tính phí đầu, 1.000 lượt tải hai phần này vào khoảng 0,25 USD. Để tính đủ trang, lượt truy cập sau đó và âm thanh, cần dùng số liệu mạng từ pilot.
 
 ##### Giọng đọc tùy chọn và môi trường thử nghiệm
 
@@ -172,7 +172,7 @@ Trong lần chạy Site handler trên máy với gzip, bộ OCR và mô hình ti
 | Google Cloud Text-to-Speech | Adapter dùng giọng `vi-VN-Neural2-A`. Tính 16 USD/triệu ký tự chịu phí theo bảng giá Neural2 và xác nhận riêng hạn mức miễn phí của Google. Mã giới hạn 5 lượt/phút, 100 lượt/ngày UTC và 4.500 byte UTF-8/yêu cầu. Đây là giới hạn theo lượt và byte. Google tính phí theo ký tự. Phí Lambda Speech, ghi bộ đếm, đọc secret và truyền âm thanh thuộc các dòng AWS. [Bảng giá Google](https://cloud.google.com/text-to-speech/pricing) · [Adapter giọng đọc](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/backend/src/labelvoice/google_tts.py) |
 | Thử nghiệm HTTPS ngắn hạn | Tính theo mỗi lần chạy, gồm yêu cầu HTTP, một Lambda ARM64 128 MiB, DynamoDB theo nhu cầu, log API và Lambda, lưu lượng ra và gói ZIP tạm trên S3. Log API giữ 3 ngày và log Lambda giữ 7 ngày. Chế độ kiểm tra bằng điện thoại tự kích hoạt dọn dẹp sau 30 phút. Tính cả thời gian dựng và dọn môi trường, rồi kiểm tra stack, ZIP và bucket đã được xóa. [Stack thử nghiệm](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/infra/cdk/lib/labelvoice-trial-stack.js) · [Script thử nghiệm](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/scripts/aws_trial.sh) |
 
-Tính lưu lượng tải PWA và tài nguyên OCR trong các dòng chi phí AWS. Kiểm tra điều khoản, cách ghi nguồn và hạn mức Open Food Facts trước khi chạy production. Ghi chi phí mua hoặc mượn thiết bị, chi phí mạng và khoản hỗ trợ người tham gia đã duyệt vào ngân sách thực hiện. Dùng lưu lượng đo theo từng tháng để dự báo dài hạn.
+Đưa lưu lượng phân phối PWA và OCR vào các khoản AWS. Trước production, rà soát điều khoản sử dụng, attribution và hạn mức Open Food Facts. Trong ngân sách triển khai, ghi riêng phí mua/mượn thiết bị, kết nối mạng và hỗ trợ người tham gia đã được duyệt. Dựa trên traffic thực đo mỗi tháng để dự báo xa hơn.
 
 </details>
 

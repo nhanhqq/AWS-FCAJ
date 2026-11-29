@@ -7,9 +7,9 @@ pre: " <b> 5.5.3 </b> "
 
 ## 1. Prepare the session
 
-Use the production HTTPS URL or an active `phone` session. Keep trial work on fixtures and sample labels. For production, choose real packages for comparison. Record phone model, OS, browser, network, installation state and source commit.
+Open the production HTTPS address or a running `phone` session. In trial, work with fixtures and sample labels; for production, compare against real packages. Log the phone model, OS, browser, network, PWA installation state and source commit.
 
-Prepare a clear image, a curved/reflective label, and a barcode missing from the current data source. Agree with participants how to stop and what observations will be recorded.
+Bring one clear photo, one curved or reflective package and a barcode that has no entry in the active data source. Before testing, tell participants how they can stop and agree on the observations to capture.
 
 ## 2. Camera and manual entry
 
@@ -19,27 +19,27 @@ Prepare a clear image, a curved/reflective label, and a barcode missing from the
 4. Revoke camera permission and inspect recovery feedback.
 5. Enter the barcode manually and continue.
 
-Record focus problems, recognition time and assistance.
+Note any focusing difficulties, time to recognize the barcode and help the participant needed.
 
 ## 3. OCR and speech
 
-Run OCR on both images. Record selected region, duration, errors and corrections. Check whether the participant recognizes the unverified label.
+Process both photos with OCR and note the crop, processing time, mistakes and edits. Confirm whether the participant notices the unverified status.
 
-Listen through the physical phone speaker, then pause, resume and repeat. Assess Vietnamese pronunciation, numbers, nutrition units and ingredient names. Try speed and large-text controls.
+Play audio through the phone speaker and test pause, resume and replay. Evaluate Vietnamese pronunciation, numbers, nutrition measurements and ingredient names; also try the speed and large-text settings.
 
 > **Image to add LV-20**  
 > Capture phone OCR selection/review plus the device and timing record. Suggested file `5-5-device-ocr.png`.
 
 ## 4. PWA and offline
 
-1. Load the website online and run OCR to fetch assets.
+1. While online, open the site and run OCR so its assets are downloaded.
 2. Install, close and reopen the PWA from the home screen.
 3. Enable airplane mode and select the prepared image.
 4. Check OCR using cached resources and the available device voice.
 5. Try product lookup and inspect network-required feedback.
-6. Restore the connection and repeat lookup.
+6. Reconnect and perform the lookup again.
 
-On desktop, inspect **Application → Manifest**, **Service Workers** and **Cache Storage**. Record physical-phone outcomes by model.
+On desktop, use **Application → Manifest**, **Service Workers** and **Cache Storage** for inspection. Keep each physical-phone result associated with its device model.
 
 > **Image to add LV-21**  
 > Capture manifest/service worker and offline lookup feedback. Suggested file `5-5-pwa-offline.png`.
@@ -68,6 +68,6 @@ On desktop, inspect **Application → Manifest**, **Service Workers** and **Cach
 | Install and reopen PWA | Enter model | Pass/fail | Seconds | Errors |
 | Offline and network recovery | Enter model | Pass/fail | Seconds | Feedback |
 
-**Checkpoint** is device-specific task evidence, supplied screenshots, and an issue list for rollout review.
+**Checkpoint** consists of device-specific task records, the requested screenshots and a list of issues for the rollout review.
 
 [Repository phone and participant plan](https://github.com/nhanhqq/LabelVoice/blob/ac13457658214a346d6437fe648685a0287fbfbb/docs/PHONE_AND_PRODUCT_VALIDATION_PLAN.md)

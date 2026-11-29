@@ -1,36 +1,36 @@
 ---
 title: "Upload file trực tiếp lên Amazon S3: Làm thế nào để giảm tải Backend mà vẫn đảm bảo bảo mật?"
 menuTitle: "S3 Presigned URL"
-description: "Tải tệp trực tiếp lên Amazon S3 bằng Presigned URL, giảm tải backend và kiểm soát quyền truy cập."
+description: "Dùng Presigned URL để tải tệp thẳng lên Amazon S3, giảm tải backend và quản lý quyền truy cập."
 weight: 2
-author: "Dang Nguyen Huu Duc"
+author: "Hoang Quang Nhan"
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
 
-**Tác giả:** Dang Nguyen Huu Duc
+**Tác giả:** Hoang Quang Nhan
 
-Trong quá trình tìm hiểu kiến trúc Cloud, mình nhận thấy một vấn đề khá thú vị: backend không nhất thiết phải trực tiếp tiếp nhận tất cả dữ liệu mà người dùng gửi lên hệ thống.
+Khi tìm hiểu kiến trúc Cloud, mình nhận ra backend không phải lúc nào cũng cần nhận trực tiếp toàn bộ dữ liệu người dùng tải lên.
 
-Ví dụ, một ứng dụng cho phép người dùng tải ảnh, video hoặc tài liệu PDF. Theo cách triển khai truyền thống, file sẽ được gửi từ frontend đến backend, sau đó backend tiếp tục chuyển file đến hệ thống lưu trữ.
+Chẳng hạn, ứng dụng có thể nhận ảnh, video hoặc PDF. Với cách làm truyền thống, frontend gửi tệp đến backend, rồi backend chuyển tiếp tệp sang nơi lưu trữ.
 
-Cách làm này khá dễ triển khai, nhưng khi kích thước file và số lượng người dùng tăng lên, backend sẽ phải dành nhiều tài nguyên chỉ để trung chuyển dữ liệu.
+Phương án này dễ triển khai, song khi tệp lớn dần và lượng người dùng tăng, backend phải tiêu tốn thêm tài nguyên để làm nhiệm vụ trung chuyển.
 
-Amazon S3 Presigned URL là một giải pháp giúp chúng ta thay đổi cách tiếp cận bài toán này.
+Amazon S3 Presigned URL đem đến một cách xử lý khác cho bài toán đó.
 
 ## 1. Presigned URL hoạt động như thế nào?
 
-Presigned URL là một đường dẫn được ký bằng thông tin xác thực AWS, cho phép người sở hữu đường dẫn thực hiện một thao tác nhất định trên Amazon S3 trong khoảng thời gian giới hạn.
+Presigned URL được ký bằng thông tin xác thực AWS và cho phép người có URL thực hiện một thao tác cụ thể trên Amazon S3 trong thời hạn nhất định.
 
-Điều thú vị là người dùng không cần sở hữu tài khoản AWS hoặc AWS Access Key để upload file.
+Người dùng có thể upload file mà không cần tài khoản AWS hay AWS Access Key.
 
-Backend chỉ cần kiểm tra quyền của người dùng, sau đó tạo một đường dẫn upload tạm thời thông qua AWS SDK.
+Backend xác thực quyền truy cập rồi dùng AWS SDK tạo URL upload có thời hạn.
 
-Người dùng có thể sử dụng đường dẫn này để gửi file trực tiếp đến S3, trong khi bucket vẫn có thể duy trì trạng thái private.
+Sau đó người dùng gửi file trực tiếp đến S3 bằng URL này, còn bucket vẫn được giữ private.
 
 ## 2. Thay đổi luồng upload trong kiến trúc hệ thống
 
-Một kiến trúc Serverless sử dụng Presigned URL có thể hoạt động như sau:
+Trong kiến trúc Serverless, quy trình dùng Presigned URL có thể diễn ra như sau:
 
 1. Người dùng đăng nhập và lựa chọn file cần upload.
 
@@ -44,15 +44,15 @@ Một kiến trúc Serverless sử dụng Presigned URL có thể hoạt động
 
 6. Sau khi file được lưu thành công, S3 Event Notification có thể kích hoạt một Lambda khác để kiểm tra file, xử lý ảnh hoặc cập nhật thông tin vào database.
 
-Trong kiến trúc này, backend đóng vai trò cấp quyền và điều phối, thay vì trở thành nơi trung chuyển toàn bộ nội dung file.
+Với cách này, backend kiểm tra quyền và điều phối luồng upload thay vì vận chuyển toàn bộ dữ liệu tệp.
 
-Đây cũng là một ví dụ khá rõ về việc phân tách Control Plane và Data Plane trong thiết kế ứng dụng Cloud.
+Mô hình trên cũng minh họa việc tách Control Plane khỏi Data Plane khi thiết kế ứng dụng Cloud.
 
 {{< blog-figure src="images/3-Blog/3.2-Blog2/s3-presigned-url-architecture.png" alt="Luồng truyền thống gửi tệp qua backend; luồng Presigned URL nhận URL từ backend rồi dùng HTTP PUT gửi tệp trực tiếp đến S3 private." caption="Hình 2. So sánh luồng tải tệp qua backend với luồng tải trực tiếp lên Amazon S3 bằng Presigned URL." >}}
 
 ## 3. Presigned URL có thực sự an toàn không?
 
-Presigned URL giúp tránh việc cung cấp AWS Credentials cho người dùng, nhưng điều đó không có nghĩa là hệ thống tự động trở nên an toàn.
+Presigned URL không để lộ AWS Credentials cho người dùng, nhưng chỉ sử dụng URL này chưa đủ để bảo đảm an toàn cho ứng dụng.
 
 Có một số nguyên tắc mình cho rằng cần được chú ý:
 
@@ -66,35 +66,35 @@ Có một số nguyên tắc mình cho rằng cần được chú ý:
 
 - **Kiểm tra file sau khi upload:** Không nên tin tưởng hoàn toàn vào tên file hoặc `Content-Type` do frontend cung cấp.
 
-Một điểm đặc biệt cần lưu ý là Presigned URL không mặc định chỉ được sử dụng một lần. Người sở hữu URL có thể tiếp tục sử dụng nó trong thời gian còn hiệu lực.
+Mặc định, Presigned URL không giới hạn một lần sử dụng. Bất kỳ ai có URL đều có thể dùng lại cho đến khi URL hết hạn.
 
-Nếu hệ thống cần ngăn việc ghi đè, có thể xem xét Conditional Writes với header `If-None-Match: *` và chính sách bucket phù hợp. Header này cần được đưa vào yêu cầu đã ký và gửi nhất quán khi upload.
+Để tránh ghi đè dữ liệu, có thể dùng Conditional Writes cùng header `If-None-Match: *` và bucket policy phù hợp. Header phải nằm trong phần ký và được gửi giống nhau khi upload.
 
 ## 4. Một số vấn đề có thể gặp khi triển khai
 
 ### Lỗi CORS
 
-Nếu frontend và S3 thuộc hai origin khác nhau, trình duyệt có thể chặn yêu cầu upload. Khi đó, cần cấu hình CORS trên S3 để cho phép origin, HTTP method và các header cần thiết. CORS không thay thế cơ chế xác thực và phân quyền truy cập bucket.
+Khi frontend và S3 khác origin, trình duyệt có thể từ chối request upload. Hãy cấu hình CORS trên S3 để cho phép origin, HTTP method và header cần dùng. CORS không thay cho xác thực hay quyền truy cập bucket.
 
 ### Lỗi `SignatureDoesNotMatch`
 
-Có thể xuất hiện khi URL bị thay đổi hoặc các header đã ký không khớp với request thực tế.
+Lỗi này thường xảy ra nếu URL bị chỉnh sửa hoặc header của request thực tế không trùng với phần đã ký.
 
 ### File quá lớn
 
-Đối với video hoặc tài liệu có kích thước lớn, có thể kết hợp Presigned URL với S3 Multipart Upload để chia file thành nhiều phần, hỗ trợ việc truyền lại các phần bị lỗi.
+Với video hay tài liệu lớn, có thể kết hợp Presigned URL và S3 Multipart Upload để chia tệp thành nhiều phần và gửi lại riêng phần nào bị lỗi.
 
 ### Giới hạn kích thước
 
-Nếu cần áp đặt giới hạn kích thước file trước khi S3 chấp nhận upload, có thể cân nhắc Presigned POST với điều kiện `content-length-range`. Chỉ kiểm tra kích thước do frontend khai báo là chưa đủ.
+Nếu cần để S3 kiểm soát giới hạn kích thước ngay khi nhận tệp, hãy cân nhắc Presigned POST kèm điều kiện `content-length-range`. Không nên chỉ dựa vào kích thước frontend cung cấp.
 
 ## 5. Góc nhìn về tối ưu kiến trúc
 
-Điều mình thích ở Presigned URL không chỉ nằm ở khả năng upload file mà còn ở tư duy thiết kế đằng sau nó.
+Presigned URL hấp dẫn mình không chỉ vì chức năng tải tệp, mà còn bởi cách tiếp cận kiến trúc mà nó thể hiện.
 
-Thay vì mở rộng backend để tiếp nhận ngày càng nhiều dữ liệu, chúng ta có thể xem xét việc loại bỏ những công việc không cần thiết khỏi backend ngay từ đầu.
+Thay vì liên tục tăng quy mô backend để gánh thêm lưu lượng, trước hết có thể xác định phần việc nào không nhất thiết phải đi qua backend.
 
-Đối với các ứng dụng quản lý tài liệu, thương mại điện tử, nền tảng AI xử lý ảnh hoặc hệ thống lưu trữ video, đây là một phương án đáng cân nhắc để giảm tải thành phần xử lý request và tận dụng khả năng mở rộng của Amazon S3.
+Với hệ thống quản lý tài liệu, thương mại điện tử, xử lý ảnh bằng AI hoặc lưu trữ video, cách làm này giúp giảm việc cho backend và tận dụng khả năng mở rộng của Amazon S3.
 
 ## Tài liệu tham khảo
 
