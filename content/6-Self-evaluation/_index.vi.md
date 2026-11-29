@@ -5,11 +5,11 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-Trong thời gian thực tập FCJ Cloud Intern tại Amazon Web Services Vietnam từ ngày 08/09/2026 đến 31/12/2026, em đánh giá tiến bộ dựa trên khả năng áp dụng kiến thức vào công việc. Ở Week 5, em tham gia xây dựng kiến trúc Proposal, thực hành chuyển VM qua Amazon S3 để tạo AMI và tìm hiểu tự động hóa EC2 với IAM Role, Lambda, EventBridge. Đến Week 8, em thử áp dụng quyền least privilege theo tag, triển khai template CloudFormation, đồng thời góp sức xây dựng và kiểm thử Workshop.
+Trong thời gian thực tập FCJ Cloud Intern tại Amazon Web Services Vietnam từ ngày 08/09/2026 đến 30/11/2026, em đánh giá tiến bộ dựa trên khả năng áp dụng kiến thức vào công việc. Ở Week 5, em tham gia xây dựng kiến trúc Proposal, thực hành chuyển VM qua Amazon S3 để tạo AMI và tìm hiểu tự động hóa EC2 với IAM Role, Lambda, EventBridge. Đến Week 8, em thử áp dụng quyền least privilege theo tag, triển khai template CloudFormation, đồng thời góp sức xây dựng và kiểm thử Workshop.
 
 Các nhiệm vụ này giúp em tự tin hơn khi làm theo quy trình cloud và phối hợp để hoàn thành sản phẩm chung. Chúng cũng cho em thấy những điểm cần rèn luyện: em có thể hoàn thành lab khi được hướng dẫn, nhưng cần tự thực hành nhiều hơn để xử lý sự cố lạ và trình bày cơ sở của lựa chọn thiết kế hay quyền truy cập. Vì vậy, em tự xếp kiến thức chuyên môn ở mức Trung bình; các mặt kỷ luật, hợp tác, ứng xử chuyên nghiệp và đóng góp cho dự án có kết quả tốt hơn.
 
-Bảng sau tổng hợp phần tự đánh giá của em trong kỳ thực tập từ ngày 08/09 đến 31/12/2026:
+Bảng sau tổng hợp phần tự đánh giá của em trong kỳ thực tập từ ngày 08/09 đến 30/11/2026:
 
 | STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
 | --- | --- | --- |:---:|:---:|:---:|

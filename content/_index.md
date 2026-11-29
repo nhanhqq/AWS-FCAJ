@@ -23,7 +23,7 @@ chapter: false
 
 &emsp; **Internship Position:** FCJ Cloud Intern
 
-&emsp; **Internship Duration:** From 08/09/2026 to 31/12/2026
+&emsp; **Internship Duration:** From 08/09/2026 to 30/11/2026
 
 <img src="/images/citations.jpg" alt="Hoang Quang Nhan profile picture" width="300">
 
