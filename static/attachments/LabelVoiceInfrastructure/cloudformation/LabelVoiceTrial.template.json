@@ -1,0 +1,556 @@
+{
+ "Description": "Temporary HTTPS LabelVoice website/API smoke test; public synthetic fixture only.",
+ "Resources": {
+  "TrialDataF25DFF30": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "pk",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "pk",
+      "KeyType": "HASH"
+     }
+    ],
+    "SSESpecification": {
+     "SSEEnabled": true
+    },
+    "Tags": [
+     {
+      "Key": "DataClass",
+      "Value": "Synthetic"
+     },
+     {
+      "Key": "Lifecycle",
+      "Value": "TemporaryTrial"
+     },
+     {
+      "Key": "Project",
+      "Value": "LabelVoice"
+     }
+    ],
+    "TimeToLiveSpecification": {
+     "AttributeName": "expiresAt",
+     "Enabled": true
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/TrialData/Resource"
+   }
+  },
+  "HandlerLogs6FD01908": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/aws/lambda/LabelVoiceTrialHandler",
+    "RetentionInDays": 7,
+    "Tags": [
+     {
+      "Key": "DataClass",
+      "Value": "Synthetic"
+     },
+     {
+      "Key": "Lifecycle",
+      "Value": "TemporaryTrial"
+     },
+     {
+      "Key": "Project",
+      "Value": "LabelVoice"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/HandlerLogs/Resource"
+   }
+  },
+  "HandlerExecutionRole0221CB99": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Description": "LabelVoice temporary trial handler role.",
+    "Tags": [
+     {
+      "Key": "DataClass",
+      "Value": "Synthetic"
+     },
+     {
+      "Key": "Lifecycle",
+      "Value": "TemporaryTrial"
+     },
+     {
+      "Key": "Project",
+      "Value": "LabelVoice"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/HandlerExecutionRole/Resource"
+   }
+  },
+  "HandlerExecutionRoleDefaultPolicy5D477B1D": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "HandlerLogs6FD01908",
+            "Arn"
+           ]
+          },
+          ":*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:PutItem",
+        "dynamodb:DeleteItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "TrialDataF25DFF30",
+          "Arn"
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "HandlerExecutionRoleDefaultPolicy5D477B1D",
+    "Roles": [
+     {
+      "Ref": "HandlerExecutionRole0221CB99"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/HandlerExecutionRole/DefaultPolicy/Resource"
+   }
+  },
+  "LookupHandler5950B7B5": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "arm64"
+    ],
+    "Code": {
+     "S3Bucket": "labelvoice-template-example",
+     "S3Key": "labelvoice-trial-lambda.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "DATA_TABLE": {
+       "Ref": "TrialDataF25DFF30"
+      },
+      "APP_MODE": "aws-synthetic-trial",
+      "DAILY_LOOKUP_LIMIT": "100",
+      "LABELVOICE_OFF_ENABLED": "false",
+      "LABELVOICE_OFF_CONTACT_EMAIL": "",
+      "LABELVOICE_OFF_BASE_URL": "https://world.openfoodfacts.net",
+      "OFF_MAX_PER_MINUTE": "10",
+      "OFF_MAX_PER_DAY": "25",
+      "OFF_CACHE_TTL_SECONDS": "604800",
+      "OFF_NEGATIVE_TTL_SECONDS": "21600"
+     }
+    },
+    "FunctionName": "LabelVoiceTrialHandler",
+    "Handler": "labelvoice.aws_web_handler.handler",
+    "LoggingConfig": {
+     "LogGroup": {
+      "Ref": "HandlerLogs6FD01908"
+     }
+    },
+    "MemorySize": 128,
+    "Role": {
+     "Fn::GetAtt": [
+      "HandlerExecutionRole0221CB99",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.14",
+    "Tags": [
+     {
+      "Key": "DataClass",
+      "Value": "Synthetic"
+     },
+     {
+      "Key": "Lifecycle",
+      "Value": "TemporaryTrial"
+     },
+     {
+      "Key": "Project",
+      "Value": "LabelVoice"
+     }
+    ],
+    "Timeout": 3
+   },
+   "DependsOn": [
+    "HandlerExecutionRoleDefaultPolicy5D477B1D",
+    "HandlerExecutionRole0221CB99"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/LookupHandler/Resource"
+   }
+  },
+  "ApiAccessLogsE9DF007D": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/aws/apigateway/LabelVoiceTrial",
+    "RetentionInDays": 3,
+    "Tags": [
+     {
+      "Key": "DataClass",
+      "Value": "Synthetic"
+     },
+     {
+      "Key": "Lifecycle",
+      "Value": "TemporaryTrial"
+     },
+     {
+      "Key": "Project",
+      "Value": "LabelVoice"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/ApiAccessLogs/Resource"
+   }
+  },
+  "HttpApi": {
+   "Type": "AWS::ApiGatewayV2::Api",
+   "Properties": {
+    "Description": "Temporary HTTPS website and read-only API over synthetic test data.",
+    "Name": "LabelVoiceTrial",
+    "ProtocolType": "HTTP",
+    "Tags": {
+     "DataClass": "Synthetic",
+     "Lifecycle": "TemporaryTrial",
+     "Project": "LabelVoice"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/HttpApi"
+   }
+  },
+  "LambdaIntegration": {
+   "Type": "AWS::ApiGatewayV2::Integration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "HttpApi"
+    },
+    "IntegrationMethod": "POST",
+    "IntegrationType": "AWS_PROXY",
+    "IntegrationUri": {
+     "Fn::GetAtt": [
+      "LookupHandler5950B7B5",
+      "Arn"
+     ]
+    },
+    "PayloadFormatVersion": "2.0",
+    "TimeoutInMillis": 3000
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/LambdaIntegration"
+   }
+  },
+  "WebRootRoute": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "HttpApi"
+    },
+    "AuthorizationType": "NONE",
+    "RouteKey": "GET /",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "LambdaIntegration"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/WebRootRoute"
+   }
+  },
+  "WebAssetProxyRoute": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "HttpApi"
+    },
+    "AuthorizationType": "NONE",
+    "RouteKey": "GET /{proxy+}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "LambdaIntegration"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/WebAssetProxyRoute"
+   }
+  },
+  "WebIndexRoute": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "HttpApi"
+    },
+    "AuthorizationType": "NONE",
+    "RouteKey": "GET /index.html",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "LambdaIntegration"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/WebIndexRoute"
+   }
+  },
+  "WebStylesRoute": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "HttpApi"
+    },
+    "AuthorizationType": "NONE",
+    "RouteKey": "GET /styles.css",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "LambdaIntegration"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/WebStylesRoute"
+   }
+  },
+  "WebScriptRoute": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "HttpApi"
+    },
+    "AuthorizationType": "NONE",
+    "RouteKey": "GET /app.js",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "LambdaIntegration"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/WebScriptRoute"
+   }
+  },
+  "HealthRoute": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "HttpApi"
+    },
+    "AuthorizationType": "NONE",
+    "RouteKey": "GET /v1/health",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "LambdaIntegration"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/HealthRoute"
+   }
+  },
+  "ProductRoute": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "HttpApi"
+    },
+    "AuthorizationType": "NONE",
+    "RouteKey": "GET /v1/products/{gtin}",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "LambdaIntegration"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/ProductRoute"
+   }
+  },
+  "HttpApiInvokePermission": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "LookupHandler5950B7B5",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceAccount": {
+     "Ref": "AWS::AccountId"
+    },
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:ap-southeast-1:111111111111:",
+       {
+        "Ref": "HttpApi"
+       },
+       "/*/*/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/HttpApiInvokePermission"
+   }
+  },
+  "DefaultStage": {
+   "Type": "AWS::ApiGatewayV2::Stage",
+   "Properties": {
+    "AccessLogSettings": {
+     "DestinationArn": {
+      "Fn::GetAtt": [
+       "ApiAccessLogsE9DF007D",
+       "Arn"
+      ]
+     },
+     "Format": "{\"requestId\":\"$context.requestId\",\"routeKey\":\"$context.routeKey\",\"status\":\"$context.status\",\"responseLength\":\"$context.responseLength\"}"
+    },
+    "ApiId": {
+     "Ref": "HttpApi"
+    },
+    "AutoDeploy": true,
+    "DefaultRouteSettings": {
+     "ThrottlingBurstLimit": 5,
+     "ThrottlingRateLimit": 2
+    },
+    "StageName": "$default",
+    "Tags": {
+     "DataClass": "Synthetic",
+     "Lifecycle": "TemporaryTrial",
+     "Project": "LabelVoice"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/DefaultStage"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/02OQWvDMAyFf0vujhZStp3bwsZgsJKMXYdiu0GNY4XYbgjG/33EobDT+yQ98V4N9eszVAUurpRqKA11EFuPchC4uN+oVosjqw7iN3ZGi/PVZkjCcO8gfnL/PnOYtsODkyAcITa8+7Ne2JBct3GnJNwBTkEO2p/QaWFw7BRCfAtWemK7Of/zRc8jOUdsk8CJevR6wfVeQzxf7XGizfNhve5nfLw0HHwu0HrsdUqi0Y7DLPPuK/gp+CQsKw0393SvX+AAVXFzROUcrKdRQ7OrqKCCqphy8R80pHIGHBfXsgkbuz/x5dJPSAEAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "LabelVoiceTrial/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ApiUrl": {
+   "Value": {
+    "Fn::GetAtt": [
+     "HttpApi",
+     "ApiEndpoint"
+    ]
+   }
+  },
+  "DataTableName": {
+   "Value": {
+    "Ref": "TrialDataF25DFF30"
+   }
+  },
+  "TrialDailyLookupLimit": {
+   "Value": "100"
+  }
+ }
+}

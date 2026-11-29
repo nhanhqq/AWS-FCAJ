@@ -47,6 +47,8 @@ LabelVoice distributes work between the browser and a serverless backend. The di
 
 ![LabelVoice architecture](/images/2-Proposal/labelvoice-architecture.jpg)
 
+The diagram uses AWS Architecture Icons and separates the AWS Cloud/Region boundaries, production and trial resources, local processing, and external providers. The attached bundle includes a synthesized trial CloudFormation template, the CDK production/trial definitions, a deployment script and cost-estimation inputs. [Download infrastructure and deployment files (ZIP)](/attachments/LabelVoiceInfrastructure.zip) · [CloudFormation trial template](/attachments/LabelVoiceInfrastructure/cloudformation/LabelVoiceTrial.template.json) · [Bundle guide](/attachments/LabelVoiceInfrastructure/README.md) · [Production stack source](/attachments/LabelVoiceInfrastructure/infra/cdk/lib/labelvoice-production-stack.js) · [Trial deployment script](/attachments/LabelVoiceInfrastructure/scripts/aws_trial.sh)
+
 #### AWS Services Used
 
 | Service | Function |
@@ -116,7 +118,9 @@ Section 6 uses a 90-day period to plan AWS spending. At the start of the pilot, 
 
 ---
 
-### 6. Budget Estimation
+### 6. COST: Budget Estimation
+
+The estimate states a **US$200 AWS target for 90 days**, with a reproducible partial estimate of approximately **US$0.23 per month** under the stated request assumptions. Download the FinOps script and inputs from the [infrastructure bundle](/attachments/LabelVoiceInfrastructure.zip), or view the [estimation script](/attachments/LabelVoiceInfrastructure/scripts/finops/estimate.py) and [assumptions](/attachments/LabelVoiceInfrastructure/scripts/finops/ASSUMPTIONS.md).
 
 #### Resource Investment Time Estimation
 

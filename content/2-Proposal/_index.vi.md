@@ -47,6 +47,8 @@ LabelVoice thực hiện một phần xử lý trong trình duyệt và phần c
 
 ![Sơ đồ kiến trúc LabelVoice](/images/2-Proposal/labelvoice-architecture.jpg)
 
+Sơ đồ dùng AWS Architecture Icons, thể hiện ranh giới AWS Cloud/Region, phân tách tài nguyên production và trial, xử lý local cùng các nhà cung cấp bên ngoài. Gói đính kèm có template CloudFormation trial đã synth, định nghĩa stack production/trial bằng CDK, script triển khai và dữ liệu ước tính chi phí. [Tải bộ hạ tầng và script (ZIP)](/attachments/LabelVoiceInfrastructure.zip) · [Template CloudFormation trial](/attachments/LabelVoiceInfrastructure/cloudformation/LabelVoiceTrial.template.json) · [Hướng dẫn trong gói](/attachments/LabelVoiceInfrastructure/README.md) · [Mã stack production](/attachments/LabelVoiceInfrastructure/infra/cdk/lib/labelvoice-production-stack.js) · [Script triển khai trial](/attachments/LabelVoiceInfrastructure/scripts/aws_trial.sh)
+
 #### Các dịch vụ AWS sử dụng
 
 | Dịch vụ | Chức năng |
@@ -116,7 +118,9 @@ Khoảng 90 ngày trong mục 6 chỉ dùng để dự trù ngân sách AWS. Khi
 
 ---
 
-### 6. Ước tính ngân sách
+### 6. COST: Ước tính ngân sách
+
+Mục này đặt **mục tiêu AWS 200 USD trong 90 ngày** và nêu ví dụ tính lại được khoảng **0,23 USD/tháng** theo giả định request đã ghi. Có thể tải script cùng dữ liệu FinOps trong [gói hạ tầng](/attachments/LabelVoiceInfrastructure.zip), hoặc xem [script ước tính](/attachments/LabelVoiceInfrastructure/scripts/finops/estimate.py) và [các giả định](/attachments/LabelVoiceInfrastructure/scripts/finops/ASSUMPTIONS.md).
 
 #### Ước tính thời gian thực hiện
 
